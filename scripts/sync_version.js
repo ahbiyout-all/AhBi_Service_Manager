@@ -63,15 +63,9 @@ updateFile('package-lock.json', (content) => {
     .replace(/("":\s*\{\s*\r?\n\s*"name":\s*"ahbi-service-manager",\s*\r?\n\s*"version":\s*)"[^"]+"/, `$1"${version}"`);
 });
 
-// 2. public/config.json & public/module-manifest.json
+// 2. public/config.json
 updateFile('public/config.json', (content) => {
   return content.replace(/"version":\s*"[^"]+"/, `"version": "${version}"`);
-});
-
-updateFile('public/module-manifest.json', (content) => {
-  let res = content.replace(/"coreVersion":\s*"[^"]+"/, `"coreVersion": "${version}"`);
-  res = res.replace(/"version":\s*"[^"]+"/g, `"version": "${version}"`);
-  return res;
 });
 
 // 3. src/constants/appMeta.ts
@@ -113,8 +107,7 @@ updateFile('install.bat', (content) => {
 const batFiles = [
   'build.bat',
   'build_release.bat',
-  'build_installer.bat',
-  'build_tauri_modules.bat'
+  'build_installer.bat'
 ];
 batFiles.forEach(file => {
   updateFile(file, (content) => {

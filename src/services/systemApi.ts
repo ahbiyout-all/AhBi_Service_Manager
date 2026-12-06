@@ -507,16 +507,6 @@ export const systemApi = {
     }
   },
 
-  cleanupAndQuit: async (baseDir: string) => {
-    if (isTauri()) {
-      const { getCurrentWindow } = await import('@tauri-apps/api/window');
-      const appWindow = getCurrentWindow();
-      await appWindow.close();
-    } else if (window.electron && window.electron.cleanupAndQuit) {
-      window.electron.cleanupAndQuit(baseDir);
-    }
-  },
-
   minimizeApp: async () => {
     if (isTauri()) {
       const { getCurrentWindow } = await import('@tauri-apps/api/window');

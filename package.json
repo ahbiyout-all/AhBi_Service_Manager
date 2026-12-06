@@ -1,6 +1,6 @@
 {
   "name": "ahbi-service-manager",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "main": "main.js",
   "description": "AhBi_Service_Manager - Windows System Service Management & Recovery Suite",
   "engines": {
@@ -21,13 +21,11 @@
     "sync:version": "node scripts/sync_version.js",
     "export:core": "node scripts/export_github_core.js",
     "prepare:github": "node scripts/sync_version.js",
-    "compile:sidecar": "cl.exe /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp /link /out:ahbiyout_core.exe Advapi32.lib Netapi32.lib User32.lib Shell32.lib Winmm.lib Avrt.lib Ole32.lib Ws2_32.lib Iphlpapi.lib Shlwapi.lib Psapi.lib Powrprof.lib Dxgi.lib Version.lib || g++ -O2 -static -std=c++17 src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp -o ahbiyout_core.exe -ladvapi32 -lnetapi32 -luser32 -lshell32 -lwinmm -lavrt -lole32 -lws2_32 -liphlpapi -lshlwapi -lpsapi -lpowrprof -ldxgi -lversion || echo 'Could not find MSVC or GCC in path. Please run from Developer Command Prompt.'",
-    "compile:dlls": "cl.exe /O2 /LD /EHsc src/native/AhBiTimerOpt.cpp /Fe:AhBiTimerOpt.dll Winmm.lib Avrt.lib && cl.exe /O2 /LD /EHsc src/native/AhBiShareAcl.cpp /Fe:AhBiShareAcl.dll Netapi32.lib Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiHiveMount.cpp /Fe:AhBiHiveMount.dll Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiDiskRaw.cpp /Fe:AhBiDiskRaw.dll && cl.exe /O2 /LD /EHsc src/native/AhBiVssLite.cpp /Fe:AhBiVssLite.dll Advapi32.lib Shlwapi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiNetFast.cpp /Fe:AhBiNetFast.dll Ws2_32.lib Iphlpapi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiAccountSam.cpp /Fe:AhBiAccountSam.dll && cl.exe /O2 /LD /EHsc src/native/AhBiBcdBoot.cpp /Fe:AhBiBcdBoot.dll && cl.exe /O2 /LD /EHsc src/native/AhBiMemPurge.cpp /Fe:AhBiMemPurge.dll Psapi.lib Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiFileUnlock.cpp /Fe:AhBiFileUnlock.dll Psapi.lib Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiCpuTopology.cpp /Fe:AhBiCpuTopology.dll Powrprof.lib && cl.exe /O2 /LD /EHsc src/native/AhBiScmOpt.cpp /Fe:AhBiScmOpt.dll Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiEvtClean.cpp /Fe:AhBiEvtClean.dll Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiAudioOpt.cpp /Fe:AhBiAudioOpt.dll Avrt.lib Ole32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiSysRestore.cpp /Fe:AhBiSysRestore.dll Advapi32.lib Shlwapi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiGpuOpt.cpp /Fe:AhBiGpuOpt.dll Advapi32.lib Shlwapi.lib Dxgi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiAutoRun.cpp /Fe:AhBiAutoRun.dll Advapi32.lib Shell32.lib Shlwapi.lib Ole32.lib Version.lib",
+    "compile:sidecar": "cl.exe /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiScmOpt.cpp /link /out:bin/ahbiyout_core.exe Advapi32.lib User32.lib Shell32.lib || g++ -O2 -static -std=c++17 src/services/ahbiyout-core.cpp src/native/AhBiScmOpt.cpp -o bin/ahbiyout_core.exe -ladvapi32 -luser32 -lshell32 || echo 'Could not find MSVC or GCC in path. Please run from Developer Command Prompt.'",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "start": "electron .",
     "electron:dev": "electron .",
-    "electron:services": "electron . --app=services",
     "electron:build": "vite build && electron-builder --win nsis --publish never",
     "tauri": "tauri"
   },

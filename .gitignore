@@ -60,6 +60,7 @@ pnpm-debug.log*
 /bin/
 /release/
 /modules/
+/standalone/
 .vite/
 .turbo/
 .cache/

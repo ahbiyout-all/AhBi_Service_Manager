@@ -54,9 +54,6 @@ export default defineConfig(({ mode }) => {
                 if (id.includes('lucide-react')) {
                   return 'vendor-icons';
                 }
-                if (id.includes('motion')) {
-                  return 'vendor-motion';
-                }
                 if (id.includes('zustand')) {
                   return 'vendor-state';
                 }

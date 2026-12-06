@@ -1,32 +1,11 @@
 {
   "appName": "AhBi_Service_Manager",
-  "version": "1.1.0",
-  "architecture": "single_module_standalone",
+  "version": "1.1.1",
+  "architecture": "standalone_service_manager",
   "defaultApp": "services",
-  "modules": [
-    {
-      "id": "services",
-      "executable": "AhBi_Service_Manager.exe",
-      "bundlePath": "/modules/AhBi_Service_Manager.js",
-      "name": {
-        "KO": "시스템 서비스 관리",
-        "EN": "System Service Management"
-      },
-      "description": {
-        "KO": "Windows 서비스 실시간 상태 제어, 시작 유형 변경, 에디션별 표준 프로필 적용 및 스마트 서비스 복구 도구",
-        "EN": "Windows service live control, startup type management, edition standard profiles, and smart service recovery"
-      },
-      "icon": "Settings",
-      "tabId": "services",
-      "enabled": true,
-      "standalone": true,
-      "category": "services",
-      "requireAdmin": true,
-      "window": {
-        "title": "AhBi_Service_Manager - 시스템 서비스 관리",
-        "width": 1280,
-        "height": 820
-      }
-    }
-  ]
+  "window": {
+    "title": "AhBi_Service_Manager - 시스템 서비스 관리",
+    "width": 1280,
+    "height": 820
+  }
 }

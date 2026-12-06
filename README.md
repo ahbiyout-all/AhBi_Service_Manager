@@ -1,4 +1,4 @@
-# 🔧 AhBi_Service_Manager v1.1.0 (System Service Manager)
+# 🔧 AhBi_Service_Manager v1.1.1 (System Service Manager)
 
 **AhBi_Service_Manager**는 **Electron / Tauri + React + Native C++ Sidecar** 아키텍처를 기반으로 구축된 **Windows 시스템 서비스 관리 전용 유틸리티**입니다.  
 Windows 10 및 Windows 11(24H2 ~ 26H2 Build 26300) 환경에서 실시간 서비스 제어, 에디션별 표준 시작 유형 복구, 6종 스마트 서비스 프리셋(적용/해제) 기능을 제공합니다.
@@ -23,8 +23,9 @@ Windows 10 및 Windows 11(24H2 ~ 26H2 Build 26300) 환경에서 실시간 서비
 | :--- | :--- |
 | `npm run dev` | 로컬 Vite 웹 개발 서버 실행 (`http://localhost:3000`) |
 | `npm run sync:version` | `package.json` 기준 전체 프로젝트 버전 동기화 (`node scripts/sync_version.js`) |
-| `build.bat` / `build.ps1` | 대화형 Windows 통합 빌드 런처 |
-| `build_all.bat` | C++ Sidecar ➔ Vite Web ➔ Tauri/Electron ➔ Unpacked Multi-File NSIS 인스톨러 빌드 |
+| `build.bat` | 대화형 Windows 통합 빌드 런처 |
+| `build_release.bat` | 패치노트 버전 동기화 ➔ C++ ➔ Web ➔ NSIS 셋업 인스톨러 원클릭 빌드 |
+| `build_all.bat` | C++ Sidecar ➔ Vite Web ➔ Tauri(선택) ➔ Unpacked Multi-File NSIS 인스톨러 일괄 빌드 |
 
 ---
 

@@ -1,12 +1,9 @@
 @echo off
 chcp 65001 >nul
-:: AHBI_SERVICE_MANAGER - AUTOMATED ONE-CLICK RELEASE BUILD SCRIPT
-:: Language: English / Korean
-:: Description: Crash-proof, linear execution one-click release builder preventing window closure.
+:: AHBI_SERVICE_MANAGER - ONE-CLICK RELEASE BUILD SCRIPT
+:: Extracts latest PATCH_NOTES version, syncs SSoT, compiles C++ + Web + Unpacked Multi-File NSIS Installer.
 
 setlocal enabledelayedexpansion
-
-:: Ensure script operates in its containing directory
 cd /d "%~dp0"
 
 title AhBi_Service_Manager - Automated Release Builder
@@ -15,153 +12,52 @@ color 0A
 echo =======================================================================
 echo        AHBI_SERVICE_MANAGER - AUTOMATED ONE-CLICK RELEASE BUILDER
 echo =======================================================================
-echo [*] Initializing automated build release pipeline...
+echo [*] Working Directory: %CD%
 echo [*] Local Time: %date% %time%
 echo =======================================================================
 
-:: 1. AUTO-EXTRACT VERSION FROM PATCH NOTES (Linear pattern)
-set "PATCH_VERSION="
 where node >nul 2>&1
-if %ERRORLEVEL% EQU 0 goto NODE_RELEASE_OK
-echo [ERROR] Node.js is required to run the automated build pipeline.
-goto RELEASE_ERROR_PAUSE
+if %ERRORLEVEL% NEQ 0 (
+    echo [ERROR] Node.js is required to run the automated release pipeline.
+    goto RELEASE_ERROR_PAUSE
+)
 
-:NODE_RELEASE_OK
-
-for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); if(m && m.length>0) { console.log(m[0]); } else { console.log('v1.1.0'); } } catch(e) { console.log('v1.1.0'); }"') do set "PATCH_VERSION=%%V"
-
-if not defined PATCH_VERSION set "PATCH_VERSION=v1.1.0"
+set "PATCH_VERSION="
+for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); console.log(m ? m[0] : 'v1.1.1'); } catch(e) { console.log('v1.1.1'); }"') do set "PATCH_VERSION=%%V"
+if not defined PATCH_VERSION set "PATCH_VERSION=v1.1.1"
 
 set "CLEAN_VERSION=!PATCH_VERSION!"
-if "!CLEAN_VERSION:~0,1!"=="v" set "CLEAN_VERSION=!CLEAN_VERSION:~1!"
+if /I "!CLEAN_VERSION:~0,1!"=="v" set "CLEAN_VERSION=!CLEAN_VERSION:~1!"
 
-echo [*] Extracted Version from docs/PATCH_NOTES.md: !PATCH_VERSION!
-echo [*] Synchronizing SSoT version across project to !CLEAN_VERSION!...
+echo [*] Target Release Version: !PATCH_VERSION!
 node scripts/sync_version.js "!CLEAN_VERSION!"
 
-:: 2. SCAN & COMPILE C++ NATIVE SIDECAR
-echo.
-echo [*] Scanning C++ compiler environment...
-set BUILD_CMD=
-where cl >nul 2>&1
-if %ERRORLEVEL% EQU 0 goto FOUND_CL
-where g++ >nul 2>&1
-if %ERRORLEVEL% EQU 0 goto FOUND_GPP
-goto NO_CPP_RELEASE
-
-:FOUND_CL
-set "BUILD_CMD=cl.exe /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp /link /out:ahbiyout_core.exe Advapi32.lib Netapi32.lib User32.lib Shell32.lib Winmm.lib Avrt.lib Ole32.lib Ws2_32.lib Iphlpapi.lib Shlwapi.lib Psapi.lib Powrprof.lib Dxgi.lib Version.lib"
-goto DO_CPP_RELEASE
-
-:FOUND_GPP
-set "BUILD_CMD=g++ -O2 -static -std=c++17 src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp -o ahbiyout_core.exe -ladvapi32 -lnetapi32 -luser32 -lshell32 -luuid -lwinmm -lavrt -lole32 -lws2_32 -liphlpapi -lshlwapi -lpsapi -lpowrprof -ldxgi -lversion"
-goto DO_CPP_RELEASE
-
-:DO_CPP_RELEASE
-echo [*] Compiling C++ Sidecar binary...
-echo [RUNNING] !BUILD_CMD!
-cmd /c !BUILD_CMD!
-if not exist "bin" mkdir bin
-if exist "ahbiyout_core.exe" copy /Y ahbiyout_core.exe bin\ahbiyout_core.exe >nul
-if exist "ahbiyout_core.exe" echo [OK] Native C++ sidecar compiled and placed in bin\ahbiyout_core.exe
-goto CPP_RELEASE_DONE
-
-:NO_CPP_RELEASE
-echo [INFO] No primary C++ compiler detected. Invoking build_cpp.bat fallback engine...
 set "BUILD_CALLER=MASTER"
+
+echo.
+echo [*] [1/3] Compiling Native C++ SCM Sidecar...
 call build_cpp.bat
-set "BUILD_CALLER="
-goto CPP_RELEASE_DONE
+if %ERRORLEVEL% NEQ 0 goto RELEASE_ERROR_PAUSE
 
-:CPP_RELEASE_DONE
-
-:: 3. NPM INSTALL ^& VITE PRODUCTION BUILD
 echo.
-echo [*] Resolving frontend dependencies and compiling React production assets...
-call npm install
-if %ERRORLEVEL% NEQ 0 echo [WARNING] npm install reported non-zero code. Attempting to build...
+echo [*] [2/3] Verifying TypeScript & Building Vite Frontend...
+call build_web.bat
+if %ERRORLEVEL% NEQ 0 goto RELEASE_ERROR_PAUSE
 
-if not defined VITE_PORT set "VITE_PORT=28080"
-echo [*] Building production bundle with target Port: !VITE_PORT!...
-call npm run build
-if %ERRORLEVEL% EQU 0 goto VITE_RELEASE_OK
-echo [ERROR] Vite production build failed.
-goto RELEASE_ERROR_PAUSE
-
-:VITE_RELEASE_OK
-
-:: 4. PREPARE SEPARATED MICRO-APP MODULES & NATIVE SIDECAR FOR EMBEDDING
 echo.
-echo [*] Preparing separated micro-app modules in root modules\ and bin\...
-if not exist "modules" mkdir "modules"
-if not exist "bin" mkdir "bin"
-
-:: Copy sidecar binary to root bin\
-if exist "ahbiyout_core.exe" copy /Y "ahbiyout_core.exe" "bin\ahbiyout_core.exe" >nul
-
-:: 4. ELECTRON INSTALLER PACKAGING (UNPACKED MULTI-FILE SETUP EXE ONLY)
-echo.
-echo [*] Packaging Windows NSIS Setup Installer with electron-builder...
-call npm run electron:build
-if %ERRORLEVEL% NEQ 0 echo [WARNING] electron-builder returned non-zero exit code. Checking available outputs...
-
-:: 6. STRICT SINGLE-FILE PLACEMENT (ZERO DUPLICATES ACROSS RELEASE SUBFOLDERS)
-echo.
-echo [*] Placing unique artifacts into dedicated subfolders (release\)...
-if not exist "release\installer" mkdir "release\installer"
-if not exist "release\modules" mkdir "release\modules"
-if not exist "release\bin" mkdir "release\bin"
-if not exist "release\web" mkdir "release\web"
-
-:: 6-1. Setup Installer (Single Canonical File in release\installer\)
-if exist "release\AhBi_Service_Manager-Setup-!PATCH_VERSION!.exe" (
-    move /Y "release\AhBi_Service_Manager-Setup-!PATCH_VERSION!.exe" "release\installer\AhBi_Service_Manager-Setup-!PATCH_VERSION!.exe" >nul
-) else if exist "release\AhBi_Service_Manager-Setup-!CLEAN_VERSION!.exe" (
-    move /Y "release\AhBi_Service_Manager-Setup-!CLEAN_VERSION!.exe" "release\installer\AhBi_Service_Manager-Setup-!PATCH_VERSION!.exe" >nul
-) else if exist "release\AhBi_Service_Manager-Setup.exe" (
-    move /Y "release\AhBi_Service_Manager-Setup.exe" "release\installer\AhBi_Service_Manager-Setup-!PATCH_VERSION!.exe" >nul
-)
-if exist "release\installer\AhBi_Service_Manager-Setup.exe" del /F /Q "release\installer\AhBi_Service_Manager-Setup.exe" >nul 2>&1
-if exist "release\AhBi_Service_Manager-Portable*.exe" del /F /Q "release\AhBi_Service_Manager-Portable*.exe" >nul 2>&1
-if exist "release\installer\AhBi_Service_Manager-Portable*.exe" del /F /Q "release\installer\AhBi_Service_Manager-Portable*.exe" >nul 2>&1
-if exist "release\installer\AhBi_Service_Manager.exe" del /F /Q "release\installer\AhBi_Service_Manager.exe" >nul 2>&1
-if exist "release\installer\AhBi_Service_Manager-!PATCH_VERSION!.exe" del /F /Q "release\installer\AhBi_Service_Manager-!PATCH_VERSION!.exe" >nul 2>&1
-
-:: 6-2. Native Sidecar (Single Canonical File in release\bin\)
-if not exist "release\bin\ahbiyout_core.exe" (
-    if exist "bin\ahbiyout_core.exe" copy /Y "bin\ahbiyout_core.exe" "release\bin\ahbiyout_core.exe" >nul
-    if exist "release\ahbiyout_core.exe" move /Y "release\ahbiyout_core.exe" "release\bin\ahbiyout_core.exe" >nul
-)
-
-:: 6-3. Web Frontend Assets (release\web\)
-if exist "dist" xcopy /E /I /Y "dist" "release\web" >nul 2>&1
-
-:: 6-4. Cleanup any loose binaries in release\ root (Zero Duplicates Policy)
-for %%F in (release\*.exe) do (
-    del /F /Q "%%F" >nul 2>&1
-)
-if exist "release\win-unpacked" rd /S /Q "release\win-unpacked" >nul 2>&1
-if exist "release\modules" rd /S /Q "release\modules" >nul 2>&1
+echo [*] [3/3] Packaging Windows Setup Installer...
+call build_installer.bat
+if %ERRORLEVEL% NEQ 0 goto RELEASE_ERROR_PAUSE
 
 echo.
 echo =======================================================================
-echo         [ARTIFACTS IN DEDICATED SUBFOLDERS: %CD%\release\]
-echo =======================================================================
-echo [*] Organized Directory Architecture:
+echo [BUILD COMPLETE] Release packaging finished for !PATCH_VERSION!!
 echo     📁 release\
-echo     ├── 📁 installer\ (Windows Setup Installer Only)
-echo     ├── 📁 bin\       (Native C++ Core)
-echo     └── 📁 web\       (Production Frontend Bundle Assets)
+echo     ├── 📁 installer\AhBi_Service_Manager-Setup-!PATCH_VERSION!.exe
+echo     ├── 📁 bin\ahbiyout_core.exe
+echo     └── 📁 web\
 echo =======================================================================
-echo [BUILD COMPLETE] Release packaging finished!
-echo [*] Target Version Tag: !PATCH_VERSION!
-echo [*] Single Unified Output Directory: release\
-echo =======================================================================
-echo.
-echo [*] Opening release folder in Windows File Explorer...
 start "" explorer.exe release
-echo.
-echo Press any key to exit this window...
 pause
 exit /b 0
 
@@ -170,8 +66,5 @@ echo.
 echo =======================================================================
 echo [CRITICAL ERROR] The release build pipeline encountered an issue.
 echo =======================================================================
-echo Window Keep-Alive: Window will not close automatically.
-echo Please review the error messages above.
-echo Press any key to exit...
 pause
 exit /b 1

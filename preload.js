@@ -12,10 +12,8 @@ contextBridge.exposeInMainWorld('electron', {
   checkIsAdmin: () => ipcRenderer.invoke('check-is-admin'),
   restartAsAdmin: () => ipcRenderer.invoke('restart-as-admin'),
   quitApp: () => ipcRenderer.send('app-quit'),
-  cleanupAndQuit: (baseDir) => ipcRenderer.send('cleanup-and-quit', baseDir),
   minimizeApp: () => ipcRenderer.send('app-minimize'),
   maximizeApp: () => ipcRenderer.send('app-toggle-maximize'),
-  getNativeDiskInfo: () => ipcRenderer.invoke('get-native-disk-info'),
   runCmd: (cmd) => ipcRenderer.invoke('run-cmd', cmd),
   platform: process.platform
 });

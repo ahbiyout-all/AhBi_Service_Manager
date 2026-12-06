@@ -28,32 +28,6 @@ export interface ThemeConfig {
   isLight?: boolean;
 }
 
-export interface LogEntry {
-  msg: string;
-  type: 'info' | 'success' | 'error';
-  time: string;
-}
-
-export interface SystemCommand {
-  ps: string;
-  cmd: string;
-  desc: string;
-}
-
-export type RunSystemAction = (
-  action: string,
-  payload?: any,
-  label?: string,
-  silent?: boolean
-) => Promise<{ success: boolean; output?: string; error?: string }>;
-
-export interface SystemState {
-  edition: WindowsEdition;
-  isAdmin: boolean;
-  isExecuting: boolean;
-  hasPowerShell: boolean;
-}
-
 declare global {
   interface Window {
     electron?: {
@@ -63,7 +37,6 @@ declare global {
       showOpenDialog: (options: any) => Promise<{ canceled: boolean; filePaths: string[] }>;
       showSaveDialog: (options: any) => Promise<{ canceled: boolean; filePath?: string }>;
       quitApp: () => void;
-      cleanupAndQuit?: (baseDir: string) => void;
       executeSystemAction: (action: string, payload?: any) => Promise<{ success: boolean; output?: string; error?: string; commandUsed?: string }>;
       runCppSidecar?: (action: string, payload?: any) => Promise<{ success: boolean; output?: string; error?: string }>;
       checkIsAdmin?: () => Promise<boolean>;

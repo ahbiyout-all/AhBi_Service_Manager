@@ -1,3 +1,21 @@
+# 🛠 AhBi_Service_Manager v1.1.1 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.1.1 (Dead Code Pruning, Native SCM Cleanup & Build Script Overhaul)
+- **배포일**: 2026년 12월 6일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. 불필요한 코드 및 미사용 파일·모듈 정리
+- **미사용 네이티브·유틸·매니페스트 제거**: 서비스 제어와 무관한 과거 다중 탭용 네이티브 C++ 모듈 16종(`src/native/`), 미사용 유틸(`src/utils/security.ts`, `src/utils/index.ts`), 레거시 매니페스트(`public/module-manifest.json`), 중복 PowerShell 빌드 스크립트(`build.ps1`, `build_tauri_modules.ps1`)를 삭제했습니다.
+- **데드 코드 경량화**: Electron 메인 프로세스(`main.js`) 및 `preload.js`의 구 탭용 IPC 핸들러(약 900줄), 미사용 `get-native-disk-info`·`cleanup-and-quit` 브리지, 미사용 아이콘·번역 키·타입·벤더 청크 규칙을 제거하고, C++ 사이드카(`ahbiyout-core.cpp`)를 Windows SCM(`AhBiScmOpt.cpp`) 전용으로 단순화했습니다.
+
+### 2. 자동 빌드 스크립트 및 CI 파이프라인 정비
+- **빌드 파이프라인 일원화**: `build_cpp.bat`, `build_web.bat`, `build_tauri_modules.bat`, `build_installer.bat`, `build_all.bat`, `build_release.bat`, `build.bat` 및 `.github/workflows/release.yml`에서 불필요한 `VITE_PORT` 프롬프트·포터블·`modules\` 잔재를 제거하고, `.rc` 리소스 포함 C++ 컴파일 및 TypeScript 검증(`npm run lint`)을 표준화했습니다.
+- **버전 동기화(SSoT) 정비**: 삭제된 파일 참조를 `scripts/sync_version.js`와 `scripts/export_github_core.js`에서 정리해 `v1.1.1` 기준 전체 프로젝트 버전 동기화를 일원화했습니다.
+
+---
+
 # 🛠 AhBi_Service_Manager v1.1.0 마이너 노트 (Patch Notes)
 
 ## 📅 패치 개요

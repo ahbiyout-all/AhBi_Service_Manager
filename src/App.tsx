@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { safeStorage } from '@/utils/safeStorage';
 import { WinpeDialog } from '@/lib/winpeDialog';
 import { THEMES, I18N, SYSTEM_ICONS } from '@/constants';
 import TooltipManager from '@/components/TooltipManager';
@@ -157,14 +156,7 @@ const App: React.FC = () => {
   };
 
   const handleQuitApp = async () => {
-    const mode = safeStorage.getItem('ahbiyout_installed_mode');
-    if (mode === 'portable') {
-      const baseDir = PathManager.getConfig().base;
-      safeStorage.removeItem('ahbiyout_installed_mode');
-      await systemApi.cleanupAndQuit(baseDir);
-    } else {
-      await systemApi.quitApp();
-    }
+    await systemApi.quitApp();
   };
 
   return (

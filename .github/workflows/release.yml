@@ -49,8 +49,6 @@ jobs:
 
       - name: Build Production Frontend (Vite)
         run: npm run build
-        env:
-          VITE_PORT: 28080
 
       - name: Setup MSVC Compiler
         uses: ilammy/msvc-dev-cmd@v1
@@ -60,10 +58,13 @@ jobs:
         continue-on-error: true
         run: |
           if not exist bin mkdir bin
-          if exist "src\services\ahbiyout_core.rc" rc.exe /nologo /fo ahbiyout_core.res src\services\ahbiyout_core.rc
+          if exist "src\services\ahbiyout_core.rc" rc.exe /nologo /I. /fo ahbiyout_core.res src\services\ahbiyout_core.rc
           set "RES_ARG="
           if exist "ahbiyout_core.res" set "RES_ARG=ahbiyout_core.res"
-          cl.exe /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp %RES_ARG% /link /out:bin\ahbiyout_core.exe Advapi32.lib Netapi32.lib User32.lib Shell32.lib Winmm.lib Avrt.lib Ole32.lib Ws2_32.lib Iphlpapi.lib Shlwapi.lib Psapi.lib Powrprof.lib Dxgi.lib Version.lib
+          cl.exe /nologo /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiScmOpt.cpp %RES_ARG% /link /out:bin\ahbiyout_core.exe Advapi32.lib User32.lib Shell32.lib
+          if exist "ahbiyout-core.obj" del /F /Q "ahbiyout-core.obj"
+          if exist "AhBiScmOpt.obj" del /F /Q "AhBiScmOpt.obj"
+          if exist "ahbiyout_core.res" del /F /Q "ahbiyout_core.res"
 
       - name: Package Windows NSIS Setup Installer (Unpacked Multi-File)
         run: |
