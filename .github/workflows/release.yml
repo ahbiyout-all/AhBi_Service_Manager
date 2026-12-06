@@ -1,0 +1,114 @@
+name: Build and Publish Windows Installer Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-installer:
+    name: Build Windows Setup Installer (PC x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Synchronize Version Metadata
+        id: sync_ver
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $ver = $pkg.version
+          node scripts/sync_version.js $ver
+          $tag = "v$ver"
+          "VERSION=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "VERSION_TAG=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: TypeScript Verification
+        run: npm run lint
+
+      - name: Build Production Frontend (Vite)
+        run: npm run build
+        env:
+          VITE_PORT: 28080
+
+      - name: Setup MSVC Compiler
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile C++ Native Sidecar (ahbiyout_core.exe)
+        shell: cmd
+        continue-on-error: true
+        run: |
+          if not exist bin mkdir bin
+          if exist "src\services\ahbiyout_core.rc" rc.exe /nologo /fo ahbiyout_core.res src\services\ahbiyout_core.rc
+          set "RES_ARG="
+          if exist "ahbiyout_core.res" set "RES_ARG=ahbiyout_core.res"
+          cl.exe /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp %RES_ARG% /link /out:bin\ahbiyout_core.exe Advapi32.lib Netapi32.lib User32.lib Shell32.lib Winmm.lib Avrt.lib Ole32.lib Ws2_32.lib Iphlpapi.lib Shlwapi.lib Psapi.lib Powrprof.lib Dxgi.lib Version.lib
+
+      - name: Package Windows NSIS Setup Installer (Unpacked Multi-File)
+        run: |
+          if not exist bin mkdir bin
+          npx electron-builder --win nsis --publish never
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stage Installer-Only Release Asset
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "release/installer" | Out-Null
+          $verTag = "${{ steps.sync_ver.outputs.VERSION_TAG }}"
+          $setupExe = Get-ChildItem -Path "release" -Filter "*Setup*.exe" -File | Select-Object -First 1
+          if (-not $setupExe) {
+            throw "NSIS Setup installer executable was not generated in release/."
+          }
+          $destPath = "release/installer/AhBi_Service_Manager-Setup-$verTag.exe"
+          Move-Item -Path $setupExe.FullName -Destination $destPath -Force
+          Write-Host "Staged installer release asset: $destPath"
+
+      - name: Extract Release Notes from PATCH_NOTES.md
+        shell: bash
+        run: |
+          node -e "
+            const fs = require('fs');
+            try {
+              const txt = fs.readFileSync('docs/PATCH_NOTES.md', 'utf8');
+              const sections = txt.split(/^# /m);
+              const latest = sections[1] ? '# ' + sections[1] : txt.slice(0, 2000);
+              fs.writeFileSync('RELEASE_CHANGELOG.md', latest.trim());
+            } catch (e) {
+              fs.writeFileSync('RELEASE_CHANGELOG.md', 'AhBi_Service_Manager Release ' + process.env.GITHUB_REF_NAME);
+            }
+          "
+
+      - name: Publish GitHub Release (Installer File Only)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.sync_ver.outputs.VERSION_TAG }}
+          name: AhBi_Service_Manager ${{ steps.sync_ver.outputs.VERSION_TAG }}
+          body_path: RELEASE_CHANGELOG.md
+          draft: false
+          prerelease: false
+          files: |
+            release/installer/AhBi_Service_Manager-Setup-*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

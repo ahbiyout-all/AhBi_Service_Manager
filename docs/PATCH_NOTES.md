@@ -1,0 +1,47 @@
+# 🛠 AhBi_Service_Manager v1.1.0 마이너 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.1.0 (30-Category Granular Service Dropdown, Deep Audit Fixes & Auto-Updater)
+- **배포일**: 2026년 12월 6일
+- **구분**: 마이너(MINOR)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. 서비스 콘솔 30개 개별 카테고리 세분화 & 검색형 드롭다운 메뉴
+- 기존 4대 포괄 분류를 **7개 도메인 그룹 · 30개 단일 목적 개별 카테고리**(Windows 업데이트, 코파일럿/AI, Defender/방화벽/SmartScreen, USB/블루투스, 오디오/MIDI, 네트워크/DNS/DHCP, Hyper-V/WSL, 원격 데스크톱, 텔레메트리 등)로 전면 세분화했습니다.
+- 툴바 버튼 나열을 제거하고 **카테고리명·설명 검색과 실시간 서비스 건수를 표시하는 그룹형 드롭다운 메뉴**를 도입했으며, **MAN(수동)** 시작 유형 필터 및 서비스 행 배지 클릭 즉시 필터링 기능을 추가했습니다.
+
+### 2. GitHub Releases 기반 실시간 자동 업데이트 & Unpacked Multi-File NSIS 인스톨러
+- 앱 시작 시 `AhBiYout-all/AhBi_Service_Manager` 릴리즈 API를 실시간 점검하여 신규 버전 감지 시 업데이트 팝업(`GitHubUpdateModal`)을 자동 실행하며, 업데이트 버튼·GitHub 릴리즈 경로·버전 비교 정보를 제공합니다.
+- 폴더 풀림(Unpacked Multi-File) NSIS 인스톨러(`installer.nsh`)에서 기존 설치 감지 시 삭제/덮어쓰기 선택, `/S` 무인 설치 지원, 기본 앱명 및 버전 포함 앱명(`AhBi_Service_Manager v1.1.0`)의 Windows 방화벽 인·아웃바운드 규칙 무음 등록을 완비했습니다.
+
+### 3. 전체 코드베이스 심층 감사(Self-Reflection) 및 오류 수정
+- **PowerShell 오류 판정 결함 수정**: Electron(`main.js`) 및 Tauri(`src-tauri/src/lib.rs`)의 `::ERROR::` 실패 감지 로직을 `||`에서 `&&`로 교정하여 오류 발생 시 실패 상태가 정확히 전달되도록 수정했습니다.
+- **Windows 에디션 매칭 및 프리셋 상태 판정 개선**: `CoreSingleLanguage`, `EnterpriseS(LTSC)`, `ProfessionalWorkstation` 등 세부 에디션 매칭을 정밀화하고, 하위 OS/하드웨어에서 미설치 옵션 서비스 때문에 스마트 프리셋 배지가 `부분 적용`에 고정되던 문제를 실제 존재 서비스 기준 판정으로 교정했습니다.
+- **실행 오류 알림 및 경로 일원화**: 서비스 제어·프리셋·프로필 실행 실패 시 알림 다이얼로그를 표시하고, 웹 미리보기 환경의 불필요한 디스크 로그 저장 호출 차단 및 잔여 `AhBiYout_Helper` 경로를 `AhBi_Service_Manager`로 통합했습니다.
+
+---
+
+# 🛠 AhBi_Service_Manager v1.0.0 메이저 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.0.0 (System Service Manager Initial Release)
+- **배포일**: 2026년 12월 6일
+- **구분**: 메이저(MAJOR)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. 시스템 서비스 관리(System Service Manager) 전용 아키텍처 전환
+- 불필요한 다중 탭 및 부가 도구를 모두 제거하고 **Windows 시스템 서비스 관리** 핵심 기능에만 집중한 경량 단일 앱으로 재구성했습니다.
+- 상단 환경 스위처(**일반 윈도우** / **윈도우 PE** / **전체 공통**), 관리자 권한(UAC) 자동 승격, RAM 가속 실행 등 엔지니어링 유틸리티 기반을 유지합니다.
+
+### 2. Windows 11 24H2 ~ 26H2(Build 26300) 서비스 데이터베이스 완비
+- Windows 11 26H2(Build 26300) 신규 핵심 서비스(`midisrv`, `Sysmon`, `MDCoreSvc`, `whesvc`, `McpManagementService`, `WaaSMedicSvc`, `WcmSvc`, `WebThreatDefSvc`, `WebThreatDefUserSvc`, `Appinfo`, `BluetoothUserService`, `UCPD`, `StateRepository`)를 포함해 450여 개 이상 서비스의 한글명·설명·기본 시작 유형 기준을 반영했습니다.
+
+### 3. 6대 스마트 서비스 프리셋 적용 / 해제 일괄 제어
+- **게이밍 & 초저지연**, **개인정보 & 원격측정 차단**, **보안 & 네트워크 방어 강화**, **모바일 & 블루투스 주변기기 최적화**, **프린터·원격 & 레거시 절전 정리**, **코파일럿 & AI 백그라운드 경량화** 6종 프리셋 모두에 **적용**과 **해제** 듀얼 액션을 지원합니다.
+- 실시간 적용 상태(`적용됨`, `부분 적용`, `해제됨`, `대기`) 자동 계산 및 세부 목록 점검 모달 내 적용/해제 전환 기능을 제공합니다.
+
+### 4. Windows 에디션별 서비스 표준 프로필 복구
+- Windows 11 Home / Pro / Enterprise / Server 및 24H2~26H2 에디션별 표준 시작 유형(`Automatic`, `Manual`, `Disabled`, `AutomaticDelayedStart`) 기준과 대조하여 1클릭 일괄 복원 및 개별 복구를 지원합니다.
+
+### 5. 버전 체계(SemVer 2.0.0) 초기화 및 자동화 파이프라인 정비
+- 프로젝트 전체 버전을 `v1.0.0`으로 초기화하고 `scripts/sync_version.js`, 빌드 배치 스크립트(`.bat`/`.ps1`), GitHub 릴리즈 워크플로우의 버전 동기화 대상을 단일 서비스 관리 구조에 맞춰 정비했습니다.

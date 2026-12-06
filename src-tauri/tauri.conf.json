@@ -1,0 +1,25 @@
+{
+  "productName": "AhBi_Service_Manager",
+  "version": "1.1.0",
+  "identifier": "com.ahbi.servicemanager",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "../icon.ico"
+    ],
+    "publisher": "AhBiYout ((주)청운정보시스템 / CISNET)",
+    "copyright": "Copyright © 1998-2026 AhBiYout. All rights reserved.",
+    "shortDescription": "AhBi_Service_Manager for Windows",
+    "longDescription": "AhBi_Service_Manager Windows System Service Management, Smart Presets & Edition Profile Recovery Suite - (주)청운정보시스템 (https://www.cisnet.co.kr)"
+  }
+}

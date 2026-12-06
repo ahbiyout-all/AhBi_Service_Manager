@@ -1,0 +1,124 @@
+{
+  "name": "ahbi-service-manager",
+  "version": "1.1.0",
+  "main": "main.js",
+  "description": "AhBi_Service_Manager - Windows System Service Management & Recovery Suite",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "author": {
+    "name": "AhBiYout ((주)청운정보시스템 / CISNET)",
+    "url": "https://github.com/AhBiYout-all/AhBi_Service_Manager"
+  },
+  "homepage": "https://github.com/AhBiYout-all/AhBi_Service_Manager",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AhBiYout-all/AhBi_Service_Manager.git"
+  },
+  "scripts": {
+    "dev": "vite --port 3000 --host 0.0.0.0",
+    "build": "vite build",
+    "sync:version": "node scripts/sync_version.js",
+    "export:core": "node scripts/export_github_core.js",
+    "prepare:github": "node scripts/sync_version.js",
+    "compile:sidecar": "cl.exe /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp /link /out:ahbiyout_core.exe Advapi32.lib Netapi32.lib User32.lib Shell32.lib Winmm.lib Avrt.lib Ole32.lib Ws2_32.lib Iphlpapi.lib Shlwapi.lib Psapi.lib Powrprof.lib Dxgi.lib Version.lib || g++ -O2 -static -std=c++17 src/services/ahbiyout-core.cpp src/native/AhBiTimerOpt.cpp src/native/AhBiShareAcl.cpp src/native/AhBiHiveMount.cpp src/native/AhBiDiskRaw.cpp src/native/AhBiVssLite.cpp src/native/AhBiNetFast.cpp src/native/AhBiAccountSam.cpp src/native/AhBiBcdBoot.cpp src/native/AhBiMemPurge.cpp src/native/AhBiFileUnlock.cpp src/native/AhBiCpuTopology.cpp src/native/AhBiScmOpt.cpp src/native/AhBiEvtClean.cpp src/native/AhBiAudioOpt.cpp src/native/AhBiSysRestore.cpp src/native/AhBiGpuOpt.cpp src/native/AhBiAutoRun.cpp -o ahbiyout_core.exe -ladvapi32 -lnetapi32 -luser32 -lshell32 -lwinmm -lavrt -lole32 -lws2_32 -liphlpapi -lshlwapi -lpsapi -lpowrprof -ldxgi -lversion || echo 'Could not find MSVC or GCC in path. Please run from Developer Command Prompt.'",
+    "compile:dlls": "cl.exe /O2 /LD /EHsc src/native/AhBiTimerOpt.cpp /Fe:AhBiTimerOpt.dll Winmm.lib Avrt.lib && cl.exe /O2 /LD /EHsc src/native/AhBiShareAcl.cpp /Fe:AhBiShareAcl.dll Netapi32.lib Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiHiveMount.cpp /Fe:AhBiHiveMount.dll Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiDiskRaw.cpp /Fe:AhBiDiskRaw.dll && cl.exe /O2 /LD /EHsc src/native/AhBiVssLite.cpp /Fe:AhBiVssLite.dll Advapi32.lib Shlwapi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiNetFast.cpp /Fe:AhBiNetFast.dll Ws2_32.lib Iphlpapi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiAccountSam.cpp /Fe:AhBiAccountSam.dll && cl.exe /O2 /LD /EHsc src/native/AhBiBcdBoot.cpp /Fe:AhBiBcdBoot.dll && cl.exe /O2 /LD /EHsc src/native/AhBiMemPurge.cpp /Fe:AhBiMemPurge.dll Psapi.lib Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiFileUnlock.cpp /Fe:AhBiFileUnlock.dll Psapi.lib Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiCpuTopology.cpp /Fe:AhBiCpuTopology.dll Powrprof.lib && cl.exe /O2 /LD /EHsc src/native/AhBiScmOpt.cpp /Fe:AhBiScmOpt.dll Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiEvtClean.cpp /Fe:AhBiEvtClean.dll Advapi32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiAudioOpt.cpp /Fe:AhBiAudioOpt.dll Avrt.lib Ole32.lib && cl.exe /O2 /LD /EHsc src/native/AhBiSysRestore.cpp /Fe:AhBiSysRestore.dll Advapi32.lib Shlwapi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiGpuOpt.cpp /Fe:AhBiGpuOpt.dll Advapi32.lib Shlwapi.lib Dxgi.lib && cl.exe /O2 /LD /EHsc src/native/AhBiAutoRun.cpp /Fe:AhBiAutoRun.dll Advapi32.lib Shell32.lib Shlwapi.lib Ole32.lib Version.lib",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "start": "electron .",
+    "electron:dev": "electron .",
+    "electron:services": "electron . --app=services",
+    "electron:build": "vite build && electron-builder --win nsis --publish never",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@google/genai": "^1.42.0",
+    "@tauri-apps/api": "^2.11.0",
+    "@tauri-apps/plugin-dialog": "^2.7.0",
+    "lucide-react": "^1.21.0",
+    "motion": "^12.38.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.0",
+    "@tauri-apps/cli": "^2.11.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "javascript-obfuscator": "^5.4.2",
+    "tailwindcss": "^4.2.0",
+    "typescript": "^5.5.3",
+    "vite": "^7.3.1",
+    "vite-plugin-javascript-obfuscator": "^3.1.0"
+  },
+  "build": {
+    "appId": "com.ahbi.servicemanager",
+    "productName": "AhBi_Service_Manager",
+    "copyright": "Copyright © 1998-2026 AhBiYout. All rights reserved.",
+    "compression": "maximum",
+    "asar": false,
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "icon.ico",
+      "public/config.json",
+      "!docs/**",
+      "!scripts/**",
+      "!src/**",
+      "!src-tauri/**",
+      "!github_core/**",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples,doc,docs,benchmark,benchmarks,demo}",
+      "!**/node_modules/*.d.ts",
+      "!**/node_modules/.bin",
+      "!**/node_modules/**/{CHANGELOG*,Changelog*,README*,Readme*,readme*,LICENSE*,License*,CONTRIBUTING*,TODO*,AUTHORS*,Makefile,*.mk,*.sln,*.vcproj,*.vcxproj}",
+      "!**/node_modules/**/*.{map,md,markdown,ts,tsx,jsx,txt,gyp,gypi,c,h,cpp,hpp,def,obj,o,a,lib,rc,cc,s,sh,cmd,bat,ps1,psm1}",
+      "!**/*.{map,md,markdown,ts,tsx,jsx,txt,bat,ps1,nsh}"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "extraFiles": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "*.exe"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "requireAdministrator",
+      "artifactName": "AhBi_Service_Manager-Setup-v${version}.${ext}",
+      "icon": "icon.ico",
+      "legalTrademarks": "AhBi_Service_Manager™ AhBiYout. All rights reserved."
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "AhBi_Service_Manager",
+      "uninstallDisplayName": "AhBi_Service_Manager v${version}",
+      "artifactName": "AhBi_Service_Manager-Setup-v${version}.${ext}",
+      "include": "installer.nsh"
+    }
+  }
+}

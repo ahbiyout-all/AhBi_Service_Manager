@@ -1,0 +1,161 @@
+# =======================================================================
+# AhBi_Service_Manager - Official Core .gitignore Specification
+# Developer: AhBiYout (GitHub: AhBiYout-all)
+# Repository: https://github.com/AhBiYout-all/AhBi_Service_Manager
+# Purpose: Ensure ONLY build-critical source code, official documentation,
+# config files, and core build scripts are tracked on GitHub.
+# =======================================================================
+
+# -----------------------------------------------------------------------
+# 1. Local GitHub Push, Sync & Staging Scripts (Strict Exclusion)
+# -----------------------------------------------------------------------
+github_sync.bat
+github_push.bat
+github_release.bat
+prepare_github_core.bat
+scripts/export_github_core.js
+github_core/
+release_notes_temp.md
+RELEASE_CHANGELOG.md
+
+# -----------------------------------------------------------------------
+# 2. Personal Info, Credentials, Keys & Environment Secrets
+# -----------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.gitconfig
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+*.jks
+*.keystore
+*secret*
+*credentials*
+*private*
+
+# -----------------------------------------------------------------------
+# 3. Node Dependencies & Package Manager Artifacts
+# -----------------------------------------------------------------------
+node_modules/
+.npm/
+.pnp
+.pnp.js
+package-lock.json.bak
+bun.lock
+bun.lockb
+yarn-error.log*
+pnpm-debug.log*
+
+# -----------------------------------------------------------------------
+# 4. Build Outputs, Bundles, Installers & Packaging Artifacts
+# -----------------------------------------------------------------------
+/dist/
+/dist-ssr/
+/dist_electron/
+/build/
+/bin/
+/release/
+/modules/
+.vite/
+.turbo/
+.cache/
+out/
+target/
+
+# -----------------------------------------------------------------------
+# 5. Native & Compiled Binaries / Archives / Installers
+# -----------------------------------------------------------------------
+*.exe
+*.dll
+*.so
+*.dylib
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.a
+*.idb
+*.pch
+*.res
+*.res.*
+*.msi
+*.appx
+*.msix
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.apk
+*.aab
+*.ipa
+
+# -----------------------------------------------------------------------
+# 6. Tauri & Rust Build Artifacts
+# -----------------------------------------------------------------------
+src-tauri/target/
+src-tauri/bin/
+src-tauri/gen/
+
+# -----------------------------------------------------------------------
+# 7. Logs, Runtime Backups & Diagnostic Traces
+# -----------------------------------------------------------------------
+logs/
+Logs/
+Backups/
+backups/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# -----------------------------------------------------------------------
+# 8. IDE, Editor & OS Generated Files
+# -----------------------------------------------------------------------
+.vscode/
+.idea/
+*.suo
+*.user
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swo
+*.swn
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# -----------------------------------------------------------------------
+# 9. Temporary, Scratch & AI Studio Platform Metadata
+# -----------------------------------------------------------------------
+temp/
+tmp/
+*.tmp
+*.temp
+*.bak
+.aistudio/
+metadata.json
+check_*.ts
+check_*.js
+fix_*.ts
+fix_*.py
+fix_*.js
+clean_*.ts
+final_*.ts
+find_*.ts
+restore.js
+gen_*.ts
+gen_*.js
+apply_*.ts
+test.ts
+test.js
