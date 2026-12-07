@@ -87,7 +87,7 @@ export const useAppStore = create<AppState>((set) => ({
 
   uiScale: getInitialScale(),
   setUiScale: (scale) => {
-    const clamped = Math.min(125, Math.max(75, scale));
+    const clamped = Math.min(140, Math.max(85, scale));
     safeStorage.setItem('ahbiyout_ui_scale', String(clamped));
     set({ uiScale: clamped });
   },

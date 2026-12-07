@@ -783,11 +783,11 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
         
         <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 gap-4 relative z-10">
           <div className="flex flex-col gap-1">
-            <h3 className="text-[11px] font-black text-rose-400 uppercase italic tracking-widest">{t.services.masterTitle}</h3>
+            <h3 className="text-sm font-black text-rose-400 uppercase italic tracking-widest">{t.services.masterTitle}</h3>
             <div className="flex items-center gap-3">
-              <p className="text-[10px] text-slate-500 uppercase">{t.detected}: <span className="text-rose-300 font-bold">{editionId || 'Scanning...'}</span></p>
+              <p className="text-xs text-slate-400 uppercase">{t.detected}: <span className="text-rose-300 font-bold">{editionId || 'Scanning...'}</span></p>
               <div className="w-1 h-1 bg-slate-700 rounded-full"></div>
-              <p className="text-[10px] text-slate-500 uppercase">Version: <span className="text-emerald-400 font-bold">{winVersion || 'Scanning...'}</span></p>
+              <p className="text-xs text-slate-400 uppercase">Version: <span className="text-emerald-400 font-bold">{winVersion || 'Scanning...'}</span></p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -802,7 +802,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
             <button 
               onClick={() => runSystemAction('open-admin-tools', undefined, 'Open Admin Tools')} 
               disabled={isExecuting}
-              className={`px-5 py-3 bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-black uppercase rounded-xl shadow-lg transition-all active:scale-95 flex items-center gap-2 ${isExecuting ? 'opacity-50 cursor-wait' : ''}`}
+              className={`px-5 py-3 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase rounded-xl shadow-lg transition-all active:scale-95 flex items-center gap-2 ${isExecuting ? 'opacity-50 cursor-wait' : ''}`}
             >
               <SYSTEM_ICONS.Settings className="w-4 h-4" />
               {t.services.openAdminTools}
@@ -821,13 +821,13 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               <SYSTEM_ICONS.Shield className="w-6 h-6 text-white" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h4 className="text-[12px] font-black text-white uppercase tracking-widest">{t.services.smartRecovery}</h4>
-                <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[8px] font-mono font-bold rounded-md uppercase">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h4 className="text-[15px] font-black text-white uppercase tracking-wider">{t.services.smartRecovery}</h4>
+                <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono font-bold rounded-md uppercase">
                   WIN 11 26H2 / 26H1 / 25H2 / 24H2
                 </span>
               </div>
-              <span className="text-[10px] text-emerald-400 font-mono font-bold">AUTOMATED INTELLIGENT RESTORE</span>
+              <span className="text-xs text-emerald-400 font-mono font-bold mt-0.5 inline-block">AUTOMATED INTELLIGENT RESTORE</span>
             </div>
           </div>
           <button 
@@ -850,7 +850,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
             disabled={isExecuting}
             data-tooltip-title={t.services.smartRecovery}
             data-tooltip-desc={t.services.smartRecoveryDesc}
-            className={`px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black uppercase rounded-xl transition-all shadow-xl active:scale-95 group-hover/smart:shadow-emerald-500/20 ${isExecuting ? 'opacity-50 cursor-wait' : ''}`}
+            className={`px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white text-[13.5px] font-black uppercase rounded-xl transition-all shadow-xl active:scale-95 group-hover/smart:shadow-emerald-500/20 ${isExecuting ? 'opacity-50 cursor-wait' : ''}`}
           >
             {isExecuting ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> : t.apply}
           </button>
@@ -867,7 +867,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 data-tooltip-title={`${p.label} Profile`}
                 data-tooltip-desc={profileDesc}
               >
-                <div className={`p-4 bg-gradient-to-br ${p.color} text-center font-black text-white uppercase text-[12px] tracking-widest shadow-inner`}>
+                <div className={`p-4 bg-gradient-to-br ${p.color} text-center font-black text-white uppercase text-[14px] tracking-widest shadow-inner`}>
                   {p.label}
                 </div>
                 <div className="p-4 bg-slate-800/40 flex-1 flex flex-col justify-center">
@@ -891,7 +891,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     }} 
                     data-tooltip-title={`${p.label} Profile`}
                     data-tooltip-desc={profileDesc}
-                    className={`w-full py-3 text-[10px] font-black uppercase rounded-xl transition-all ${isMatch ? 'bg-white/5 hover:bg-rose-600 text-white shadow-lg active:scale-95' : 'bg-slate-900/50 text-slate-700 cursor-not-allowed'} ${isExecuting ? 'opacity-50 cursor-wait' : ''}`}
+                    className={`w-full py-3 text-[12.5px] font-black uppercase rounded-xl transition-all ${isMatch ? 'bg-white/5 hover:bg-rose-600 text-white shadow-lg active:scale-95' : 'bg-slate-900/50 text-slate-700 cursor-not-allowed'} ${isExecuting ? 'opacity-50 cursor-wait' : ''}`}
                   >
                     {isExecuting && isMatch ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto"></div> : (isMatch ? t.apply : t.mismatch)}
                   </button>
@@ -906,31 +906,31 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       <div className="bg-slate-900/40 border border-white/5 rounded-3xl p-8 shadow-2xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-4">
           <div>
-            <h3 className="text-[11px] font-black text-emerald-400 uppercase italic tracking-widest leading-none mb-1">
+            <h3 className="text-sm font-black text-emerald-400 uppercase italic tracking-widest leading-none mb-1.5">
               {lang === 'KO' ? 'Windows 11 23H2 ~ 26H2 스마트 기능별 서비스 프로필' : 'Windows 11 23H2 – 26H2 Feature Service Profiles'}
             </h3>
-            <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">
+            <p className="text-[12.5px] text-slate-400 font-bold tracking-wide">
               {lang === 'KO'
                 ? `프리셋별 전용 서비스 독립 분리 (중복 ${presetOverlapSummary.overlapCount}건 · 총 ${presetOverlapSummary.totalUniqueServices}개 고유 서비스) · 기능별 ON/OFF 제어`
                 : `Isolated per-preset ownership (${presetOverlapSummary.overlapCount} overlaps · ${presetOverlapSummary.totalUniqueServices} unique services)`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <span className="px-2.5 py-1 bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[9px] font-mono font-bold rounded-lg uppercase tracking-wider">
+            <span className="px-2.5 py-1 bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[11.5px] font-mono font-bold rounded-lg uppercase tracking-wider">
               {lang === 'KO' ? `중복 ${presetOverlapSummary.overlapCount}건 · 독립` : `${presetOverlapSummary.overlapCount} OVERLAPS`}
             </span>
-            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] font-mono font-bold rounded-lg uppercase tracking-wider">
+            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11.5px] font-mono font-bold rounded-lg uppercase tracking-wider">
               WIN 11 26H2 READY
             </span>
           </div>
         </div>
 
         {/* Clear Misconception Prevention Banner */}
-        <div className="mb-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+        <div className="mb-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
           <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-300 shrink-0 mt-0.5">
             <SYSTEM_ICONS.Shield className="w-4 h-4" />
           </div>
-          <div className="text-[10.5px] leading-relaxed text-amber-100/90">
+          <div className="text-[13.5px] leading-relaxed text-amber-100/90">
             <strong className="text-amber-300 font-black">
               {lang === 'KO'
                 ? '주의: 6개 프리셋을 전부 [적용]하는 것이 윈도우 최적화가 아닙니다.'
@@ -943,21 +943,21 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
         </div>
 
         {/* Status Meaning Legend */}
-        <div className="flex flex-wrap items-center gap-2 mb-5 px-3.5 py-2.5 rounded-2xl bg-slate-950/50 border border-white/5 text-[9px] font-mono">
-          <span className="text-slate-400 font-bold uppercase mr-1">
+        <div className="flex flex-wrap items-center gap-2 mb-5 px-4 py-2.5 rounded-2xl bg-slate-950/50 border border-white/5 text-xs font-mono">
+          <span className="text-slate-300 font-bold uppercase mr-1">
             {lang === 'KO' ? '상태 판별 기준:' : 'Status Legend:'}
           </span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
             {lang === 'KO' ? '기능 활성' : 'ENABLED'}
           </span>
-          <span className="text-slate-500">
+          <span className="text-slate-400">
             {lang === 'KO' ? '= 프리셋으로 해당 기능군 활성화' : '= Feature enabled via preset'}
           </span>
           <span className="text-slate-700">|</span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">
             {lang === 'KO' ? '기본 활성' : 'DEFAULT ON'}
           </span>
-          <span className="text-slate-500">
+          <span className="text-slate-400">
             {lang === 'KO' ? '= OS 기본값이 이미 활성 상태' : '= Already enabled by OS defaults'}
           </span>
           <span className="text-slate-700">|</span>
@@ -968,7 +968,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold">
             {lang === 'KO' ? '해제·경량' : 'DISABLED'}
           </span>
-          <span className="text-slate-500">
+          <span className="text-slate-400">
             {lang === 'KO' ? '= 미사용 기능 중지·리소스 절약' : '= Stopped/disabled to save resources'}
           </span>
         </div>
@@ -1055,27 +1055,27 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 className={`group relative p-4 bg-gradient-to-br ${preset.color} border rounded-2xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] shadow-xl min-h-[154px]`}
               >
                 {/* Title + Live Status Badge */}
-                <div className="flex items-start justify-between gap-2 mb-2">
+                <div className="flex items-start justify-between gap-2 mb-2.5">
                   <div className="flex items-start gap-2.5 min-w-0">
                     <div className="p-2 bg-white/10 rounded-xl shrink-0 mt-0.5">
                       <Icon className="w-4 h-4 text-white" />
                     </div>
-                    <h4 className="text-[11px] font-black text-white leading-snug">{preset.title}</h4>
+                    <h4 className="text-[14px] font-black text-white leading-snug">{preset.title}</h4>
                   </div>
-                  <span className={`px-1.5 py-0.5 rounded-md text-[8px] font-mono font-black uppercase border shrink-0 ${badgeClass}`}>
+                  <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-black uppercase border shrink-0 ${badgeClass}`}>
                     {badgeLabel}
                   </span>
                 </div>
 
                 {/* Usage Guidance Pill */}
-                <div className="mb-2">
-                  <span className={`inline-block px-2 py-0.5 rounded-md text-[8.5px] font-bold border ${roleChipClass}`}>
+                <div className="mb-2.5">
+                  <span className={`inline-block px-2.5 py-0.5 rounded-md text-[11.5px] font-bold border ${roleChipClass}`}>
                     {preset.roleHint}
                   </span>
                 </div>
 
                 {/* Live Dedicated Service Telemetry Line */}
-                <div className="flex items-center justify-between text-[9px] font-mono text-slate-300/80 mb-2 px-0.5">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-300/90 mb-2.5 px-0.5">
                   <span>
                     {lang === 'KO'
                       ? `전용 ${evalInfo.totalActionCount}개 중 ${evalInfo.appliedCount}개 활성 기준`
@@ -1089,41 +1089,41 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 </div>
 
                 {/* Floating Rich Tooltip on Hover */}
-                <div className={`absolute bottom-[105%] left-1/2 -translate-x-1/2 ${tooltipAlignClass} w-80 bg-slate-950/95 border border-white/20 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl p-4 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 scale-95 group-hover:scale-100 origin-bottom`}>
+                <div className={`absolute bottom-[105%] left-1/2 -translate-x-1/2 ${tooltipAlignClass} w-96 bg-slate-950/95 border border-white/20 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-2xl p-4 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 scale-95 group-hover:scale-100 origin-bottom`}>
                   {/* Tooltip Header */}
                   <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-white/10">
                     <div className="flex items-center gap-2">
                       <div className="p-1.5 bg-white/10 rounded-lg">
-                        <Icon className="w-3.5 h-3.5 text-white" />
+                        <Icon className="w-4 h-4 text-white" />
                       </div>
-                      <span className="text-[11px] font-black text-white leading-tight">
+                      <span className="text-[14px] font-black text-white leading-tight">
                         {preset.title}
                       </span>
                     </div>
-                    <span className="text-[9px] font-mono text-emerald-400 font-bold shrink-0">{preset.actions.length}개</span>
+                    <span className="text-xs font-mono text-emerald-400 font-bold shrink-0">{preset.actions.length}개</span>
                   </div>
 
                   {/* Preset Description */}
                   <div className="p-2.5 bg-white/5 border border-white/10 rounded-xl mb-2.5">
-                    <div className="text-[8px] font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">
+                    <div className="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">
                       {lang === 'KO' ? '프리셋 상세 설명' : 'Preset Description'}
                     </div>
-                    <p className="text-[9px] text-slate-200 font-medium leading-relaxed">
+                    <p className="text-[12.5px] text-slate-200 font-medium leading-relaxed">
                       {preset.desc}
                     </p>
                   </div>
 
                   {/* Executed Services List with Live Match State */}
                   <div className="flex items-center justify-between mb-1.5 px-0.5">
-                    <span className="text-[8px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+                    <span className="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-wider">
                       {lang === 'KO' ? '전용 대상 서비스 (실시간)' : 'Dedicated Services (Live)'}
                     </span>
-                    <span className="text-[8px] font-mono text-indigo-300">
+                    <span className="text-[11px] font-mono text-indigo-300">
                       {lang === 'KO' ? '현재 ➔ 목표' : 'Now ➔ Target'}
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 max-h-48 overflow-y-auto custom-scrollbar pr-1">
+                  <div className="space-y-1.5 max-h-52 overflow-y-auto custom-scrollbar pr-1">
                     {preset.actions.map((act) => {
                       const liveSvc = services.find((s) => s.Name.toLowerCase() === act.service.toLowerCase());
                       const liveSt = liveSvc ? String(liveSvc.StartType || '') : '';
@@ -1135,11 +1135,11 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                         (!act.isStart || liveRun)
                       );
                       return (
-                        <div key={act.service} className="p-1.5 bg-slate-900/90 border border-white/5 rounded-lg text-left">
-                          <div className="flex items-center justify-between gap-1 mb-0.5">
-                            <span className="text-[9px] font-mono font-black text-indigo-300">{act.service}</span>
+                        <div key={act.service} className="p-2 bg-slate-900/90 border border-white/5 rounded-lg text-left">
+                          <div className="flex items-center justify-between gap-1 mb-0.5 flex-wrap">
+                            <span className="text-xs font-mono font-black text-indigo-300">{act.service}</span>
                             <div className="flex items-center gap-1">
-                              <span className={`text-[7px] font-mono px-1 py-0.2 rounded font-bold uppercase ${
+                              <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded font-bold uppercase ${
                                 !liveSvc
                                   ? 'bg-slate-700/60 text-slate-400'
                                   : isMatched
@@ -1148,21 +1148,21 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                               }`}>
                                 {!liveSvc ? 'N/A' : `${liveSt}${liveRun ? '·Run' : ''}`}
                               </span>
-                              <span className="text-[7px] text-slate-500">➔</span>
-                              <span className={`text-[7px] font-mono px-1 py-0.2 rounded font-bold uppercase ${
+                              <span className="text-[11px] text-slate-500">➔</span>
+                              <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded font-bold uppercase ${
                                 act.startup.includes('Auto') ? 'bg-cyan-500/20 text-cyan-300' : 'bg-indigo-500/20 text-indigo-300'
                               }`}>
                                 {act.startup}{act.isStart ? '+Run' : ''}
                               </span>
                             </div>
                           </div>
-                          <p className="text-[8px] text-slate-400 leading-tight">{act.desc}</p>
+                          <p className="text-[11.5px] text-slate-300 leading-snug">{act.desc}</p>
                         </div>
                       );
                     })}
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[8px] text-slate-500 font-mono">
+                  <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 font-mono">
                     <span>💡 {lang === 'KO' ? '중복 없는 독립 프리셋' : 'Non-overlapping Preset'}</span>
                     <span 
                       className="text-indigo-400 hover:text-indigo-300 underline cursor-pointer" 
@@ -1188,17 +1188,17 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     title={lang === 'KO' ? '적용/해제 서비스 목록 및 파워쉘 명령 상세 보기' : 'View Apply/Disable services and PowerShell script'}
                     className="p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all active:scale-95 border border-white/10 flex items-center justify-center cursor-pointer shrink-0"
                   >
-                    <SYSTEM_ICONS.List className="w-3.5 h-3.5" />
+                    <SYSTEM_ICONS.List className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     disabled={isExecuting}
                     onClick={() => handlePresetAction(preset, 'apply')}
                     title={lang === 'KO' ? '이 프리셋의 기능 서비스를 활성화(켜기)합니다.' : 'Enable services in this feature preset.'}
-                    className={`flex-1 py-2.5 ${preset.btnColor} text-white text-[10px] font-black uppercase rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1`}
+                    className={`flex-1 py-2.5 ${preset.btnColor} text-white text-[12.5px] font-black uppercase rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1`}
                   >
                     {isApplyingThis ? (
-                      <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     ) : (
                       <span>{presetStatus === 'optimized' ? (lang === 'KO' ? '재적용' : 'Re-enable') : (lang === 'KO' ? '기능 켜기' : 'Enable')}</span>
                     )}
@@ -1208,10 +1208,10 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     disabled={isExecuting}
                     onClick={() => handlePresetAction(preset, 'disable')}
                     title={lang === 'KO' ? '미사용 시 백그라운드 리소스 절약을 위해 이 프리셋 서비스를 중지·비활성화합니다.' : 'Stop and disable unused services in this preset to save resources.'}
-                    className="px-3.5 py-2.5 bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/30 text-[10px] font-black uppercase rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center shrink-0"
+                    className="px-3.5 py-2.5 bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/30 text-[12.5px] font-black uppercase rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center shrink-0"
                   >
                     {isDisablingThis ? (
-                      <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     ) : (
                       <span>{lang === 'KO' ? '해제(경량)' : 'Disable'}</span>
                     )}
@@ -1233,10 +1233,10 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                   {React.createElement(inspectingPreset.icon, { className: "w-6 h-6" })}
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider">{inspectingPreset.title}</h3>
-                  <p className="text-[10px] text-slate-400 mt-0.5">{inspectingPreset.desc}</p>
+                  <h3 className="text-base font-black text-white uppercase tracking-wider">{inspectingPreset.title}</h3>
+                  <p className="text-[13px] text-slate-300 mt-0.5 leading-snug">{inspectingPreset.desc}</p>
                   {inspectingPreset.roleHint && (
-                    <p className="text-[10px] text-amber-300/90 font-bold mt-1">※ {inspectingPreset.roleHint}</p>
+                    <p className="text-[12.5px] text-amber-300 font-bold mt-1">※ {inspectingPreset.roleHint}</p>
                   )}
                 </div>
               </div>
@@ -1254,7 +1254,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               <button
                 type="button"
                 onClick={() => setInspectMode('apply')}
-                className={`flex-1 py-2 px-3 rounded-xl text-[10px] font-black uppercase tracking-wider border transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider border transition-all cursor-pointer ${
                   inspectMode === 'apply'
                     ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300'
                     : 'bg-white/5 border-white/5 text-slate-400 hover:text-white'
@@ -1265,7 +1265,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               <button
                 type="button"
                 onClick={() => setInspectMode('disable')}
-                className={`flex-1 py-2 px-3 rounded-xl text-[10px] font-black uppercase tracking-wider border transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider border transition-all cursor-pointer ${
                   inspectMode === 'disable'
                     ? 'bg-rose-600/20 border-rose-500 text-rose-300'
                     : 'bg-white/5 border-white/5 text-slate-400 hover:text-white'
@@ -1282,10 +1282,10 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 return (
                   <>
                     <div>
-                      <h4 className={`text-[11px] font-black uppercase tracking-widest mb-2 flex items-center gap-2 ${
+                      <h4 className={`text-[13.5px] font-black uppercase tracking-wider mb-2 flex items-center gap-2 ${
                         inspectMode === 'apply' ? 'text-emerald-400' : 'text-rose-400'
                       }`}>
-                        <SYSTEM_ICONS.Check className="w-3.5 h-3.5" />
+                        <SYSTEM_ICONS.Check className="w-4 h-4" />
                         {inspectMode === 'apply'
                           ? (lang === 'KO' ? '적용 시 실행 대상 서비스 목록 (현재 상태 비교)' : 'Services Applied by Preset (Live Comparison)')
                           : (lang === 'KO' ? '해제 시 중지·비활성 대상 서비스 목록 (현재 상태 비교)' : 'Services Disabled/Reverted by Preset (Live Comparison)')} ({activeActions.length})
@@ -1296,19 +1296,19 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                           const liveSt = liveSvc ? String(liveSvc.StartType || '') : '';
                           const liveRun = liveSvc ? (liveSvc.Status === 4 || String(liveSvc.Status || '').toLowerCase() === 'running') : false;
                           return (
-                            <div key={act.service} className="p-3 bg-slate-800/60 border border-white/5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div key={act.service} className="p-3.5 bg-slate-800/60 border border-white/5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <div className="flex items-start gap-2.5">
-                                <span className="text-[9px] font-mono text-slate-500 mt-0.5">{idx + 1}.</span>
+                                <span className="text-xs font-mono text-slate-400 mt-0.5">{idx + 1}.</span>
                                 <div>
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-[11px] font-mono font-black text-indigo-300">{act.service}</span>
-                                    <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-slate-950/70 text-slate-300 border border-white/10">
+                                    <span className="text-[13.5px] font-mono font-black text-indigo-300">{act.service}</span>
+                                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950/70 text-slate-300 border border-white/10">
                                       {liveSvc
                                         ? `${lang === 'KO' ? '현재' : 'Now'}: ${liveSt} (${liveRun ? 'Running' : 'Stopped'})`
                                         : (lang === 'KO' ? '현재 OS 미설치' : 'Not on OS')}
                                     </span>
-                                    <span className="text-[9px] text-slate-500">➔</span>
-                                    <span className={`text-[8px] font-mono px-1.5 py-0.5 rounded font-bold uppercase ${
+                                    <span className="text-xs text-slate-400">➔</span>
+                                    <span className={`text-[11px] font-mono px-2 py-0.5 rounded font-bold uppercase ${
                                       act.startup.includes('Auto')
                                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                                         : act.startup.includes('Disabled')
@@ -1318,17 +1318,17 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                                       {act.startup}
                                     </span>
                                     {act.isStart && (
-                                      <span className="text-[8px] font-mono px-1.5 py-0.5 rounded font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 uppercase">
+                                      <span className="text-[11px] font-mono px-2 py-0.5 rounded font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 uppercase">
                                         START
                                       </span>
                                     )}
                                     {act.isStop && (
-                                      <span className="text-[8px] font-mono px-1.5 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase">
+                                      <span className="text-[11px] font-mono px-2 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase">
                                         STOP
                                       </span>
                                     )}
                                   </div>
-                                  <p className="text-[10px] text-slate-400 mt-0.5">{act.desc}</p>
+                                  <p className="text-[12.5px] text-slate-300 mt-1">{act.desc}</p>
                                 </div>
                               </div>
                             </div>
@@ -1338,11 +1338,11 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     </div>
 
                     <div>
-                      <h4 className="text-[11px] font-black text-indigo-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                        <SYSTEM_ICONS.Terminal className="w-3.5 h-3.5 text-indigo-400" />
+                      <h4 className="text-[13.5px] font-black text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <SYSTEM_ICONS.Terminal className="w-4 h-4 text-indigo-400" />
                         {lang === 'KO' ? '실행될 PowerShell 스크립트' : 'PowerShell Script to Execute'}
                       </h4>
-                      <div className="p-3 bg-black/60 border border-white/10 rounded-xl font-mono text-[9px] text-slate-300 overflow-x-auto custom-scrollbar space-y-1">
+                      <div className="p-3.5 bg-black/60 border border-white/10 rounded-xl font-mono text-xs text-slate-300 overflow-x-auto custom-scrollbar space-y-1">
                         {activeCmds.map((cmd: string, cIdx: number) => (
                           <div key={cIdx} className={`${inspectMode === 'apply' ? 'text-emerald-400/90' : 'text-rose-400/90'} whitespace-pre`}>{cmd}</div>
                         ))}
@@ -1357,7 +1357,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               <button
                 type="button"
                 onClick={() => setInspectingPreset(null)}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-black uppercase rounded-xl transition-all cursor-pointer"
+                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[12.5px] font-black uppercase rounded-xl transition-all cursor-pointer"
               >
                 {lang === 'KO' ? '닫기' : 'Close'}
               </button>
@@ -1369,7 +1369,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                   setInspectingPreset(null);
                   await handlePresetAction(target, 'disable');
                 }}
-                className="px-4 py-2.5 bg-rose-600/80 hover:bg-rose-600 text-white text-[10px] font-black uppercase rounded-xl transition-all shadow-lg active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2.5 bg-rose-600/80 hover:bg-rose-600 text-white text-[12.5px] font-black uppercase rounded-xl transition-all shadow-lg active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {lang === 'KO' ? '프리셋 해제' : 'Disable Preset'}
               </button>
@@ -1381,7 +1381,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                   setInspectingPreset(null);
                   await handlePresetAction(target, 'apply');
                 }}
-                className={`px-5 py-2.5 ${inspectingPreset.btnColor} text-white text-[10px] font-black uppercase rounded-xl transition-all shadow-lg active:scale-95 disabled:opacity-50 cursor-pointer`}
+                className={`px-5 py-2.5 ${inspectingPreset.btnColor} text-white text-[12.5px] font-black uppercase rounded-xl transition-all shadow-lg active:scale-95 disabled:opacity-50 cursor-pointer`}
               >
                 {isExecuting ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mx-auto"></div> : (lang === 'KO' ? '지금 즉시 적용' : 'Apply Now')}
               </button>
@@ -1394,23 +1394,23 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       <div className="bg-slate-900/40 border border-white/5 rounded-3xl p-8 shadow-2xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
           <div>
-            <h3 className="text-[11px] font-black text-indigo-400 uppercase italic tracking-widest leading-none mb-1">Service Intelligence Console</h3>
-            <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">{lang === 'KO' ? '시스템 서비스 실시간 제어 & 시작 유형 관리' : 'Real-time System Service & Startup Type Management'}</p>
+            <h3 className="text-sm font-black text-indigo-400 uppercase italic tracking-widest leading-none mb-1.5">Service Intelligence Console</h3>
+            <p className="text-[12.5px] text-slate-400 font-bold tracking-wide">{lang === 'KO' ? '시스템 서비스 실시간 제어 & 시작 유형 관리' : 'Real-time System Service & Startup Type Management'}</p>
           </div>
           
           {/* Status Metric Badges */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="px-3 py-1.5 bg-indigo-950/30 border border-indigo-500/20 rounded-xl flex items-center gap-2">
-              <span className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'KO' ? '전체' : 'Total'}:</span>
-              <span className="text-[11px] text-indigo-400 font-mono font-black">{stats.total}</span>
+            <div className="px-3.5 py-1.5 bg-indigo-950/30 border border-indigo-500/20 rounded-xl flex items-center gap-2">
+              <span className="text-xs text-slate-400 uppercase font-bold">{lang === 'KO' ? '전체' : 'Total'}:</span>
+              <span className="text-[13.5px] text-indigo-400 font-mono font-black">{stats.total}</span>
             </div>
-            <div className="px-3 py-1.5 bg-emerald-950/30 border border-emerald-500/20 rounded-xl flex items-center gap-2">
-              <span className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'KO' ? '실행 중' : 'Running'}:</span>
-              <span className="text-[11px] text-emerald-400 font-mono font-black">{stats.running}</span>
+            <div className="px-3.5 py-1.5 bg-emerald-950/30 border border-emerald-500/20 rounded-xl flex items-center gap-2">
+              <span className="text-xs text-slate-400 uppercase font-bold">{lang === 'KO' ? '실행 중' : 'Running'}:</span>
+              <span className="text-[13.5px] text-emerald-400 font-mono font-black">{stats.running}</span>
             </div>
-            <div className="px-3 py-1.5 bg-rose-950/30 border border-rose-500/20 rounded-xl flex items-center gap-2">
-              <span className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'KO' ? '중지됨' : 'Stopped'}:</span>
-              <span className="text-[11px] text-rose-400 font-mono font-black">{stats.stopped}</span>
+            <div className="px-3.5 py-1.5 bg-rose-950/30 border border-rose-500/20 rounded-xl flex items-center gap-2">
+              <span className="text-xs text-slate-400 uppercase font-bold">{lang === 'KO' ? '중지됨' : 'Stopped'}:</span>
+              <span className="text-[13.5px] text-rose-400 font-mono font-black">{stats.stopped}</span>
             </div>
           </div>
         </div>
@@ -1427,7 +1427,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                   onClick={() => setIsCategoryMenuOpen((prev) => !prev)}
                   aria-expanded={isCategoryMenuOpen}
                   aria-haspopup="listbox"
-                  className={`w-full sm:w-80 flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-xl border text-left transition-all ${
+                  className={`w-full sm:w-[340px] flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all ${
                     isCategoryMenuOpen || category !== 'all'
                       ? 'bg-slate-900 border-indigo-500/40 text-white shadow-lg shadow-indigo-950/30'
                       : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-200'
@@ -1435,20 +1435,20 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <span className={`w-2 h-2 rounded-full shrink-0 ${SERVICE_CATEGORY_MAP[category].dotColor}`} />
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 shrink-0">
+                    <span className="text-xs font-black uppercase tracking-wider text-slate-400 shrink-0">
                       {lang === 'KO' ? '카테고리' : 'Category'}
                     </span>
-                    <span className="text-[11px] font-bold text-white truncate">
+                    <span className="text-[13.5px] font-bold text-white truncate">
                       {lang === 'KO' ? SERVICE_CATEGORY_MAP[category].ko : SERVICE_CATEGORY_MAP[category].en}
                     </span>
                   </span>
 
                   <span className="flex items-center gap-2 shrink-0">
-                    <span className="px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[9px] font-mono font-black">
+                    <span className="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[11.5px] font-mono font-black">
                       {categoryCounts[category] || 0}
                     </span>
                     <svg
-                      className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${isCategoryMenuOpen ? 'rotate-180 text-indigo-400' : ''}`}
+                      className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${isCategoryMenuOpen ? 'rotate-180 text-indigo-400' : ''}`}
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -1459,24 +1459,24 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 </button>
 
                 {isCategoryMenuOpen && (
-                  <div className="absolute left-0 top-full mt-2 z-50 w-full sm:w-[540px] lg:w-[660px] bg-slate-900/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in duration-150">
+                  <div className="absolute left-0 top-full mt-2 z-50 w-full sm:w-[560px] lg:w-[680px] bg-slate-900/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in duration-150">
                     {/* Dropdown Search Header */}
                     <div className="p-3 border-b border-white/10 bg-slate-950/60 flex items-center gap-2">
                       <div className="relative flex-1">
-                        <SYSTEM_ICONS.Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
+                        <SYSTEM_ICONS.Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                         <input
                           type="text"
                           autoFocus
                           value={categoryMenuSearch}
                           onChange={(e) => setCategoryMenuSearch(e.target.value)}
                           placeholder={lang === 'KO' ? '개별 카테고리 또는 키워드 검색 (예: 블루투스, 프린터, 방화벽)...' : 'Search individual categories (e.g. Bluetooth, Printer, Firewall)...'}
-                          className="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-7 py-1.5 text-[11px] text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                          className="w-full bg-white/5 border border-white/10 rounded-xl pl-9 pr-8 py-2 text-[13.5px] text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
                         />
                         {categoryMenuSearch && (
                           <button
                             type="button"
                             onClick={() => setCategoryMenuSearch('')}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-[10px] px-1"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1"
                           >
                             ✕
                           </button>
@@ -1489,7 +1489,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                           setCategoryMenuSearch('');
                           setIsCategoryMenuOpen(false);
                         }}
-                        className={`px-2.5 py-1.5 rounded-xl text-[9px] font-black uppercase border transition-all shrink-0 ${
+                        className={`px-3 py-2 rounded-xl text-[11.5px] font-black uppercase border transition-all shrink-0 ${
                           category === 'all'
                             ? 'bg-indigo-600 text-white border-indigo-400/50'
                             : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10'
@@ -1500,23 +1500,23 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     </div>
 
                     {/* Grouped Individual Categories List */}
-                    <div className="max-h-[380px] overflow-y-auto custom-scrollbar p-3 space-y-3.5">
+                    <div className="max-h-[400px] overflow-y-auto custom-scrollbar p-3.5 space-y-4">
                       {filteredCategoryMenuGroups.length === 0 ? (
-                        <div className="py-10 text-center text-[10px] text-slate-500 font-bold uppercase tracking-widest">
+                        <div className="py-10 text-center text-xs text-slate-500 font-bold uppercase tracking-widest">
                           {lang === 'KO' ? '일치하는 카테고리가 없습니다' : 'No matching category'}
                         </div>
                       ) : (
                         filteredCategoryMenuGroups.map(({ group, items }) => (
                           <div key={group.id}>
-                            <div className="flex items-center justify-between px-1.5 mb-1.5">
-                              <span className="text-[9px] font-black uppercase tracking-widest text-indigo-400">
+                            <div className="flex items-center justify-between px-1.5 mb-2">
+                              <span className="text-[11.5px] font-black uppercase tracking-widest text-indigo-400">
                                 {lang === 'KO' ? group.ko : group.en}
                               </span>
-                              <span className="text-[9px] font-mono text-slate-500">
+                              <span className="text-[11.5px] font-mono text-slate-400">
                                 {items.length} {lang === 'KO' ? '항목' : 'items'}
                               </span>
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                               {items.map((cat) => {
                                 const isActive = category === cat.id;
                                 const count = categoryCounts[cat.id] || 0;
@@ -1531,7 +1531,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                                       setCategoryMenuSearch('');
                                       setIsCategoryMenuOpen(false);
                                     }}
-                                    className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-all ${
+                                    className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-all ${
                                       isActive
                                         ? cat.activeClass
                                         : isEmpty
@@ -1542,16 +1542,16 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-1.5">
                                         <span className={`w-2 h-2 rounded-full shrink-0 ${cat.dotColor}`} />
-                                        <span className="text-[11px] font-bold truncate">
+                                        <span className="text-[13.5px] font-bold truncate">
                                           {lang === 'KO' ? cat.ko : cat.en}
                                         </span>
                                       </div>
-                                      <p className="text-[9px] text-slate-400 truncate mt-0.5 pl-3.5">
+                                      <p className="text-[11.5px] text-slate-400 truncate mt-0.5 pl-3.5">
                                         {lang === 'KO' ? cat.descKo : cat.descEn}
                                       </p>
                                     </div>
                                     <span
-                                      className={`text-[9px] font-mono font-black px-1.5 py-0.5 rounded-md shrink-0 ${
+                                      className={`text-[11.5px] font-mono font-black px-2 py-0.5 rounded-md shrink-0 ${
                                         isActive
                                           ? 'bg-indigo-500/30 text-white border border-indigo-400/40'
                                           : 'bg-black/35 text-slate-400'
@@ -1573,19 +1573,19 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
 
               {/* Service Search Input */}
               <div className="relative flex-1 max-w-sm">
-                <SYSTEM_ICONS.Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
+                <SYSTEM_ICONS.Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                 <input
                   type="text"
                   placeholder={lang === 'KO' ? '서비스 명칭, 키 또는 카테고리 검색...' : 'Search service name, key or category...'}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-white/5 border border-white/5 rounded-xl pl-9 pr-8 py-2 text-[11px] text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 w-full transition-all"
+                  className="bg-white/5 border border-white/5 rounded-xl pl-10 pr-8 py-2.5 text-[13.5px] text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 w-full transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-[10px] font-bold px-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1"
                     title={lang === 'KO' ? '검색 지우기' : 'Clear search'}
                   >
                     ✕
@@ -1600,42 +1600,42 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 <button
                   type="button"
                   onClick={() => setFilter('all')}
-                  className={`px-2.5 py-1 text-[9px] font-black uppercase rounded-lg transition-all ${filter === 'all' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black uppercase rounded-lg transition-all ${filter === 'all' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   ALL
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilter('running')}
-                  className={`px-2.5 py-1 text-[9px] font-black uppercase rounded-lg transition-all ${filter === 'running' ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black uppercase rounded-lg transition-all ${filter === 'running' ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   RUN
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilter('stopped')}
-                  className={`px-2.5 py-1 text-[9px] font-black uppercase rounded-lg transition-all ${filter === 'stopped' ? 'bg-rose-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black uppercase rounded-lg transition-all ${filter === 'stopped' ? 'bg-rose-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   STP
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilter('auto')}
-                  className={`px-2.5 py-1 text-[9px] font-black uppercase rounded-lg transition-all ${filter === 'auto' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black uppercase rounded-lg transition-all ${filter === 'auto' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   AUTO
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilter('manual')}
-                  className={`px-2.5 py-1 text-[9px] font-black uppercase rounded-lg transition-all ${filter === 'manual' ? 'bg-cyan-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black uppercase rounded-lg transition-all ${filter === 'manual' ? 'bg-cyan-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   MAN
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilter('disabled')}
-                  className={`px-2.5 py-1 text-[9px] font-black uppercase rounded-lg transition-all ${filter === 'disabled' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black uppercase rounded-lg transition-all ${filter === 'disabled' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
                 >
                   DIS
                 </button>
@@ -1649,8 +1649,8 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 <button
                   type="button"
                   onClick={() => setSortMode('name')}
-                  className={`px-2 py-1 text-[9px] font-black rounded-lg transition-all cursor-pointer ${
-                    sortMode === 'name' ? 'bg-slate-700 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black rounded-lg transition-all cursor-pointer ${
+                    sortMode === 'name' ? 'bg-slate-700 text-white shadow' : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   {lang === 'KO' ? '이름순' : 'Name'}
@@ -1659,8 +1659,8 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                   type="button"
                   onClick={() => setSortMode('dep-start')}
                   title={lang === 'KO' ? '기반 서비스(Lv.0) → 상위 응용 서비스 순 (시작 권장 순서)' : 'Base (Lv.0) → Application Services (Recommended Start Order)'}
-                  className={`px-2 py-1 text-[9px] font-black rounded-lg transition-all cursor-pointer ${
-                    sortMode === 'dep-start' ? 'bg-emerald-600 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black rounded-lg transition-all cursor-pointer ${
+                    sortMode === 'dep-start' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   {lang === 'KO' ? '시작순 ↓' : 'Start ↓'}
@@ -1669,8 +1669,8 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                   type="button"
                   onClick={() => setSortMode('dep-stop')}
                   title={lang === 'KO' ? '상위 응용 서비스 → 기반 서비스(Lv.0) 순 (중지 권장 순서)' : 'Application → Base (Lv.0) Services (Recommended Stop Order)'}
-                  className={`px-2 py-1 text-[9px] font-black rounded-lg transition-all cursor-pointer ${
-                    sortMode === 'dep-stop' ? 'bg-amber-600 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+                  className={`px-2.5 py-1.5 text-[11.5px] font-black rounded-lg transition-all cursor-pointer ${
+                    sortMode === 'dep-stop' ? 'bg-amber-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   {lang === 'KO' ? '중지순 ↓' : 'Stop ↓'}
@@ -1687,7 +1687,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     setCategoryMenuSearch('');
                     setSortMode('name');
                   }}
-                  className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[9px] font-black uppercase text-slate-300 hover:text-white transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11.5px] font-black uppercase text-slate-300 hover:text-white transition-all cursor-pointer"
                 >
                   {lang === 'KO' ? '필터 초기화' : 'Reset'}
                 </button>
@@ -1696,14 +1696,14 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
           </div>
 
           {/* Active Category & Dependency Context Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-950/40 border border-white/5 rounded-xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-950/40 border border-white/5 rounded-xl">
             <div className="flex items-center gap-2 min-w-0">
-              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${SERVICE_CATEGORY_MAP[category].dotColor}`} />
-              <span className="text-[10px] font-black text-slate-200 shrink-0">
+              <span className={`w-2 h-2 rounded-full shrink-0 ${SERVICE_CATEGORY_MAP[category].dotColor}`} />
+              <span className="text-[12.5px] font-black text-slate-200 shrink-0">
                 {lang === 'KO' ? SERVICE_CATEGORY_MAP[category].ko : SERVICE_CATEGORY_MAP[category].en}
               </span>
-              <span className="text-[10px] text-slate-600">•</span>
-              <span className="text-[10px] text-slate-400 truncate">
+              <span className="text-[12.5px] text-slate-600">•</span>
+              <span className="text-[12.5px] text-slate-300 truncate">
                 {sortMode === 'dep-start'
                   ? (lang === 'KO'
                       ? '의존성 시작 권장 순(Lv.0 기반 → 상위 응용): 위에서 아래 순서로 시작하면 안전합니다.'
@@ -1719,7 +1719,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               <button
                 type="button"
                 onClick={() => setCategory('all')}
-                className="text-[9px] font-bold text-indigo-400 hover:text-indigo-300 transition-colors shrink-0 cursor-pointer"
+                className="text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors shrink-0 cursor-pointer"
               >
                 {lang === 'KO' ? '전체 서비스 보기 ✕' : 'View All ✕'}
               </button>
@@ -1728,29 +1728,29 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
         </div>
 
         <div className="bg-slate-950/40 rounded-2xl border border-white/5 overflow-hidden">
-          <div className="max-h-[540px] overflow-y-auto custom-scrollbar">
+          <div className="max-h-[580px] overflow-y-auto custom-scrollbar">
             <table className="w-full text-left border-collapse">
               <thead className="sticky top-0 bg-slate-900 z-10">
                 <tr className="border-b border-white/5">
-                  <th className="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">{lang === 'KO' ? '서비스 명칭' : 'Service Display Name'}</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-widest w-24 text-center">Status</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-widest w-36 text-center">Start Type</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-widest w-52 text-right">Actions</th>
+                  <th className="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest">{lang === 'KO' ? '서비스 명칭' : 'Service Display Name'}</th>
+                  <th className="px-5 py-4 text-xs font-black text-slate-400 uppercase tracking-widest w-28 text-center">Status</th>
+                  <th className="px-5 py-4 text-xs font-black text-slate-400 uppercase tracking-widest w-40 text-center">Start Type</th>
+                  <th className="px-6 py-4 text-xs font-black text-slate-400 uppercase tracking-widest w-56 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoadingServices ? (
                   Array.from({ length: 6 }).map((_, i) => (
                     <tr key={i} className="border-b border-white/5 animate-pulse">
-                      <td className="px-6 py-4"><div className="h-3 w-48 bg-white/5 rounded" /></td>
-                      <td className="px-6 py-4"><div className="h-4 w-16 bg-white/5 rounded-full mx-auto" /></td>
-                      <td className="px-6 py-4"><div className="h-3 w-20 bg-white/5 rounded mx-auto" /></td>
+                      <td className="px-6 py-4"><div className="h-3.5 w-48 bg-white/5 rounded" /></td>
+                      <td className="px-5 py-4"><div className="h-5 w-20 bg-white/5 rounded-full mx-auto" /></td>
+                      <td className="px-5 py-4"><div className="h-4 w-24 bg-white/5 rounded mx-auto" /></td>
                       <td className="px-6 py-4"><div className="h-8 w-36 bg-white/5 rounded-lg ml-auto" /></td>
                     </tr>
                   ))
                 ) : filteredServices.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="px-6 py-20 text-center text-[10px] text-slate-500 uppercase font-black tracking-widest">
+                    <td colSpan={4} className="px-6 py-20 text-center text-xs text-slate-400 uppercase font-black tracking-widest">
                       {lang === 'KO' ? '일치하는 서비스가 없습니다' : 'No matching services found'}
                     </td>
                   </tr>
@@ -1777,34 +1777,34 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
 
                     return (
                       <tr key={svc.Name} className="border-b border-white/5 hover:bg-white/5 transition-colors group/row">
-                        <td className="px-6 py-3.5">
-                          <p className="text-[11px] font-bold text-white leading-none mb-1.5 group-hover/row:text-indigo-400 transition-colors">
+                        <td className="px-6 py-4">
+                          <p className="text-[14px] font-bold text-white leading-snug mb-1.5 group-hover/row:text-indigo-400 transition-colors">
                             {resolved.displayName}
                           </p>
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <p className="text-[9px] text-slate-500 uppercase font-mono">{svc.Name}</p>
+                            <p className="text-xs text-slate-400 uppercase font-mono">{svc.Name}</p>
                             <button
                               type="button"
                               onClick={() => setCategory(svcCategory)}
                               title={lang === 'KO' ? `${catMeta.ko} 카테고리로 필터링` : `Filter by ${catMeta.en}`}
-                              className={`inline-flex items-center gap-1 text-[8px] px-1.5 py-0.5 rounded border font-bold transition-opacity hover:opacity-100 ${catMeta.badgeClass}`}
+                              className={`inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded border font-bold transition-opacity hover:opacity-100 ${catMeta.badgeClass}`}
                             >
-                              <span className={`w-1 h-1 rounded-full ${catMeta.dotColor}`} />
+                              <span className={`w-1.5 h-1.5 rounded-full ${catMeta.dotColor}`} />
                               {lang === 'KO' ? catMeta.ko : catMeta.en}
                             </button>
                             {isCritical && (
                               <span
                                 title={lang === 'KO' ? protection.reasonKo : protection.reasonEn}
-                                className="inline-flex items-center gap-1 text-[8px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35 font-black uppercase"
+                                className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35 font-black uppercase"
                               >
-                                <SYSTEM_ICONS.Shield className="w-2.5 h-2.5 text-amber-400" />
+                                <SYSTEM_ICONS.Shield className="w-3 h-3 text-amber-400" />
                                 {lang === 'KO' ? '핵심 보호' : 'CORE PROTECTED'}
                               </span>
                             )}
                             {(sortMode !== 'name' || hasDeps) && (
                               <span
                                 title={depTooltip || (lang === 'KO' ? '의존성 계층 정보' : 'Dependency hierarchy')}
-                                className="inline-flex items-center gap-1 text-[8px] font-mono px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-white/10 font-bold"
+                                className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-white/10 font-bold"
                               >
                                 {sortMode !== 'name' && <span className="text-indigo-300 font-black">Lv.{depNode.level}</span>}
                                 {hasDeps && (
@@ -1817,32 +1817,32 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                               </span>
                             )}
                             {resolved.isCorruptedFixed && (
-                              <span className="text-[7px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold uppercase" title="Corrupted or unresolved DLL resource path normalized">
+                              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold uppercase" title="Corrupted or unresolved DLL resource path normalized">
                                 {lang === 'KO' ? '복원됨' : 'AUTO-HEALED'}
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="px-6 py-3.5 text-center">
-                          <span className={`px-2.5 py-1 rounded-full text-[8px] font-black uppercase tracking-tighter shadow-sm border inline-block ${
-                            isRunning ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border-rose-500/20 opacity-60'
+                        <td className="px-5 py-4 text-center">
+                          <span className={`px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-tight shadow-sm border inline-block ${
+                            isRunning ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border-rose-500/20 opacity-75'
                           }`}>
                             {isRunning ? 'Running' : 'Stopped'}
                           </span>
                         </td>
-                        <td className="px-6 py-3.5 text-center">
+                        <td className="px-5 py-4 text-center">
                           <select
                             value={startTypeStr.includes('Auto') ? 'Automatic' : startTypeStr.includes('Manual') ? 'Manual' : 'Disabled'}
                             onChange={(e) => handleServiceAction(svc.Name, 'set-starttype', resolved.displayName, { startType: e.target.value })}
                             disabled={isBusy}
-                            className="bg-slate-900 border border-white/10 text-slate-300 text-[10px] font-mono font-bold rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 cursor-pointer disabled:opacity-50"
+                            className="bg-slate-900 border border-white/10 text-slate-200 text-[12.5px] font-mono font-bold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 cursor-pointer disabled:opacity-50"
                           >
                             <option value="Automatic">Automatic</option>
                             <option value="Manual">Manual</option>
                             <option value="Disabled">Disabled</option>
                           </select>
                         </td>
-                        <td className="px-6 py-3.5">
+                        <td className="px-6 py-4">
                           <div className="flex items-center justify-end gap-2">
                             {isRunning ? (
                               <button
@@ -1859,20 +1859,20 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                                           : `${depNode.dependedBy.length} dependent service(s) linked`)
                                       : undefined
                                 }
-                                className={`px-3 py-1.5 text-[9px] font-black uppercase rounded-lg border transition-all active:scale-95 disabled:opacity-50 inline-flex items-center gap-1 cursor-pointer ${
+                                className={`px-3.5 py-1.5 text-xs font-black uppercase rounded-lg border transition-all active:scale-95 disabled:opacity-50 inline-flex items-center gap-1 cursor-pointer ${
                                   isCritical
                                     ? 'bg-amber-500/15 hover:bg-rose-600 text-amber-300 hover:text-white border-amber-500/40'
-                                    : 'bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border-rose-500/20'
+                                    : 'bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white border-rose-500/20'
                                 }`}
                               >
-                                {isCritical && <SYSTEM_ICONS.Shield className="w-3 h-3" />}
+                                {isCritical && <SYSTEM_ICONS.Shield className="w-3.5 h-3.5" />}
                                 STOP
                               </button>
                             ) : (
                               <button
                                 onClick={() => handleServiceAction(svc.Name, 'start', resolved.displayName)}
                                 disabled={isBusy}
-                                className="px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-white text-[9px] font-black uppercase rounded-lg border border-emerald-500/20 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                                className="px-3.5 py-1.5 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-white text-xs font-black uppercase rounded-lg border border-emerald-500/20 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
                               >
                                 START
                               </button>
@@ -1880,10 +1880,10 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                             <button
                               onClick={() => handleServiceAction(svc.Name, 'restart', resolved.displayName)}
                               disabled={isBusy}
-                              className="p-1.5 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg border border-white/5 transition-all disabled:opacity-50 cursor-pointer"
+                              className="p-2 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg border border-white/5 transition-all disabled:opacity-50 cursor-pointer"
                               title={lang === 'KO' ? '서비스 재시작' : 'Restart Service'}
                             >
-                              <SYSTEM_ICONS.Refresh className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
+                              <SYSTEM_ICONS.Refresh className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`} />
                             </button>
                           </div>
                         </td>
@@ -1894,13 +1894,13 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               </tbody>
             </table>
           </div>
-          <div className="px-6 py-3 bg-slate-900 border-t border-white/5 flex items-center justify-between">
-            <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest">
+          <div className="px-6 py-3.5 bg-slate-900 border-t border-white/5 flex items-center justify-between">
+            <p className="text-xs text-slate-300 font-black uppercase tracking-wider">
               {lang === 'KO'
                 ? `${SERVICE_CATEGORY_MAP[category].ko} · ${filteredServices.length}개 서비스 표시 중 (전체 ${services.length}개)`
                 : `${SERVICE_CATEGORY_MAP[category].en} · Showing ${filteredServices.length} of ${services.length} Services`}
             </p>
-            <p className="text-[9px] text-slate-500 font-mono font-bold">{lastRefreshedAt}</p>
+            <p className="text-xs text-slate-400 font-mono font-bold">{lastRefreshedAt}</p>
           </div>
         </div>
       </div>

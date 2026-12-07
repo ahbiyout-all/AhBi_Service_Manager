@@ -1,3 +1,20 @@
+# 🛠 AhBi_Service_Manager v1.3.1 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.3.1 (Global Typography & Console Readability Upgrade)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. 전체 UI 폰트 크기 상향 및 가독성 전면 개선 (`src/index.css`, `src/App.tsx`, `src/tabs/ServicesTab.tsx` 외)
+- **초소형 폰트 일괄 상향**: 화면 전반에 걸쳐 작게 표시되던 `7px~11px` 고정 픽셀 폰트를 최소 `11px`(보조 배지) 및 `12px~16px`(본문·버튼·서비스명·입력창·헤더/푸터·모달·툴팁) 규격으로 일괄 확대했습니다.
+- **루트 스케일 정규화 및 컨테이너 확장**: `html` 기본 폰트 배율을 `100%`로 정규화해 `rem`/`px` 단위 간 시각적 균형을 맞추고, 메인 콘텐츠 영역 폭(`max-w-6xl`)과 테이블·툴팁·카테고리 드롭다운 너비를 넓혀 글자가 겹치거나 답답하지 않도록 조정했습니다.
+
+### 2. 화면 확대/축소 배율 범위 확장 (`src/store/useAppStore.ts`, `src/components/Header.tsx`, `src/App.tsx`)
+- **UI 스케일 범위 상향(`85% ~ 140%`)**: 설정 창의 화면 배율 슬라이더와 프리셋 버튼(`[85%, 100%, 110%, 125%, 140%]`), `Ctrl + 마우스 휠` 확대 범위를 최대 `140%`까지 확장해 고해상도(FHD/QHD/4K) 모니터에서도 편안하게 볼 수 있도록 개선했습니다.
+
+---
+
 # 🛠 AhBi_Service_Manager v1.3.0 마이너 노트 (Patch Notes)
 
 ## 📅 패치 개요

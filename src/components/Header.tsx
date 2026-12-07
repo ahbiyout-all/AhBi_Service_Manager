@@ -79,7 +79,7 @@ const Header: React.FC<HeaderProps> = ({
   }, [isSettingsOpen]);
 
   return (
-    <header className={`h-16 border-b border-white/5 ${theme.isLight ? 'bg-white/80' : 'bg-slate-950/80'} flex items-center px-6 justify-between shrink-0 backdrop-blur-3xl drag relative z-50`}>
+    <header className={`h-[68px] border-b border-white/5 ${theme.isLight ? 'bg-white/80' : 'bg-slate-950/80'} flex items-center px-6 justify-between shrink-0 backdrop-blur-3xl drag relative z-50`}>
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px] ml-[200px]" />
 
       {/* Left: Logo + App Identity + Target Drive */}
@@ -87,7 +87,7 @@ const Header: React.FC<HeaderProps> = ({
         <div
           data-tooltip-title="AhBi_Service_Manager"
           data-tooltip-desc={lang === 'KO' ? 'Windows 시스템 서비스 상태 조회, 시작 유형 변경 및 에디션 표준 최적화 도구' : 'Windows system service control, startup configuration, and edition profile recovery tool'}
-          className={`w-10 h-10 p-1.5 rounded-xl border flex items-center justify-center shrink-0 shadow-lg hover:scale-105 transition-transform ${
+          className={`w-11 h-11 p-1.5 rounded-xl border flex items-center justify-center shrink-0 shadow-lg hover:scale-105 transition-transform ${
             theme.isLight ? 'bg-white border-slate-200/80 shadow-slate-200/50' : 'bg-slate-900/80 border-white/10 shadow-black/40'
           }`}
         >
@@ -106,31 +106,31 @@ const Header: React.FC<HeaderProps> = ({
 
         <div className="flex flex-col">
           <div className="flex items-center gap-2">
-            <span className={`text-sm font-black tracking-tight ${theme.isLight ? 'text-slate-900' : 'text-white'}`}>
+            <span className={`text-base font-black tracking-tight ${theme.isLight ? 'text-slate-900' : 'text-white'}`}>
               AhBi_Service_Manager
             </span>
-            <span className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold border ${
+            <span className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-lg font-mono text-xs font-bold border ${
               theme.isLight ? 'bg-indigo-50 border-indigo-200 text-indigo-700' : 'bg-indigo-950/50 border-indigo-500/30 text-indigo-300'
             }`}>
-              <SYSTEM_ICONS.Settings className="w-3 h-3 text-indigo-400" />
+              <SYSTEM_ICONS.Settings className="w-3.5 h-3.5 text-indigo-400" />
               <span>SCM</span>
             </span>
           </div>
-          <span className="text-[10px] font-mono text-slate-400 hidden sm:block">
+          <span className="text-xs font-mono text-slate-400 hidden sm:block">
             {lang === 'KO' ? '시스템 서비스 관리' : 'System Service Manager'} {editionId ? `• ${editionId}` : ''}
           </span>
         </div>
 
         {detectedDrives && detectedDrives.length > 1 && (
           <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-2xl border bg-white/5 border-white/10">
-            <SYSTEM_ICONS.HardDrive className="w-3.5 h-3.5 text-blue-400" />
+            <SYSTEM_ICONS.HardDrive className="w-4 h-4 text-blue-400" />
             <select
               value={targetDrive}
               onChange={(e) => setTargetDrive(e.target.value)}
-              className="bg-transparent text-blue-400 text-[10px] font-black outline-none cursor-pointer hover:text-blue-300 transition-colors"
+              className="bg-transparent text-blue-400 text-xs font-black outline-none cursor-pointer hover:text-blue-300 transition-colors"
             >
               {detectedDrives.map((d) => (
-                <option key={d.drive} value={d.drive} className="bg-slate-900 text-blue-400 font-sans text-[11px] font-semibold">
+                <option key={d.drive} value={d.drive} className="bg-slate-900 text-blue-400 font-sans text-[13px] font-semibold">
                   {d.drive}:\ {d.name} {d.version !== 'Active' ? `(${d.version})` : ''}
                 </option>
               ))}
@@ -143,7 +143,7 @@ const Header: React.FC<HeaderProps> = ({
       <div className="flex items-center gap-2 no-drag relative z-10">
         <button
           onClick={() => setLang(lang === 'KO' ? 'EN' : 'KO')}
-          className={`px-3 py-1.5 rounded-xl border text-[11px] font-black transition-all cursor-pointer ${
+          className={`px-3.5 py-2 rounded-xl border text-[13px] font-black transition-all cursor-pointer ${
             theme.isLight
               ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'
               : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300 hover:text-white'
@@ -155,7 +155,7 @@ const Header: React.FC<HeaderProps> = ({
 
         <button
           onClick={handleOpenUpdateModal}
-          className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${
+          className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-[13px] font-bold transition-all cursor-pointer ${
             updateInfo?.hasUpdate
               ? 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/40 text-emerald-400'
               : theme.isLight
@@ -164,7 +164,7 @@ const Header: React.FC<HeaderProps> = ({
           }`}
           title={lang === 'KO' ? 'GitHub Releases 업데이트 확인' : 'Check GitHub Releases Updates'}
         >
-          <SYSTEM_ICONS.Download className={`w-3.5 h-3.5 ${updateInfo?.hasUpdate ? 'text-emerald-400' : 'text-indigo-400'}`} />
+          <SYSTEM_ICONS.Download className={`w-4 h-4 ${updateInfo?.hasUpdate ? 'text-emerald-400' : 'text-indigo-400'}`} />
           <span className="hidden sm:inline">
             {updateInfo?.hasUpdate
               ? lang === 'KO'
@@ -181,14 +181,14 @@ const Header: React.FC<HeaderProps> = ({
 
         <button
           onClick={() => setIsSettingsOpen(true)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-[13px] font-bold transition-all cursor-pointer ${
             theme.isLight
               ? 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'
               : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300 hover:text-white'
           }`}
           title={lang === 'KO' ? '테마 및 화면 설정' : 'Theme & Display Settings'}
         >
-          <SYSTEM_ICONS.Settings className="w-3.5 h-3.5 text-indigo-400" />
+          <SYSTEM_ICONS.Settings className="w-4 h-4 text-indigo-400" />
           <span className="hidden sm:inline">{lang === 'KO' ? '설정' : 'Settings'}</span>
         </button>
 
@@ -209,8 +209,8 @@ const Header: React.FC<HeaderProps> = ({
                   theme.isLight ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-white/5'
                 }`}>
                   <div className="flex items-center gap-2.5">
-                    <SYSTEM_ICONS.Settings className="w-4 h-4 text-indigo-400" />
-                    <span className="text-sm font-black tracking-tight">
+                    <SYSTEM_ICONS.Settings className="w-5 h-5 text-indigo-400" />
+                    <span className="text-base font-black tracking-tight">
                       {lang === 'KO' ? '환경 설정' : 'Preferences'}
                     </span>
                   </div>
@@ -225,12 +225,12 @@ const Header: React.FC<HeaderProps> = ({
                 {/* Modal Body */}
                 <div className="flex-1 overflow-y-auto p-6 space-y-5 custom-scrollbar">
                   {/* Theme Picker */}
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                         {lang === 'KO' ? '색상 테마 (13종)' : 'Color Theme (13 Themes)'}
                       </label>
-                      <span className="text-[10px] font-mono text-indigo-400 font-bold">
+                      <span className="text-xs font-mono text-indigo-400 font-bold">
                         {THEMES[themeId]?.name || themeId}
                       </span>
                     </div>
@@ -242,7 +242,7 @@ const Header: React.FC<HeaderProps> = ({
                           <button
                             key={id}
                             onClick={() => setThemeId(id)}
-                            className={`flex items-center gap-2 px-3 py-2 rounded-xl border transition-all text-xs text-left cursor-pointer ${
+                            className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all text-left cursor-pointer ${
                               isSelected
                                 ? 'bg-indigo-500/15 border-indigo-500 text-indigo-400 font-extrabold'
                                 : theme.isLight
@@ -251,7 +251,7 @@ const Header: React.FC<HeaderProps> = ({
                             }`}
                           >
                             <div className={`w-3.5 h-3.5 rounded-full border border-black/10 shrink-0 ${swatch.primary}`} />
-                            <span className="truncate text-[11px] font-bold">{swatch.name}</span>
+                            <span className="truncate text-[13px] font-bold">{swatch.name}</span>
                           </button>
                         );
                       })}
@@ -259,8 +259,8 @@ const Header: React.FC<HeaderProps> = ({
                   </div>
 
                   {/* Language Picker */}
-                  <div className="space-y-2">
-                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                  <div className="space-y-2.5">
+                    <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                       {lang === 'KO' ? '언어 설정' : 'Language'}
                     </label>
                     <div className="flex gap-2">
@@ -271,7 +271,7 @@ const Header: React.FC<HeaderProps> = ({
                         <button
                           key={l.code}
                           onClick={() => setLang(l.code as Language)}
-                          className={`flex-1 px-4 py-2 rounded-xl border text-center transition-all text-xs font-bold cursor-pointer ${
+                          className={`flex-1 px-4 py-2.5 rounded-xl border text-center transition-all text-[13px] font-bold cursor-pointer ${
                             lang === l.code
                               ? 'bg-indigo-500/15 border-indigo-500 text-indigo-400 font-black'
                               : theme.isLight
@@ -290,28 +290,28 @@ const Header: React.FC<HeaderProps> = ({
                     theme.isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/5'
                   }`}>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold">
-                        {lang === 'KO' ? '화면 배율 조정 (75% ~ 125%)' : 'Display Scale (75% ~ 125%)'}
+                      <span className="text-[13px] font-bold">
+                        {lang === 'KO' ? '화면 배율 조정 (85% ~ 140%)' : 'Display Scale (85% ~ 140%)'}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full font-mono text-xs font-black bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[13px] font-black bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
                         {uiScale}%
                       </span>
                     </div>
                     <input
                       type="range"
-                      min={75}
-                      max={125}
+                      min={85}
+                      max={140}
                       step={5}
                       value={uiScale}
                       onChange={(e) => setUiScale(Number(e.target.value))}
                       className="w-full accent-indigo-500 cursor-pointer h-2 bg-slate-700/60 rounded-lg"
                     />
                     <div className="grid grid-cols-5 gap-1.5">
-                      {[75, 85, 100, 115, 125].map((val) => (
+                      {[85, 100, 110, 125, 140].map((val) => (
                         <button
                           key={val}
                           onClick={() => setUiScale(val)}
-                          className={`py-1 rounded-lg text-[10px] font-bold transition-all border cursor-pointer ${
+                          className={`py-1.5 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
                             uiScale === val
                               ? 'bg-indigo-500/20 border-indigo-500 text-indigo-400 font-black'
                               : theme.isLight
@@ -330,10 +330,10 @@ const Header: React.FC<HeaderProps> = ({
                     theme.isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/5'
                   }`}>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold">
+                      <span className="text-[13px] font-bold">
                         {lang === 'KO' ? '호버 툴팁 배율 (70% ~ 150%)' : 'Hover Tooltip Scale (70% ~ 150%)'}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full font-mono text-xs font-black bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[13px] font-black bg-amber-500/20 text-amber-400 border border-amber-500/30">
                         {tooltipScale}%
                       </span>
                     </div>
@@ -347,7 +347,7 @@ const Header: React.FC<HeaderProps> = ({
                       className="w-full accent-amber-500 cursor-pointer h-2 bg-slate-700/60 rounded-lg"
                     />
                     <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                      <span className="text-xs font-bold">
+                      <span className="text-[13px] font-bold">
                         {lang === 'KO' ? '마우스 호버 툴팁 표시' : 'Enable Hover Tooltips'}
                       </span>
                       <button
@@ -370,10 +370,10 @@ const Header: React.FC<HeaderProps> = ({
                       : theme.isLight ? 'bg-rose-50/70 border-rose-200' : 'bg-rose-950/20 border-rose-500/30'
                   }`}>
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                         {lang === 'KO' ? '시스템 권한 상태' : 'Execution Privilege'}
                       </span>
-                      <span className={`text-[10.5px] font-black px-2.5 py-0.5 rounded-full font-mono ${
+                      <span className={`text-xs font-black px-2.5 py-0.5 rounded-full font-mono ${
                         isAdmin === true
                           ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                           : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
@@ -393,22 +393,22 @@ const Header: React.FC<HeaderProps> = ({
                             await systemApi.restartAsAdmin();
                           }
                         }}
-                        className="w-full py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-[13px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <SYSTEM_ICONS.Refresh className="w-3.5 h-3.5" />
+                        <SYSTEM_ICONS.Refresh className="w-4 h-4" />
                         <span>{lang === 'KO' ? '관리자 권한으로 재실행' : 'Restart as Administrator'}</span>
                       </button>
                     )}
                   </div>
 
                   {/* Developer & Official Channels Info */}
-                  <div className={`p-4 rounded-2xl border space-y-2 ${
+                  <div className={`p-4 rounded-2xl border space-y-2.5 ${
                     theme.isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/5'
                   }`}>
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                       {lang === 'KO' ? '제작자 및 공식 채널 안내' : 'Developer & Official Channels'}
                     </span>
-                    <div className="space-y-1.5 text-[11px] font-mono">
+                    <div className="space-y-2 text-[13px] font-mono">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-slate-400">{lang === 'KO' ? '개발자' : 'Developer'}</span>
                         <span className="font-bold">{APP_META.developer}</span>
@@ -471,7 +471,7 @@ const Header: React.FC<HeaderProps> = ({
                 </div>
 
                 {/* Modal Footer */}
-                <div className={`flex items-center justify-between px-6 py-3 border-t shrink-0 font-mono text-[10px] tracking-wider ${
+                <div className={`flex items-center justify-between px-6 py-3.5 border-t shrink-0 font-mono text-xs tracking-wider ${
                   theme.isLight ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-slate-950/70 border-white/5 text-slate-400'
                 }`}>
                   <span className="font-semibold">
@@ -479,7 +479,7 @@ const Header: React.FC<HeaderProps> = ({
                   </span>
                   <button
                     onClick={() => setIsSettingsOpen(false)}
-                    className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-[13px] font-bold transition-all cursor-pointer"
                   >
                     {lang === 'KO' ? '닫기' : 'Close'}
                   </button>

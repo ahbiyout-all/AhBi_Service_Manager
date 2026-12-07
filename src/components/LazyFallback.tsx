@@ -23,10 +23,10 @@ const LazyFallback: React.FC<LazyFallbackProps> = ({
           <span className="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
         </span>
       </div>
-      <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+      <span className="text-sm font-bold text-slate-200 uppercase tracking-wider">
         {message}
       </span>
-      <span className="text-[10px] font-mono text-slate-500 mt-1 uppercase tracking-widest">
+      <span className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-widest">
         SYSTEM SERVICE CONSOLE LOADER
       </span>
     </div>

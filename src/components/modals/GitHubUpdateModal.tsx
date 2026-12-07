@@ -166,7 +166,7 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
               <SYSTEM_ICONS.Download className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-black tracking-tight">
+              <h2 className="text-base font-black tracking-tight">
                 {hasUpdate
                   ? lang === 'KO'
                     ? '새 버전 업데이트 알림'
@@ -175,7 +175,7 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
                     ? 'GitHub Releases 자동 업데이트 확인'
                     : 'GitHub Releases Update Check'}
               </h2>
-              <p className="text-[11px] text-slate-400 font-mono">
+              <p className="text-[13px] text-slate-400 font-mono">
                 {APP_META.appName} • {APP_META.githubOwner}
               </p>
             </div>
@@ -205,35 +205,35 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
             }`}
           >
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
                 {lang === 'KO' ? '현재 설치 버전' : 'Current Version'}
               </span>
-              <span className="text-base font-black font-mono text-slate-300">
+              <span className="text-lg font-black font-mono text-slate-300">
                 <span className={theme.isLight ? 'text-slate-800' : 'text-white'}>{currentTag}</span>
               </span>
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
                 {lang === 'KO' ? 'GitHub 최신 버전' : 'Latest GitHub Release'}
               </span>
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-base font-black font-mono ${
+                  className={`text-lg font-black font-mono ${
                     hasUpdate ? 'text-emerald-400' : theme.isLight ? 'text-indigo-600' : 'text-indigo-400'
                   }`}
                 >
                   {isChecking ? '...' : latestTag}
                 </span>
                 {hasUpdate && (
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[10px] font-black">
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-black">
                     NEW
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="sm:col-span-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <div className="sm:col-span-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[13px] text-slate-400">
               <span>
                 {lang === 'KO' ? '릴리즈명:' : 'Release:'}{' '}
                 <strong className={theme.isLight ? 'text-slate-700' : 'text-slate-200'}>
@@ -305,23 +305,23 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 {lang === 'KO' ? 'GitHub 저장소 및 릴리즈 경로' : 'GitHub Repository & Release Path'}
               </span>
               <button
                 onClick={handleCopyRepoUrl}
-                className={`px-2.5 py-1 rounded-lg border text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors ${
                   theme.isLight
                     ? 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700'
                     : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300'
                 }`}
               >
-                <SYSTEM_ICONS.Copy className="w-3 h-3" />
+                <SYSTEM_ICONS.Copy className="w-3.5 h-3.5" />
                 <span>{copiedPath ? (lang === 'KO' ? '복사됨' : 'Copied') : lang === 'KO' ? '경로 복사' : 'Copy'}</span>
               </button>
             </div>
 
-            <div className="space-y-1.5 text-xs font-mono">
+            <div className="space-y-1.5 text-[13px] font-mono">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-slate-400 shrink-0">Repo:</span>
                 <a
@@ -366,11 +366,11 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
           {/* Release Notes */}
           {updateInfo?.releaseNotes && (
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
                 {lang === 'KO' ? '변경 내역 (Release Notes)' : 'Release Notes'}
               </span>
               <div
-                className={`p-3.5 rounded-2xl border max-h-40 overflow-y-auto custom-scrollbar text-xs whitespace-pre-wrap leading-relaxed font-mono ${
+                className={`p-3.5 rounded-2xl border max-h-40 overflow-y-auto custom-scrollbar text-[13px] whitespace-pre-wrap leading-relaxed font-mono ${
                   theme.isLight
                     ? 'bg-slate-50 border-slate-200 text-slate-700'
                     : 'bg-slate-950/60 border-white/10 text-slate-300'
@@ -383,7 +383,7 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
 
           {/* Desktop Silent Upgrade Option */}
           {isDesktop && hasUpdate && updateInfo?.installerAsset && (
-            <label className="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none px-1">
+            <label className="flex items-center gap-2 text-[13px] text-slate-300 cursor-pointer select-none px-1">
               <input
                 type="checkbox"
                 checked={silentInstall}
@@ -422,13 +422,13 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
             <button
               onClick={onRecheck}
               disabled={isChecking || isUpdating}
-              className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 ${
+              className={`px-3.5 py-2 rounded-xl border text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 ${
                 theme.isLight
                   ? 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700'
                   : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300'
               }`}
             >
-              <SYSTEM_ICONS.Refresh className={`w-3.5 h-3.5 ${isChecking ? 'animate-spin' : ''}`} />
+              <SYSTEM_ICONS.Refresh className={`w-4 h-4 ${isChecking ? 'animate-spin' : ''}`} />
               <span>{lang === 'KO' ? '다시 확인' : 'Check Again'}</span>
             </button>
 
@@ -436,7 +436,7 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
               <button
                 onClick={handleSkipVersion}
                 disabled={isUpdating}
-                className="px-2.5 py-2 text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                className="px-3 py-2 text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
               >
                 {lang === 'KO' ? '이 버전 건너뛰기' : 'Skip Version'}
               </button>
@@ -452,13 +452,13 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
               }}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${
+              className={`px-4 py-2 rounded-xl border text-[13px] font-bold flex items-center gap-1.5 transition-all ${
                 theme.isLight
                   ? 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700'
                   : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-200'
               }`}
             >
-              <SYSTEM_ICONS.ExternalLink className="w-3.5 h-3.5" />
+              <SYSTEM_ICONS.ExternalLink className="w-4 h-4" />
               <span>{lang === 'KO' ? 'GitHub 열기' : 'Open GitHub'}</span>
             </a>
 
@@ -466,9 +466,9 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
               <button
                 onClick={handleUpdateNow}
                 disabled={isUpdating || isChecking}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1.5 shadow-lg shadow-emerald-950/30 transition-all cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[13px] font-black flex items-center gap-1.5 shadow-lg shadow-emerald-950/30 transition-all cursor-pointer disabled:opacity-50"
               >
-                <SYSTEM_ICONS.Download className="w-3.5 h-3.5" />
+                <SYSTEM_ICONS.Download className="w-4 h-4" />
                 <span>
                   {isUpdating
                     ? lang === 'KO'
@@ -482,7 +482,7 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
             ) : (
               <button
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[13px] font-bold transition-all cursor-pointer"
               >
                 {lang === 'KO' ? '닫기' : 'Close'}
               </button>

@@ -13,10 +13,10 @@ echo            AHBI_SERVICE_MANAGER - AUTOMATED BUILD SUITE
 echo =======================================================================
 echo [*] Local Time: %date% %time%
 
-set "PATCH_VERSION=v1.3.0"
+set "PATCH_VERSION=v1.3.1"
 where node >nul 2>&1
 if %ERRORLEVEL% EQU 0 (
-    for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); console.log(m ? m[0] : 'v1.3.0'); } catch(e) { console.log('v1.3.0'); }"') do set "PATCH_VERSION=%%V"
+    for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); console.log(m ? m[0] : 'v1.3.1'); } catch(e) { console.log('v1.3.1'); }"') do set "PATCH_VERSION=%%V"
     set "CLEAN_VERSION=!PATCH_VERSION!"
     if /I "!CLEAN_VERSION:~0,1!"=="v" set "CLEAN_VERSION=!CLEAN_VERSION:~1!"
     node scripts/sync_version.js "!CLEAN_VERSION!" >nul

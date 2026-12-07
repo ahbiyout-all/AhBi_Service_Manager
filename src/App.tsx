@@ -59,7 +59,7 @@ const App: React.FC = () => {
       if (e.ctrlKey) {
         e.preventDefault();
         const delta = e.deltaY > 0 ? -5 : 5;
-        const newScale = Math.min(125, Math.max(75, uiScale + delta));
+        const newScale = Math.min(140, Math.max(85, uiScale + delta));
         setUiScale(newScale);
       }
     };
@@ -170,7 +170,7 @@ const App: React.FC = () => {
   return (
     <div
       data-theme={themeId}
-      className={`flex flex-col ${theme.bgTo} ${theme.text} overflow-hidden text-[13px] font-sans selection:bg-blue-500/30 transition-colors duration-500 relative`}
+      className={`flex flex-col ${theme.bgTo} ${theme.text} overflow-hidden text-[14px] font-sans selection:bg-blue-500/30 transition-colors duration-500 relative`}
       style={uiStyle}
     >
       {isAdmin === false && !isAdminDismissed && (
@@ -181,10 +181,10 @@ const App: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-[20px] font-black tracking-tight text-white uppercase">
+                <h2 className="text-[22px] font-black tracking-tight text-white uppercase">
                 {lang === 'KO' ? '관리자 권한 실행 요구됨' : 'ADMINISTRATOR PRIVILEGES REQUIRED'}
               </h2>
-              <p className="text-[13px] text-slate-400 font-medium leading-relaxed">
+              <p className="text-[14.5px] text-slate-300 font-medium leading-relaxed">
                 {lang === 'KO'
                   ? 'Windows 서비스 시작/중지, 시작 유형 변경 및 에디션 표준 프로필 적용을 위해 관리자 권한이 필요합니다.'
                   : 'Administrator privileges are required to start/stop Windows services, change startup types, and apply service profiles.'}
@@ -203,7 +203,7 @@ const App: React.FC = () => {
                     );
                   }
                 }}
-                className="w-full py-3.5 bg-rose-600 hover:bg-rose-500 active:scale-95 border border-rose-500/30 text-white rounded-2xl font-black text-[12px] uppercase tracking-widest shadow-lg shadow-rose-950/40 transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-rose-600 hover:bg-rose-500 active:scale-95 border border-rose-500/30 text-white rounded-2xl font-black text-[13.5px] uppercase tracking-widest shadow-lg shadow-rose-950/40 transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <SYSTEM_ICONS.Refresh className="w-4 h-4" />
                 {lang === 'KO' ? '관리자 권한으로 다시 실행' : 'RESTART WITH ADMIN PRIVILEGES'}
@@ -211,7 +211,7 @@ const App: React.FC = () => {
 
               <button
                 onClick={() => setIsAdminDismissed(true)}
-                className="w-full py-2.5 text-slate-500 hover:text-slate-400 text-[10.5px] uppercase tracking-wider transition-colors cursor-pointer"
+                className="w-full py-2.5 text-slate-400 hover:text-slate-200 text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 {lang === 'KO' ? '제한 모드로 계속하기' : 'CONTINUE IN LIMITED MODE'}
               </button>
@@ -245,7 +245,7 @@ const App: React.FC = () => {
         >
           <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
 
-          <div className="max-w-5xl mx-auto pb-8 relative z-10">
+          <div className="max-w-6xl mx-auto pb-8 relative z-10">
             <div className="min-h-[400px] relative">
               {isExecuting && (
                 <div className="fixed top-20 right-8 z-[200] flex items-center gap-4 px-6 py-3 bg-blue-600/90 backdrop-blur-xl text-white rounded-[24px] shadow-[0_20px_50px_rgba(37,99,235,0.4)] border border-white/20 animate-in fade-in slide-in-from-right-8 duration-500">
@@ -254,10 +254,10 @@ const App: React.FC = () => {
                     <div className="absolute inset-0 w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[11px] font-black uppercase tracking-[0.2em] leading-none mb-1">
+                    <span className="text-[13px] font-black uppercase tracking-[0.15em] leading-none mb-1">
                       {lang === 'KO' ? '서비스 명령 실행 중' : 'EXECUTING SERVICE ACTION'}
                     </span>
-                    <span className="text-[9px] font-bold text-white/60 uppercase tracking-widest animate-pulse">
+                    <span className="text-[11px] font-bold text-white/75 uppercase tracking-wider animate-pulse">
                       {lang === 'KO' ? '상태 동기화 중...' : 'SYNCING SERVICE STATE...'}
                     </span>
                   </div>

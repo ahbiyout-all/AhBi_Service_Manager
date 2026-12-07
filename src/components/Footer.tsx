@@ -19,13 +19,13 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
   };
 
   return (
-    <footer className={`h-11 ${theme.isLight ? 'bg-white' : 'bg-black'} border-t ${theme.border} px-4 sm:px-6 flex items-center justify-between text-[10px] text-slate-500 font-mono tracking-wider font-black relative z-40`}>
+    <footer className={`h-12 ${theme.isLight ? 'bg-white' : 'bg-black'} border-t ${theme.border} px-4 sm:px-6 flex items-center justify-between text-xs text-slate-500 font-mono tracking-wider font-black relative z-40`}>
       {/* Left: Version, Developer, Copyright & Affiliated Company */}
       <div className="flex gap-3 items-center shrink-0">
-        <span className={`${theme.isLight ? 'text-slate-800' : 'text-white'} font-black italic tracking-tighter text-xs`}>
+        <span className={`${theme.isLight ? 'text-slate-800' : 'text-white'} font-black italic tracking-tighter text-[13px]`}>
           {APP_META.appName} {APP_META.versionTag}
         </span>
-        <span className="hidden xl:inline text-slate-500 text-[10px] font-bold">
+        <span className="hidden xl:inline text-slate-500 text-xs font-bold">
           {lang === 'KO'
             ? `개발·저작권: ${APP_META.developer} • 소속회사: ${APP_META.companyName}`
             : `Dev & © ${APP_META.copyright} • Company: ${APP_META.companyName}`}
@@ -42,14 +42,14 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                 ? '시스템 관리자(Administrator) 권한으로 실행 중입니다. Windows 서비스 시작/중지, 시작 유형 변경 및 에디션 프로필 적용을 제한 없이 사용할 수 있습니다.'
                 : 'Running with full Administrator privileges. Service start/stop, startup type changes, and edition profile recovery are unrestricted.'
             }
-            className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold border transition-all cursor-default select-none shadow-sm ${
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs font-bold border transition-all cursor-default select-none shadow-sm ${
               theme.isLight
                 ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                 : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
             }`}
           >
             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-sm shadow-emerald-500/50" />
-            <SYSTEM_ICONS.Shield className="w-3 h-3 text-emerald-500" />
+            <SYSTEM_ICONS.Shield className="w-3.5 h-3.5 text-emerald-500" />
             <span className="font-black tracking-tight">{lang === 'KO' ? '관리자 권한' : 'ADMIN'}</span>
           </div>
         ) : isAdmin === false ? (
@@ -70,24 +70,24 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                 ? '현재 일반 사용자 권한으로 실행 중입니다. 클릭하면 UAC 관리자 권한으로 프로그램을 즉시 재실행합니다.'
                 : 'Running with standard user permissions. Click to restart with Administrator privileges.'
             }
-            className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold border transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95 ${
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs font-bold border transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95 ${
               theme.isLight
                 ? 'bg-rose-50 border-rose-300 text-rose-800 animate-pulse hover:bg-rose-100'
                 : 'bg-rose-500/15 border-rose-500/40 text-rose-300 animate-pulse hover:bg-rose-500/25'
             }`}
           >
-            <SYSTEM_ICONS.Warning className="w-3 h-3 text-rose-500" />
+            <SYSTEM_ICONS.Warning className="w-3.5 h-3.5 text-rose-500" />
             <span className="font-black tracking-tight">{lang === 'KO' ? '일반 권한 (승격)' : 'USER (Elevate)'}</span>
           </button>
         ) : (
           <div
-            className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold border transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-xs font-bold border transition-all ${
               theme.isLight
                 ? 'bg-slate-100 border-slate-300 text-slate-600'
                 : 'bg-slate-800/40 border-white/5 text-slate-400'
             }`}
           >
-            <SYSTEM_ICONS.Refresh className="w-3 h-3 text-slate-400 animate-spin" />
+            <SYSTEM_ICONS.Refresh className="w-3.5 h-3.5 text-slate-400 animate-spin" />
             <span className="font-semibold tracking-tight">{lang === 'KO' ? '권한 확인 중...' : 'Verifying...'}</span>
           </div>
         )}
@@ -100,7 +100,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           onClick={(e) => handleOpenLink(e, APP_META.companyUrl)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`px-2 py-0.5 rounded border transition-all text-[10px] font-bold flex items-center gap-1 no-drag ${
+          className={`px-2.5 py-1 rounded border transition-all text-xs font-bold flex items-center gap-1 no-drag ${
             theme.isLight
               ? 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200'
               : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 hover:text-white'
@@ -108,7 +108,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           title={`${lang === 'KO' ? '소속회사' : 'Company'}: ${APP_META.companyName} (${APP_META.companyUrl})`}
         >
           <span>{APP_META.companyShort}</span>
-          <span className="text-[9px] opacity-60 hidden sm:inline">{lang === 'KO' ? '소속' : 'Corp'}</span>
+          <span className="text-[11px] opacity-70 hidden sm:inline">{lang === 'KO' ? '소속' : 'Corp'}</span>
         </a>
 
         <a
@@ -116,7 +116,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           onClick={(e) => handleOpenLink(e, APP_META.blogUrl)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`px-2 py-0.5 rounded border transition-all text-[10px] font-bold flex items-center gap-1 no-drag ${
+          className={`px-2.5 py-1 rounded border transition-all text-xs font-bold flex items-center gap-1 no-drag ${
             theme.isLight
               ? 'bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100'
               : 'bg-orange-500/10 border-orange-500/20 text-orange-400 hover:bg-orange-500/20'
@@ -124,7 +124,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           title={`${lang === 'KO' ? '공식 구글 블로그' : 'Official Google Blog'}: ${APP_META.blogUrl}`}
         >
           <span>Blog</span>
-          <span className="text-[9px] opacity-60 hidden sm:inline">{lang === 'KO' ? '블로그' : 'Blog'}</span>
+          <span className="text-[11px] opacity-70 hidden sm:inline">{lang === 'KO' ? '블로그' : 'Blog'}</span>
         </a>
 
         <a
@@ -132,7 +132,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           onClick={(e) => handleOpenLink(e, APP_META.githubProfileUrl)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`px-2 py-0.5 rounded border transition-all text-[10px] font-bold flex items-center gap-1 no-drag ${
+          className={`px-2.5 py-1 rounded border transition-all text-xs font-bold flex items-center gap-1 no-drag ${
             theme.isLight
               ? 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200'
               : 'bg-indigo-500/10 border-indigo-500/20 text-indigo-300 hover:bg-indigo-500/20 hover:text-white'
@@ -140,11 +140,11 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
           title={`GitHub: ${APP_META.githubProfileUrl}`}
         >
           <span>GitHub</span>
-          <span className="text-[9px] opacity-60 hidden sm:inline">{lang === 'KO' ? '저장소' : 'Repo'}</span>
+          <span className="text-[11px] opacity-70 hidden sm:inline">{lang === 'KO' ? '저장소' : 'Repo'}</span>
         </a>
 
-        <div className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-extrabold">
-          <span className="text-[9px] text-slate-400">{lang === 'KO' ? '개발자:' : 'Dev:'}</span>
+        <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-extrabold">
+          <span className="text-[11px] text-slate-400">{lang === 'KO' ? '개발자:' : 'Dev:'}</span>
           <span>{APP_META.developer}</span>
         </div>
       </div>

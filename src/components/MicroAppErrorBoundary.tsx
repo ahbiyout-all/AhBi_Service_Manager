@@ -57,14 +57,14 @@ export class MicroAppErrorBoundary extends React.Component<MicroAppErrorBoundary
               </div>
             </div>
 
-            <div className="bg-slate-950 p-4 rounded-lg border border-red-950 font-mono text-xs text-red-300 overflow-x-auto space-y-2 max-h-48 custom-scrollbar">
-              <div className="flex items-center space-x-2 text-slate-400 text-[11px] border-b border-slate-800 pb-1">
-                <Terminal className="w-3.5 h-3.5" />
+            <div className="bg-slate-950 p-4 rounded-lg border border-red-950 font-mono text-[13px] text-red-300 overflow-x-auto space-y-2 max-h-48 custom-scrollbar">
+              <div className="flex items-center space-x-2 text-slate-400 text-xs border-b border-slate-800 pb-1">
+                <Terminal className="w-4 h-4" />
                 <span>FAULT LOG STACK TRACE:</span>
               </div>
               <p className="font-semibold text-red-400">{this.state.error?.toString()}</p>
               {this.state.errorInfo?.componentStack && (
-                <pre className="text-[10px] text-slate-500 leading-relaxed whitespace-pre-wrap">
+                <pre className="text-xs text-slate-400 leading-relaxed whitespace-pre-wrap">
                   {this.state.errorInfo.componentStack}
                 </pre>
               )}

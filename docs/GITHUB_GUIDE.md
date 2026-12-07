@@ -1,6 +1,6 @@
 # 🐙 AhBi_Service_Manager GitHub 저장소 & 자동 릴리즈 가이드
-**문서 식별자**: `DOC-AHBI-GITHUB-v1.3.0`  
-**기준 버전**: AhBi_Service_Manager v1.3.0 (SemVer 2.0.0 SSoT)  
+**문서 식별자**: `DOC-AHBI-GITHUB-v1.3.1`  
+**기준 버전**: AhBi_Service_Manager v1.3.1 (SemVer 2.0.0 SSoT)  
 **최종 갱신일**: 2026년 12월 7일  
 **저장소 주소**: https://github.com/AhBiYout-all/AhBi_Service_Manager  
 
@@ -39,7 +39,7 @@ GitHub 저장소에는 애플리케이션 빌드에 필요한 핵심 소스코�
 1. **버전 동기화 & 검증**: `package.json` 버전을 기준으로 `scripts/sync_version.js`를 실행하고, `npm run lint` 및 `npm run build`를 수행합니다.
 2. **네이티브 사이드카 & 3종 Windows 바이너리 패키징**:
    - Windows 러너에서 MSVC로 `ahbiyout_core.exe`를 컴파일해 Electron과 Tauri(`src-tauri/bin/`)에 동시 반영합니다.
-   - Electron Unpacked Multi-File NSIS Setup(`AhBi_Service_Manager-Setup-v1.3.0.exe`), Electron Portable 단일 파일(`AhBi_Service_Manager-Portable-v1.3.0.exe`), Rust/Tauri 초경량 포터블 바이너리(`AhBi_Service_Manager-Tauri-Portable-v1.3.0.exe`)를 각각 독립 패키징합니다.
+   - Electron Unpacked Multi-File NSIS Setup(`AhBi_Service_Manager-Setup-v1.3.1.exe`), Electron Portable 단일 파일(`AhBi_Service_Manager-Portable-v1.3.1.exe`), Rust/Tauri 초경량 포터블 바이너리(`AhBi_Service_Manager-Tauri-Portable-v1.3.1.exe`)를 각각 독립 패키징합니다.
 3. **릴리즈 노트 추출 & 발행**: `docs/PATCH_NOTES.md` 최상단 버전 섹션을 자동 추출해 `softprops/action-gh-release@v2`로 Setup · Portable · Tauri-Portable 3종 실행 파일을 GitHub Release(`latest`)에 자동 첨부합니다.
 4. **앱 내 실시간 자동 업데이트 연동**: 배포된 앱은 실행 시 GitHub Releases API(`releases/latest`)를 확인하여 새 버전이 감지되면 Setup 설치 파일을 우선 대상으로 업데이트 알림 팝업을 띄웁니다.
 

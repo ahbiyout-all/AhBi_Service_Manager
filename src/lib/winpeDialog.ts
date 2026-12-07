@@ -43,14 +43,14 @@ export const AppDialog = {
       const lang = useAppStore.getState().lang;
       const root = AppDialog._init();
       root.innerHTML = `
-        <div role="dialog" aria-modal="true" class="bg-slate-900 border-2 border-blue-500/50 rounded-xl w-full max-w-sm overflow-hidden flex flex-col shadow-2xl animate-winpe-zoom">
-          <div class="px-5 py-3 bg-slate-800 border-b border-slate-700 font-bold text-white text-[14px] flex items-center gap-2">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-400"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <div role="dialog" aria-modal="true" class="bg-slate-900 border-2 border-blue-500/50 rounded-xl w-full max-w-md overflow-hidden flex flex-col shadow-2xl animate-winpe-zoom">
+          <div class="px-5 py-3.5 bg-slate-800 border-b border-slate-700 font-bold text-white text-[16px] flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-400 shrink-0"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
             ${escapeHtml(title || (lang === 'KO' ? '알림' : 'Alert'))}
           </div>
-          <div class="p-5 text-slate-200 text-[13px] whitespace-pre-wrap leading-relaxed" style="word-break: keep-all;">${escapeHtml(message)}</div>
+          <div class="p-5 text-slate-200 text-[14.5px] whitespace-pre-wrap leading-relaxed" style="word-break: keep-all;">${escapeHtml(message)}</div>
           <div class="p-4 bg-[#0f172a] border-t border-slate-800 flex justify-end">
-            <button id="wp-alert-btn" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-[12px] font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button id="wp-alert-btn" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-[13.5px] font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
               ${lang === 'KO' ? '확인' : 'OK'}
             </button>
           </div>
@@ -86,17 +86,17 @@ export const AppDialog = {
       const lang = useAppStore.getState().lang;
       const root = AppDialog._init();
       root.innerHTML = `
-        <div role="dialog" aria-modal="true" class="bg-slate-900 border-2 border-amber-500/50 rounded-xl w-full max-w-sm overflow-hidden flex flex-col shadow-2xl animate-winpe-zoom">
-          <div class="px-5 py-3 bg-slate-800 border-b border-slate-700 font-bold text-white text-[14px] flex items-center gap-2">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-amber-400"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <div role="dialog" aria-modal="true" class="bg-slate-900 border-2 border-amber-500/50 rounded-xl w-full max-w-md overflow-hidden flex flex-col shadow-2xl animate-winpe-zoom">
+          <div class="px-5 py-3.5 bg-slate-800 border-b border-slate-700 font-bold text-white text-[16px] flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-amber-400 shrink-0"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
             ${escapeHtml(title || (lang === 'KO' ? '확인' : 'Confirm'))}
           </div>
-          <div class="p-5 text-slate-200 text-[13px] whitespace-pre-wrap leading-relaxed" style="word-break: keep-all;">${escapeHtml(message)}</div>
+          <div class="p-5 text-slate-200 text-[14.5px] whitespace-pre-wrap leading-relaxed" style="word-break: keep-all;">${escapeHtml(message)}</div>
           <div class="p-4 bg-[#0f172a] border-t border-slate-800 flex justify-end gap-3">
-            <button id="wp-confirm-no" class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-[12px] font-bold focus:outline-none focus:ring-2 focus:ring-slate-500">
+            <button id="wp-confirm-no" class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-[13.5px] font-bold focus:outline-none focus:ring-2 focus:ring-slate-500">
               ${lang === 'KO' ? '아니오' : 'No'}
             </button>
-            <button id="wp-confirm-yes" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-[12px] font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <button id="wp-confirm-yes" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-[13.5px] font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
               ${lang === 'KO' ? '예' : 'Yes'}
             </button>
           </div>

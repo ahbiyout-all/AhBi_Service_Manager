@@ -67,31 +67,31 @@ const TooltipOverlay: React.FC<TooltipOverlayProps> = ({ title, description, x, 
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
           </span>
-          <span className="text-[10px] font-black uppercase tracking-widest text-indigo-300">
+          <span className="text-[12px] font-black uppercase tracking-widest text-indigo-300">
             기능 설명 / Technical Guide
           </span>
         </div>
-        <span className="text-[9px] font-mono font-bold text-slate-500 uppercase tracking-tighter">
+        <span className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-tighter">
           AhBiYout Hover HUD
         </span>
       </div>
 
       {/* Content */}
-      <div className="flex-1 space-y-1 pt-0.5">
+      <div className="flex-1 space-y-1.5 pt-0.5">
         {title && (
-          <h4 className="text-[13px] font-black text-white tracking-tight uppercase leading-snug">
+          <h4 className="text-[15px] font-black text-white tracking-tight uppercase leading-snug">
             {title}
           </h4>
         )}
         {description && (
-          <p className="text-[11.5px] text-slate-300 font-medium leading-relaxed break-keep">
+          <p className="text-[13.5px] text-slate-300 font-medium leading-relaxed break-keep">
             {description}
           </p>
         )}
       </div>
 
       {/* Footer Indicator */}
-      <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[9px] text-slate-500 font-bold">
+      <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-500 font-bold">
         <span>마우스 호버 가이드</span>
         <span className="text-indigo-400/60 font-mono">INSIGHT VIEW</span>
       </div>
