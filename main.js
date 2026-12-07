@@ -328,9 +328,19 @@ ipcMain.handle('run-powershell', async (event, command) => {
 
 ipcMain.handle('run-cpp-sidecar', async (event, { action, payload }) => {
   return new Promise((resolve) => {
+    const exeDir = (() => {
+      try {
+        return path.dirname(app.getPath('exe'));
+      } catch (e) {
+        return appPath;
+      }
+    })();
+
     const exePaths = [
       path.join(appPath, 'ahbiyout_core.exe'),
       path.join(appPath, 'bin', 'ahbiyout_core.exe'),
+      path.join(exeDir, 'ahbiyout_core.exe'),
+      path.join(exeDir, 'bin', 'ahbiyout_core.exe'),
       path.join(__dirname, 'ahbiyout_core.exe'),
       path.join(__dirname, 'bin', 'ahbiyout_core.exe')
     ];

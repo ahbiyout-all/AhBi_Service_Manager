@@ -1,6 +1,6 @@
-# 📘 AhBi_Service_Manager v1.1.5 시스템 서비스 관리 사용자 가이드
-**문서 식별자**: `DOC-AHBI-USER-GUIDE-v1.1.5`  
-**기준 버전**: AhBi_Service_Manager v1.1.5  
+# 📘 AhBi_Service_Manager v1.2.0 시스템 서비스 관리 사용자 가이드
+**문서 식별자**: `DOC-AHBI-USER-GUIDE-v1.2.0`  
+**기준 버전**: AhBi_Service_Manager v1.2.0  
 **최종 갱신일**: 2026년 12월 7일  
 **저작권**: Copyright © 1998-2026 CISNET & AhBiYout. All Rights Reserved.  
 
@@ -41,10 +41,11 @@
 
 ---
 
-## 🚀 4. 실시간 자동 업데이트 & 설치 프로그램 안내
+## 🚀 4. 실시간 자동 업데이트 & 배포 형태 안내 (Setup / Portable / Tauri)
 - **GitHub Releases 실시간 자동 업데이트**: 앱 실행 시 GitHub 공식 저장소의 최신 릴리즈를 확인하며, 새 버전이 존재할 경우 버전 정보·릴리즈 노트 요약·GitHub 다운로드 경로가 포함된 업데이트 알림 팝업이 자동으로 표시됩니다.
-- **폴더 풀림(Unpacked Multi-File) 인스톨러**: 불필요한 문서나 포터블 파일 없이 실행에 필요한 핵심 파일만 개별 배치 설치되며, 기존 설치가 감지되면 **삭제 후 재설치 / 덮어쓰기 / 취소**를 선택할 수 있습니다.
-- **무인 설치 및 방화벽 자동 등록**: `/S` 무인 설치 옵션을 지원하며, 설치 시 기본 앱명(`AhBi_Service_Manager`)과 버전 포함 이름(`AhBi_Service_Manager vX.Y.Z`)의 Windows 방화벽 인/아웃바운드 규칙을 자동으로 등록합니다.
+- **폴더 풀림(Unpacked Multi-File) 인스톨러 (`Setup-vX.Y.Z.exe`)**: 불필요한 문서나 포터블 파일 없이 실행에 필요한 핵심 파일만 개별 배치 설치되며, 기존 설치가 감지되면 **삭제 후 재설치 / 덮어쓰기 / 취소**를 선택할 수 있고 `/S` 무인 설치 및 Windows 방화벽 이중 규칙 자동 등록을 지원합니다.
+- **포터블 단일 실행 파일 (`Portable-vX.Y.Z.exe`)**: 별도 설치 과정 없이 USB나 로컬 폴더에서 바로 실행할 수 있는 단일 파일 배포판으로, RAM 가속 실행 시 자기 자신만 메모리 임시 경로로 복사해 실행합니다.
+- **초경량 Tauri 단독 실행 파일 (`Tauri-vX.Y.Z.exe`)**: Rust + WebView2 기반 초경량 네이티브 바이너리로 C++ SCM 사이드카를 내부에 내장해 WinPE 및 경량 복구 환경에서 빠르게 구동할 수 있습니다.
 
 ---
 

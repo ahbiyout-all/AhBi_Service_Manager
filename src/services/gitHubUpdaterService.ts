@@ -69,7 +69,8 @@ function pickInstallerAsset(assets: any[]): GitHubReleaseAsset | null {
       typeof a.name === 'string' &&
       typeof a.browser_download_url === 'string' &&
       a.name.toLowerCase().endsWith('.exe') &&
-      !a.name.toLowerCase().includes('portable')
+      !a.name.toLowerCase().includes('portable') &&
+      !a.name.toLowerCase().includes('tauri')
   );
   if (validExes.length === 0) return null;
 

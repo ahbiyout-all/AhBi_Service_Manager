@@ -4,8 +4,8 @@
  */
 export const APP_META = {
   appName: 'AhBi_Service_Manager',
-  version: '1.1.5',
-  versionTag: 'v1.1.5',
+  version: '1.2.0',
+  versionTag: 'v1.2.0',
   developer: 'AhBiYout',
   copyright: 'Copyright © 1998-2026 AhBiYout. All rights reserved.',
   companyName: '(주)청운정보시스템',

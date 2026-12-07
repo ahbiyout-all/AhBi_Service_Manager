@@ -1,3 +1,21 @@
+# 🛠 AhBi_Service_Manager v1.2.0 마이너 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.2.0 (Windows Portable EXE & Tauri Standalone Dual Target Support)
+- **배포일**: 2026년 12월 7일
+- **구분**: 마이너(MINOR)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. Windows 포터블(Portable) 단일 실행 파일 빌드 체계 신설
+- **전용 포터블 파이프라인 (`build_portable.bat` & `npm run electron:portable`)**: 기존 폴더 풀림(Unpacked Multi-File) NSIS 설치 파일(`release/installer/`)과 완전히 분리된 단일 포터블 실행 파일(`release/portable/AhBi_Service_Manager-Portable-v1.2.0.exe`) 패키징을 지원합니다.
+- **포터블 런타임 & RAM 가속 호환 강화**: `main.js`의 C++ 사이드카 탐색 경로에 포터블 압축 해제 실행 경로를 추가하고, `Footer.tsx`의 RAM 가속 복사가 포터블·Tauri 단일 실행 파일 실행 시 주변 폴더 전체 대신 자기 자신만 안전하게 메모리 경로로 복사하도록 개선했습니다.
+
+### 2. 초경량 Tauri Standalone 바이너리 & 매니페스트 정비
+- **Tauri v2 관리자 매니페스트 및 경로 지원**: `src-tauri/admin.manifest`에 Windows Common Controls v6 종속성을 추가하고 `src-tauri/build.rs` 릴리즈 빌드에 내장했으며, `src-tauri/src/lib.rs`에서 `portable-file` 경로 조회와 미사용 코드 정리를 완료했습니다.
+- **통합 빌드 및 GitHub Actions 3종 동시 배포**: `build_tauri_modules.bat`, `build.bat`, `build_all.bat`, `build_release.bat`, `.github/workflows/release.yml`을 확장해 **Setup 설치 파일 · Portable 단일 파일 · Tauri 초경량 단독 파일** 3종을 일괄 빌드하고 GitHub Releases에 동시 첨부하며, 앱 내 자동 업데이터(`gitHubUpdaterService.ts`)는 설치 버전(`*Setup*.exe`)을 우선 선택하도록 정밀화했습니다.
+
+---
+
 # 🛠 AhBi_Service_Manager v1.1.5 패치 노트 (Patch Notes)
 
 ## 📅 패치 개요

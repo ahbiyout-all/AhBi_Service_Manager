@@ -1,11 +1,11 @@
 <div align="center">
 
-# 🔧 AhBi_Service_Manager v1.1.5 (System Service Manager)
+# 🔧 AhBi_Service_Manager v1.2.0 (System Service Manager)
 
 **🌐 Language**: [**🇰🇷 한국어 (`README.md`)**](./README.md) · **🇺🇸 English**
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(24H2~26H2)-0078D6?logo=windows)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases)
-[![Release](https://img.shields.io/badge/Release-AhBi__Service__Manager%20v1.1.5-2ea44f?logo=github)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest)
+[![Release](https://img.shields.io/badge/Release-AhBi__Service__Manager%20v1.2.0-2ea44f?logo=github)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest)
 [![Stack](https://img.shields.io/badge/Stack-Electron%20%2F%20Tauri%20%2B%20React%20%2B%20C%2B%2B-3178C6)](#)
 
 </div>
@@ -23,7 +23,7 @@ It provides real-time Windows SCM service control, edition-specific baseline sta
 - **Edition Baseline Profile Recovery**: Compare current system startup types against Windows Home, Pro, Enterprise, Education, Workstation, or LTSC defaults and restore safely.
 - **Real-Time GitHub Releases Auto-Updater & Unpacked Multi-File Installer**: Automatically checks `AhBiYout-all/AhBi_Service_Manager` Releases on startup, displays an interactive update popup, and ships an Unpacked Multi-File NSIS installer supporting uninstall/overwrite prompts, `/S` silent installation, and automatic dual Windows Firewall registration.
 - **Active OS & WinPE Dual Engine**: Operates directly via Windows SCM on live OS environments as well as offline `SYSTEM` registry hives inside WinPE recovery environments.
-- **Automated Build & GitHub Actions Release Pipeline**: Standardized scripts (`build.bat`, `build_release.bat`, `build_all.bat`), SemVer 2.0.0 SSoT version synchronization (`scripts/sync_version.js`), and automatic GitHub Actions builds & Releases whenever syncing to `main` or pushing `v*` tags.
+- **Portable Single-File & Ultra-Light Tauri Binaries + CI Releases**: Dedicated `build_portable.bat` and `build_tauri_modules.bat` targets alongside NSIS Setup, synchronized via SemVer 2.0.0 (`scripts/sync_version.js`) and built automatically on GitHub Actions (`Setup`, `Portable`, and `Tauri` assets).
 
 ## 🛠️ Build & Sync Scripts
 
@@ -32,8 +32,10 @@ It provides real-time Windows SCM service control, edition-specific baseline sta
 | `npm run dev` | Start local Vite development server (`http://localhost:3000`) |
 | `npm run sync:version` | Synchronize SemVer 2.0.0 metadata across project (`node scripts/sync_version.js`) |
 | `build.bat` | Interactive Windows unified build launcher |
-| `build_release.bat` | Version sync ➔ C++ Sidecar ➔ Web ➔ NSIS Setup installer one-click build |
-| `build_all.bat` | C++ Sidecar ➔ Vite Web ➔ Optional Tauri ➔ Unpacked Multi-File NSIS installer build |
+| `build_portable.bat` | Package standalone Windows single-file Portable EXE (`release\portable\`) |
+| `build_tauri_modules.bat` | Compile ultra-light Tauri standalone binary (`release\tauri\` & `release\standalone\`) |
+| `build_release.bat` | Version sync ➔ C++ ➔ Web ➔ Portable ➔ Tauri ➔ NSIS Setup release build |
+| `build_all.bat` | Full pipeline: C++ ➔ Vite Web ➔ Portable EXE ➔ Tauri ➔ NSIS Setup installer |
 
 ## 🌐 Official Channels & Author
 

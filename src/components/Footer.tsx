@@ -76,8 +76,13 @@ ${sourceExe}
         $destDir = Join-Path $tempDir "$($uid)_AhBi_Service_Manager_RAM"
         if (!(Test-Path $destDir)) { New-Item -ItemType Directory -Path $destDir -Force | Out-Null }
         
-        # Copy everything in the parent directory recursively to preserve DLLs and sidecars
-        Copy-Item -Path "$parentDir\\*" -Destination $destDir -Recurse -Force -ErrorAction SilentlyContinue
+        $isSelfContained = ($leaf -match "Portable|Tauri") -or (!(Test-Path (Join-Path $parentDir "resources")) -and !(Test-Path (Join-Path $parentDir "icudtl.dat")))
+        if ($isSelfContained) {
+          Copy-Item -Path $parentExe -Destination $destDir -Force
+        } else {
+          # Copy everything in the unpacked directory recursively to preserve DLLs and sidecars
+          Copy-Item -Path "$parentDir\\*" -Destination $destDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
         
         $dest = Join-Path $destDir $leaf
         if (!(Test-Path $dest)) {

@@ -52,5 +52,5 @@
 4. `src/constants/appMeta.ts` & `src/components/Header.tsx` & `src/components/Footer.tsx` (UI 버전 표기)
 5. `src-tauri/tauri.conf.json` & `src-tauri/Cargo.toml`
 6. `src/services/ahbiyout_core.rc` & `installer.nsh` & `install.bat`
-7. `build.bat`, `build_release.bat`, `build_installer.bat`
+7. `build.bat`, `build_all.bat`, `build_release.bat`, `build_installer.bat`, `build_portable.bat`, `build_tauri_modules.bat`
 8. `README.md`, `README.en.md`, `docs/INDEX.md`, `docs/USER_GUIDE.md`, `docs/GOOGLE_BLOG_POST.md`, `docs/GITHUB_GUIDE.md`

@@ -1,6 +1,6 @@
 {
   "name": "ahbi-service-manager",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "main": "main.js",
   "description": "AhBi_Service_Manager - Windows System Service Management & Recovery Suite",
   "engines": {
@@ -26,7 +26,11 @@
     "start": "electron .",
     "electron:dev": "electron .",
     "electron:build": "vite build && electron-builder --win nsis --publish never",
-    "tauri": "tauri"
+    "electron:portable": "vite build && electron-builder --win portable --publish never",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "vite build && tauri build --no-bundle",
+    "tauri:bundle": "vite build && tauri build"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.11.0",
@@ -98,6 +102,9 @@
       "artifactName": "AhBi_Service_Manager-Setup-v${version}.${ext}",
       "icon": "icon.ico",
       "legalTrademarks": "AhBi_Service_Manager™ AhBiYout. All rights reserved."
+    },
+    "portable": {
+      "artifactName": "AhBi_Service_Manager-Portable-v${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,

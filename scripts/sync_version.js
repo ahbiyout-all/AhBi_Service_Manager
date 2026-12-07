@@ -106,8 +106,11 @@ updateFile('install.bat', (content) => {
 // 6. Batch files default fallback versions
 const batFiles = [
   'build.bat',
+  'build_all.bat',
   'build_release.bat',
-  'build_installer.bat'
+  'build_installer.bat',
+  'build_portable.bat',
+  'build_tauri_modules.bat'
 ];
 batFiles.forEach(file => {
   updateFile(file, (content) => {
@@ -145,6 +148,8 @@ updateFile('docs/GOOGLE_BLOG_POST.md', (content) => {
     .replace(/DOC-AHBI-BLOG-v\d+\.\d+\.\d+/g, `DOC-AHBI-BLOG-${vTag}`)
     .replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`)
     .replace(/Setup-v\d+\.\d+\.\d+\.exe/g, `Setup-${vTag}.exe`)
+    .replace(/Portable-v\d+\.\d+\.\d+\.exe/g, `Portable-${vTag}.exe`)
+    .replace(/Tauri-v\d+\.\d+\.\d+\.exe/g, `Tauri-${vTag}.exe`)
     .replace(/다운로드 \(v\d+\.\d+\.\d+\)/g, `다운로드 (${vTag})`)
     .replace(/(\*\*현재 버전\*\*:\s*)v\d+\.\d+\.\d+/g, `$1${vTag}`)
     .replace(/v\d+\.\d+\.\d+ \(SemVer 2\.0\.0\)/g, `${vTag} (SemVer 2.0.0)`);
@@ -155,6 +160,8 @@ updateFile('docs/GITHUB_GUIDE.md', (content) => {
     .replace(/DOC-AHBI-GITHUB-v\d+\.\d+\.\d+/g, `DOC-AHBI-GITHUB-${vTag}`)
     .replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`)
     .replace(/Setup-v\d+\.\d+\.\d+\.exe/g, `Setup-${vTag}.exe`)
+    .replace(/Portable-v\d+\.\d+\.\d+\.exe/g, `Portable-${vTag}.exe`)
+    .replace(/Tauri-v\d+\.\d+\.\d+\.exe/g, `Tauri-${vTag}.exe`)
     .replace(/배지 버전\(v\d+\.\d+\.\d+\)/g, `배지 버전(${vTag})`);
 });
 

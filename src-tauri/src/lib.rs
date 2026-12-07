@@ -160,53 +160,8 @@ async fn get_path(name: String) -> Result<String, String> {
             }
             Ok("C:\\AhBiYout_Data".to_string())
         },
-        "exe" => Ok(std::env::current_exe().unwrap_or_default().to_string_lossy().into_owned()),
-        "portable-file" => Ok("".to_string()), // We don't have a specific portable file env var in Tauri by default
+        "exe" | "portable-file" => Ok(std::env::current_exe().unwrap_or_default().to_string_lossy().into_owned()),
         _ => Ok("".to_string()),
-    }
-}
-
-#[command]
-async fn save_file(filename: String, content: String, folder: Option<String>) -> CommandResult {
-    use std::fs;
-    use std::path::PathBuf;
-
-    let mut path = PathBuf::new();
-    
-    if let Some(f) = folder {
-        if f == "documents" {
-            if let Some(user_dirs) = directories::UserDirs::new() {
-                if let Some(doc_dir) = user_dirs.document_dir() {
-                    path.push(doc_dir);
-                    path.push("AhBiYout_Logs");
-                }
-            }
-        } else {
-            path.push(f);
-        }
-    } else {
-        path.push("C:\\AhBiYout_Data");
-    }
-    
-    if !path.exists() {
-        if let Err(e) = fs::create_dir_all(&path) {
-            return CommandResult { success: false, output: None, error: Some(e.to_string()) };
-        }
-    }
-
-    path.push(filename);
-
-    match fs::write(&path, content) {
-        Ok(_) => CommandResult { 
-            success: true, 
-            output: Some(path.to_string_lossy().into_owned()), 
-            error: None 
-        },
-        Err(e) => CommandResult { 
-            success: false, 
-            output: None, 
-            error: Some(e.to_string()) 
-        },
     }
 }
 
@@ -257,7 +212,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_log::Builder::new().build())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![run_powershell, run_cpp_sidecar, get_path, save_file, check_is_admin, restart_as_admin, quit_app])
+        .invoke_handler(tauri::generate_handler![run_powershell, run_cpp_sidecar, get_path, check_is_admin, restart_as_admin, quit_app])
         .setup(|app| {
             let tab = "services";
             let is_standalone = true;

@@ -1,4 +1,4 @@
-name: Build and Publish Windows Installer Release
+name: Build and Publish Windows Release (Installer, Portable, Tauri)
 
 on:
   push:
@@ -16,8 +16,8 @@ permissions:
   contents: write
 
 jobs:
-  build-windows-installer:
-    name: Build Windows Setup Installer (PC x64)
+  build-windows-release:
+    name: Build Windows x64 (Setup Installer, Portable, Tauri)
     runs-on: windows-latest
 
     steps:
@@ -31,6 +31,14 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+
+      - name: Set up Rust Toolchain (for Tauri)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust Dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
 
       - name: Install Dependencies
         run: npm ci
@@ -60,10 +68,12 @@ jobs:
         continue-on-error: true
         run: |
           if not exist bin mkdir bin
+          if not exist src-tauri\bin mkdir src-tauri\bin
           if exist "src\services\ahbiyout_core.rc" rc.exe /nologo /I. /fo ahbiyout_core.res src\services\ahbiyout_core.rc
           set "RES_ARG="
           if exist "ahbiyout_core.res" set "RES_ARG=ahbiyout_core.res"
           cl.exe /nologo /O2 /EHsc src/services/ahbiyout-core.cpp src/native/AhBiScmOpt.cpp %RES_ARG% /link /out:bin\ahbiyout_core.exe Advapi32.lib User32.lib Shell32.lib
+          if exist "bin\ahbiyout_core.exe" copy /Y "bin\ahbiyout_core.exe" "src-tauri\bin\ahbiyout_core.exe" >nul
           if exist "ahbiyout-core.obj" del /F /Q "ahbiyout-core.obj"
           if exist "AhBiScmOpt.obj" del /F /Q "AhBiScmOpt.obj"
           if exist "ahbiyout_core.res" del /F /Q "ahbiyout_core.res"
@@ -71,15 +81,8 @@ jobs:
       - name: Package Windows NSIS Setup Installer (Unpacked Multi-File)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path "bin" | Out-Null
+          New-Item -ItemType Directory -Force -Path "bin", "release/installer" | Out-Null
           npx electron-builder --win nsis --publish never
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Stage Installer-Only Release Asset
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path "release/installer" | Out-Null
           $verTag = "${{ steps.sync_ver.outputs.VERSION_TAG }}"
           $setupExe = Get-ChildItem -Path "release" -Filter "*Setup*.exe" -File | Select-Object -First 1
           if (-not $setupExe) {
@@ -87,7 +90,43 @@ jobs:
           }
           $destPath = "release/installer/AhBi_Service_Manager-Setup-$verTag.exe"
           Move-Item -Path $setupExe.FullName -Destination $destPath -Force
+          if (Test-Path "release/win-unpacked") { Remove-Item "release/win-unpacked" -Recurse -Force }
+          Get-ChildItem -Path "release" -Filter "*.exe" -File | Remove-Item -Force
           Write-Host "Staged installer release asset: $destPath"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Package Windows Portable Single EXE
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "release/portable" | Out-Null
+          npx electron-builder --win portable --publish never
+          $verTag = "${{ steps.sync_ver.outputs.VERSION_TAG }}"
+          $portableExe = Get-ChildItem -Path "release" -Filter "*Portable*.exe" -File | Select-Object -First 1
+          if (-not $portableExe) {
+            throw "Portable executable was not generated in release/."
+          }
+          $destPath = "release/portable/AhBi_Service_Manager-Portable-$verTag.exe"
+          Move-Item -Path $portableExe.FullName -Destination $destPath -Force
+          if (Test-Path "release/win-unpacked") { Remove-Item "release/win-unpacked" -Recurse -Force }
+          Get-ChildItem -Path "release" -Filter "*.exe" -File | Remove-Item -Force
+          Write-Host "Staged portable release asset: $destPath"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Tauri Standalone Executable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "release/tauri" | Out-Null
+          npx tauri build --no-bundle
+          $verTag = "${{ steps.sync_ver.outputs.VERSION_TAG }}"
+          $tauriExe = Get-ChildItem -Path "src-tauri/target/release" -Filter "*AhBi*.exe" -File | Select-Object -First 1
+          if (-not $tauriExe) {
+            throw "Tauri standalone executable was not generated in src-tauri/target/release/."
+          }
+          $destPath = "release/tauri/AhBi_Service_Manager-Tauri-$verTag.exe"
+          Copy-Item -Path $tauriExe.FullName -Destination $destPath -Force
+          Write-Host "Staged Tauri standalone release asset: $destPath"
 
       - name: Extract Release Notes from PATCH_NOTES.md
         shell: bash
@@ -117,7 +156,7 @@ jobs:
           git tag -f -a "$VERSION_TAG" -m "AhBi_Service_Manager Release $VERSION_TAG"
           git push -f origin "refs/tags/$VERSION_TAG"
 
-      - name: Publish GitHub Release (Installer File Only)
+      - name: Publish GitHub Release (Setup, Portable, Tauri)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.sync_ver.outputs.VERSION_TAG }}
@@ -129,5 +168,7 @@ jobs:
           make_latest: true
           files: |
             release/installer/AhBi_Service_Manager-Setup-*.exe
+            release/portable/AhBi_Service_Manager-Portable-*.exe
+            release/tauri/AhBi_Service_Manager-Tauri-*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
