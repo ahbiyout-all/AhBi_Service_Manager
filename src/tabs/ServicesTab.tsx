@@ -13,12 +13,20 @@ import {
   categorizeService,
   type ServiceCategory,
 } from '@/utils/serviceCategories';
+import {
+  buildDependencyGraph,
+  formatServiceProtectionSummary,
+  getServiceProtectionInfo,
+  type ServiceSortMode,
+} from '@/utils/serviceDependencies';
 
 interface WindowsService {
   Name: string;
   DisplayName: string;
   Status: number | string;
   StartType: number | string;
+  DependsOn?: string[];
+  DependedBy?: string[];
 }
 
 interface ServicesTabProps {
@@ -65,6 +73,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
   const [category, setCategory] = useState<ServiceCategory>('all');
   const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
   const [categoryMenuSearch, setCategoryMenuSearch] = useState('');
+  const [sortMode, setSortMode] = useState<ServiceSortMode>('name');
   const categoryDropdownRef = useRef<HTMLDivElement | null>(null);
   const [busyService, setBusyService] = useState<string | null>(null);
 
@@ -144,7 +153,52 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
     fetchServices();
   }, [hasPowerShell]);
 
+  const dependencyGraph = useMemo(() => buildDependencyGraph(services), [services]);
+
   const handleServiceAction = async (name: string, action: string, displayName: string, extraPayload: any = {}) => {
+    const svcKey = name.trim().toLowerCase();
+    const depNode = dependencyGraph[svcKey];
+    const protection = getServiceProtectionInfo(name);
+
+    const isDisableChange = action === 'set-starttype' && String(extraPayload?.startType || '') === 'Disabled';
+    if (action === 'stop' || action === 'restart' || isDisableChange) {
+      const runningDependents = (depNode?.dependedBy || []).filter((depName) => {
+        const match = services.find((s) => s.Name.toLowerCase() === depName.toLowerCase());
+        return Boolean(match && (match.Status === 4 || String(match.Status).toLowerCase() === 'running'));
+      });
+
+      if (protection.tier === 'critical' || runningDependents.length > 0) {
+        const warnAction = isDisableChange ? 'disable' : (action as 'stop' | 'restart');
+        const { title, message } = formatServiceProtectionSummary(
+          lang,
+          displayName,
+          name,
+          warnAction,
+          protection,
+          runningDependents
+        );
+        const confirmed = await WinpeDialog.confirm(message, title);
+        if (!confirmed) return;
+      }
+    } else if (action === 'start') {
+      const disabledPrerequisites = (depNode?.dependsOn || []).filter((parentName) => {
+        const match = services.find((s) => s.Name.toLowerCase() === parentName.toLowerCase());
+        return Boolean(match && String(match.StartType || '').toLowerCase().includes('disable'));
+      });
+
+      if (disabledPrerequisites.length > 0) {
+        const msg =
+          lang === 'KO'
+            ? `⚠️ [${displayName}] 서비스의 선행 의존 서비스 중 '사용 안 함(Disabled)' 상태인 항목이 있습니다:\n• ${disabledPrerequisites.join(', ')}\n\n선행 서비스가 비활성화되어 있으면 시작에 실패할 수 있습니다. 그래도 시작을 시도하시겠습니까?`
+            : `⚠️ Prerequisite service(s) for [${displayName}] are currently Disabled:\n• ${disabledPrerequisites.join(', ')}\n\nStarting this service may fail unless prerequisites are set to Manual/Automatic first. Try starting anyway?`;
+        const confirmed = await WinpeDialog.confirm(
+          msg,
+          lang === 'KO' ? '선행 의존 서비스 비활성 경고' : 'Disabled Prerequisite Warning'
+        );
+        if (!confirmed) return;
+      }
+    }
+
     setBusyService(name);
     const prevServices = [...services];
     // Optimistic UI updates
@@ -211,15 +265,23 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
         const svcName = svc.Name || 'UnknownService';
         const resolved = resolveServiceDisplayName(svcName, svc.DisplayName, lang);
         const svcCategory = categorizeService(svcName, svc.DisplayName || resolved.displayName);
+        const protection = getServiceProtectionInfo(svcName);
+        const depNode = dependencyGraph[svcName.trim().toLowerCase()] || {
+          level: 0,
+          dependsOn: [],
+          dependedBy: []
+        };
         return {
           svc,
           svcName,
           resolved,
           svcCategory,
+          protection,
+          depNode,
         };
       })
       .sort((a, b) => a.resolved.displayName.localeCompare(b.resolved.displayName));
-  }, [services, lang]);
+  }, [services, lang, dependencyGraph]);
 
   const baseFilteredServices = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -279,9 +341,33 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
   }, [categoryMenuSearch]);
 
   const filteredServices = useMemo(() => {
-    if (category === 'all') return baseFilteredServices;
-    return baseFilteredServices.filter((item) => item.svcCategory === category);
-  }, [baseFilteredServices, category]);
+    const list =
+      category === 'all'
+        ? baseFilteredServices
+        : baseFilteredServices.filter((item) => item.svcCategory === category);
+
+    if (sortMode === 'dep-start') {
+      return [...list].sort(
+        (a, b) =>
+          a.depNode.level - b.depNode.level ||
+          a.depNode.dependsOn.length - b.depNode.dependsOn.length ||
+          b.depNode.dependedBy.length - a.depNode.dependedBy.length ||
+          a.resolved.displayName.localeCompare(b.resolved.displayName)
+      );
+    }
+
+    if (sortMode === 'dep-stop') {
+      return [...list].sort(
+        (a, b) =>
+          b.depNode.level - a.depNode.level ||
+          a.depNode.dependedBy.length - b.depNode.dependedBy.length ||
+          b.depNode.dependsOn.length - a.depNode.dependsOn.length ||
+          a.resolved.displayName.localeCompare(b.resolved.displayName)
+      );
+    }
+
+    return list;
+  }, [baseFilteredServices, category, sortMode]);
 
   const [inspectingPreset, setInspectingPreset] = useState<any | null>(null);
   const [inspectMode, setInspectMode] = useState<'apply' | 'disable'>('apply');
@@ -1555,7 +1641,43 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 </button>
               </div>
 
-              {(category !== 'all' || filter !== 'all' || searchQuery !== '') && (
+              {/* Dependency / Name Sort Switcher */}
+              <div
+                className="flex items-center bg-white/5 rounded-xl border border-white/5 p-1"
+                title={lang === 'KO' ? '서비스 목록 정렬 기준 선택' : 'Select service list sort order'}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSortMode('name')}
+                  className={`px-2 py-1 text-[9px] font-black rounded-lg transition-all cursor-pointer ${
+                    sortMode === 'name' ? 'bg-slate-700 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  {lang === 'KO' ? '이름순' : 'Name'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSortMode('dep-start')}
+                  title={lang === 'KO' ? '기반 서비스(Lv.0) → 상위 응용 서비스 순 (시작 권장 순서)' : 'Base (Lv.0) → Application Services (Recommended Start Order)'}
+                  className={`px-2 py-1 text-[9px] font-black rounded-lg transition-all cursor-pointer ${
+                    sortMode === 'dep-start' ? 'bg-emerald-600 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  {lang === 'KO' ? '시작순 ↓' : 'Start ↓'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSortMode('dep-stop')}
+                  title={lang === 'KO' ? '상위 응용 서비스 → 기반 서비스(Lv.0) 순 (중지 권장 순서)' : 'Application → Base (Lv.0) Services (Recommended Stop Order)'}
+                  className={`px-2 py-1 text-[9px] font-black rounded-lg transition-all cursor-pointer ${
+                    sortMode === 'dep-stop' ? 'bg-amber-600 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  {lang === 'KO' ? '중지순 ↓' : 'Stop ↓'}
+                </button>
+              </div>
+
+              {(category !== 'all' || filter !== 'all' || searchQuery !== '' || sortMode !== 'name') && (
                 <button
                   type="button"
                   onClick={() => {
@@ -1563,8 +1685,9 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     setFilter('all');
                     setSearchQuery('');
                     setCategoryMenuSearch('');
+                    setSortMode('name');
                   }}
-                  className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[9px] font-black uppercase text-slate-300 hover:text-white transition-all"
+                  className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[9px] font-black uppercase text-slate-300 hover:text-white transition-all cursor-pointer"
                 >
                   {lang === 'KO' ? '필터 초기화' : 'Reset'}
                 </button>
@@ -1572,7 +1695,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
             </div>
           </div>
 
-          {/* Active Category Context Bar */}
+          {/* Active Category & Dependency Context Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-950/40 border border-white/5 rounded-xl">
             <div className="flex items-center gap-2 min-w-0">
               <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${SERVICE_CATEGORY_MAP[category].dotColor}`} />
@@ -1581,14 +1704,22 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               </span>
               <span className="text-[10px] text-slate-600">•</span>
               <span className="text-[10px] text-slate-400 truncate">
-                {lang === 'KO' ? SERVICE_CATEGORY_MAP[category].descKo : SERVICE_CATEGORY_MAP[category].descEn}
+                {sortMode === 'dep-start'
+                  ? (lang === 'KO'
+                      ? '의존성 시작 권장 순(Lv.0 기반 → 상위 응용): 위에서 아래 순서로 시작하면 안전합니다.'
+                      : 'Dependency Start Order (Lv.0 Base → App): Start from top to bottom.')
+                  : sortMode === 'dep-stop'
+                    ? (lang === 'KO'
+                        ? '의존성 중지 권장 순(상위 응용 → Lv.0 기반): 위에서 아래 순서로 중지하면 연쇄 중단을 줄입니다.'
+                        : 'Dependency Stop Order (App → Lv.0 Base): Stop from top to bottom.')
+                    : (lang === 'KO' ? SERVICE_CATEGORY_MAP[category].descKo : SERVICE_CATEGORY_MAP[category].descEn)}
               </span>
             </div>
             {category !== 'all' && (
               <button
                 type="button"
                 onClick={() => setCategory('all')}
-                className="text-[9px] font-bold text-indigo-400 hover:text-indigo-300 transition-colors shrink-0"
+                className="text-[9px] font-bold text-indigo-400 hover:text-indigo-300 transition-colors shrink-0 cursor-pointer"
               >
                 {lang === 'KO' ? '전체 서비스 보기 ✕' : 'View All ✕'}
               </button>
@@ -1624,11 +1755,25 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     </td>
                   </tr>
                 ) : (
-                  filteredServices.map(({ svc, resolved, svcCategory }) => {
+                  filteredServices.map(({ svc, resolved, svcCategory, protection, depNode }) => {
                     const isRunning = svc.Status === 4 || String(svc.Status).toLowerCase() === 'running';
                     const isBusy = busyService === svc.Name || isExecuting;
                     const startTypeStr = String(svc.StartType || 'Automatic');
                     const catMeta = SERVICE_CATEGORY_MAP[svcCategory];
+                    const isCritical = protection.tier === 'critical';
+                    const hasDeps = depNode.dependsOn.length > 0 || depNode.dependedBy.length > 0;
+                    const depTooltipParts: string[] = [];
+                    if (depNode.dependsOn.length > 0) {
+                      depTooltipParts.push(
+                        `${lang === 'KO' ? '선행 필요' : 'Requires'}: ${depNode.dependsOn.join(', ')}`
+                      );
+                    }
+                    if (depNode.dependedBy.length > 0) {
+                      depTooltipParts.push(
+                        `${lang === 'KO' ? '하위 의존' : 'Depended by'}: ${depNode.dependedBy.join(', ')}`
+                      );
+                    }
+                    const depTooltip = depTooltipParts.join(' | ');
 
                     return (
                       <tr key={svc.Name} className="border-b border-white/5 hover:bg-white/5 transition-colors group/row">
@@ -1647,6 +1792,30 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                               <span className={`w-1 h-1 rounded-full ${catMeta.dotColor}`} />
                               {lang === 'KO' ? catMeta.ko : catMeta.en}
                             </button>
+                            {isCritical && (
+                              <span
+                                title={lang === 'KO' ? protection.reasonKo : protection.reasonEn}
+                                className="inline-flex items-center gap-1 text-[8px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35 font-black uppercase"
+                              >
+                                <SYSTEM_ICONS.Shield className="w-2.5 h-2.5 text-amber-400" />
+                                {lang === 'KO' ? '핵심 보호' : 'CORE PROTECTED'}
+                              </span>
+                            )}
+                            {(sortMode !== 'name' || hasDeps) && (
+                              <span
+                                title={depTooltip || (lang === 'KO' ? '의존성 계층 정보' : 'Dependency hierarchy')}
+                                className="inline-flex items-center gap-1 text-[8px] font-mono px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-white/10 font-bold"
+                              >
+                                {sortMode !== 'name' && <span className="text-indigo-300 font-black">Lv.{depNode.level}</span>}
+                                {hasDeps && (
+                                  <span>
+                                    {lang === 'KO'
+                                      ? `선행 ${depNode.dependsOn.length} · 하위 ${depNode.dependedBy.length}`
+                                      : `Req ${depNode.dependsOn.length} · Dep ${depNode.dependedBy.length}`}
+                                  </span>
+                                )}
+                              </span>
+                            )}
                             {resolved.isCorruptedFixed && (
                               <span className="text-[7px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-bold uppercase" title="Corrupted or unresolved DLL resource path normalized">
                                 {lang === 'KO' ? '복원됨' : 'AUTO-HEALED'}
@@ -1679,15 +1848,31 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                               <button
                                 onClick={() => handleServiceAction(svc.Name, 'stop', resolved.displayName)}
                                 disabled={isBusy}
-                                className="px-3 py-1.5 bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white text-[9px] font-black uppercase rounded-lg border border-rose-500/20 transition-all active:scale-95 disabled:opacity-50"
+                                title={
+                                  isCritical
+                                    ? (lang === 'KO'
+                                        ? `핵심 시스템 서비스 보호: ${protection.reasonKo} (클릭 시 확인 경고 표시)`
+                                        : `Protected core service: ${protection.reasonEn} (Confirmation required)`)
+                                    : depNode.dependedBy.length > 0
+                                      ? (lang === 'KO'
+                                          ? `하위 의존 서비스 ${depNode.dependedBy.length}개 연결됨`
+                                          : `${depNode.dependedBy.length} dependent service(s) linked`)
+                                      : undefined
+                                }
+                                className={`px-3 py-1.5 text-[9px] font-black uppercase rounded-lg border transition-all active:scale-95 disabled:opacity-50 inline-flex items-center gap-1 cursor-pointer ${
+                                  isCritical
+                                    ? 'bg-amber-500/15 hover:bg-rose-600 text-amber-300 hover:text-white border-amber-500/40'
+                                    : 'bg-rose-500/10 hover:bg-rose-500 text-rose-500 hover:text-white border-rose-500/20'
+                                }`}
                               >
+                                {isCritical && <SYSTEM_ICONS.Shield className="w-3 h-3" />}
                                 STOP
                               </button>
                             ) : (
                               <button
                                 onClick={() => handleServiceAction(svc.Name, 'start', resolved.displayName)}
                                 disabled={isBusy}
-                                className="px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-white text-[9px] font-black uppercase rounded-lg border border-emerald-500/20 transition-all active:scale-95 disabled:opacity-50"
+                                className="px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-500 hover:text-white text-[9px] font-black uppercase rounded-lg border border-emerald-500/20 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
                               >
                                 START
                               </button>
@@ -1695,7 +1880,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                             <button
                               onClick={() => handleServiceAction(svc.Name, 'restart', resolved.displayName)}
                               disabled={isBusy}
-                              className="p-1.5 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg border border-white/5 transition-all disabled:opacity-50"
+                              className="p-1.5 bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg border border-white/5 transition-all disabled:opacity-50 cursor-pointer"
                               title={lang === 'KO' ? '서비스 재시작' : 'Restart Service'}
                             >
                               <SYSTEM_ICONS.Refresh className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />

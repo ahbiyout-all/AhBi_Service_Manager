@@ -1,3 +1,22 @@
+# 🛠 AhBi_Service_Manager v1.3.0 마이너 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.3.0 (Critical Service Stop Protection & Dependency-Order Sorting)
+- **배포일**: 2026년 12월 7일
+- **구분**: 마이너(MINOR)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. 핵심 시스템 서비스 중지·재시작·비활성화 보호 경고 (`src/utils/serviceDependencies.ts`, `src/tabs/ServicesTab.tsx`)
+- **핵심 보호 서비스 식별 및 방패 배지**: `RpcSs`, `DcomLaunch`, `BFE`, `NSI`, `WinDefend`, `mpssvc`, `UCPD`, `StateRepository` 등 OS 핵심/보안 보호 서비스에 **`핵심 보호`** 배지와 보호형 `STOP` 버튼을 적용했습니다.
+- **실시간 연쇄 영향 경고 확인창**: 핵심 서비스 또는 실행 중인 하위 의존 서비스가 연결된 항목을 `중지(STOP)`, `재시작`, `사용 안 함(Disabled)`으로 변경할 때 함께 강제 종료될 수 있는 활성 의존 서비스 목록과 주의 사유를 경고창으로 안내합니다.
+- **선행 비활성 서비스 시작 경고**: 시작(`START`) 시 선행 필수 서비스가 `Disabled` 상태인 경우 사전 안내창을 표시해 원인 없는 실행 실패를 방지합니다.
+
+### 2. 실시간 SCM 의존성 수집 및 시작순·중지순 정렬 (`src/services/powerShellCommands.ts`, `src/tabs/ServicesTab.tsx`)
+- **의존성 계층(Lv.0~) 실시간 분석**: PowerShell `Get-Service`의 `ServicesDependedOn`·`DependentServices`와 Windows 표준 의존성 맵을 결합해 위상 정렬 계층(`Lv.0`, `선행 N · 하위 M`)을 계산합니다.
+- **정렬 모드 전환(`이름순` · `시작순 ↓` · `중지순 ↓`)**: 카테고리별 또는 전체 서비스 목록을 **기반(Lv.0)→상위 응용(시작 권장 순)** 또는 **상위 응용→기반(Lv.0)(중지 권장 순)**으로 즉시 정렬할 수 있습니다.
+
+---
+
 # 🛠 AhBi_Service_Manager v1.2.5 패치 노트 (Patch Notes)
 
 ## 📅 패치 개요

@@ -23,8 +23,8 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 set "PATCH_VERSION="
-for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); console.log(m ? m[0] : 'v1.2.5'); } catch(e) { console.log('v1.2.5'); }"') do set "PATCH_VERSION=%%V"
-if not defined PATCH_VERSION set "PATCH_VERSION=v1.2.5"
+for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); console.log(m ? m[0] : 'v1.3.0'); } catch(e) { console.log('v1.3.0'); }"') do set "PATCH_VERSION=%%V"
+if not defined PATCH_VERSION set "PATCH_VERSION=v1.3.0"
 
 set "CLEAN_VERSION=!PATCH_VERSION!"
 if /I "!CLEAN_VERSION:~0,1!"=="v" set "CLEAN_VERSION=!CLEAN_VERSION:~1!"

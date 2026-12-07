@@ -23,14 +23,18 @@ export const getPowerShellCommandForAction = (action: string, payload?: any): st
         try {
           $svcs = Get-Service | ForEach-Object {
             $dName = if ($_.DisplayName) { $_.DisplayName } else { $_.Name };
+            $depsOn = @($_.ServicesDependedOn | ForEach-Object { $_.Name });
+            $depBy = @($_.DependentServices | ForEach-Object { $_.Name });
             [PSCustomObject]@{
               Name = $_.Name
               DisplayName = $dName
               Status = $_.Status.ToString()
               StartType = if ($_.StartType) { $_.StartType.ToString() } else { "Automatic" }
+              DependsOn = $depsOn
+              DependedBy = $depBy
             }
           }
-          if ($svcs) { $svcs | ConvertTo-Json -Compress } else { "[]" }
+          if ($svcs) { $svcs | ConvertTo-Json -Depth 3 -Compress } else { "[]" }
         } catch {
           try {
             $cimSvcs = Get-CimInstance Win32_Service | ForEach-Object {
@@ -40,9 +44,11 @@ export const getPowerShellCommandForAction = (action: string, payload?: any): st
                 DisplayName = $dName
                 Status = if ($_.State -eq 'Running') { 'Running' } else { 'Stopped' }
                 StartType = $_.StartMode
+                DependsOn = @()
+                DependedBy = @()
               }
             }
-            if ($cimSvcs) { $cimSvcs | ConvertTo-Json -Compress } else { "[]" }
+            if ($cimSvcs) { $cimSvcs | ConvertTo-Json -Depth 3 -Compress } else { "[]" }
           } catch {
             "[]"
           }

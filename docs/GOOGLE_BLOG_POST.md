@@ -1,6 +1,6 @@
 # 📝 AhBi_Service_Manager 구글 블로그(Blogger) 공식 포스팅 문서
-**문서 식별자**: `DOC-AHBI-BLOG-v1.2.5`  
-**기준 버전**: AhBi_Service_Manager v1.2.5 (SemVer 2.0.0 SSoT)  
+**문서 식별자**: `DOC-AHBI-BLOG-v1.3.0`  
+**기준 버전**: AhBi_Service_Manager v1.3.0 (SemVer 2.0.0 SSoT)  
 **최종 갱신일**: 2026년 12월 7일  
 **공식 블로그**: https://ahbiyoutvibe.blogspot.com/  
 
@@ -12,7 +12,7 @@
 ## [작성 모드 (서식 있는 텍스트)]
 
 ### 1. 제목
-[Windows 10/11 & WinPE] AhBi_Service_Manager v1.2.5 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구
+[Windows 10/11 & WinPE] AhBi_Service_Manager v1.3.0 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구
 
 ---
 
@@ -29,9 +29,9 @@
 ---
 
 ### 3. 업데이트
-**AhBi_Service_Manager v1.2.5 최신 업데이트 요약**
-- **Tauri · 웹 환경 상단 중복 창 제어 버튼 제거**: 기본 Windows 제목 표시줄이 제공되는 Tauri 포터블 및 웹 브라우저 화면에서는 상단 헤더의 커스텀 최소화·최대화·닫기 버튼을 자동으로 숨겨 헤더 구성을 깔끔하게 정리했습니다.
-- **Electron 전용 창 제어 유지**: 자체 타이틀바를 사용하는 Electron(`Setup` · `Portable`) 환경에서는 기존 창 제어 버튼이 그대로 표시됩니다.
+**AhBi_Service_Manager v1.3.0 최신 업데이트 요약**
+- **핵심 시스템 서비스 중지 보호 경고**: `RpcSs`, `BFE`, `WinDefend`, `mpssvc`, `UCPD` 등 OS 핵심 서비스에 **`핵심 보호`** 배지를 표시하고, 중지·재시작·비활성화 시 함께 종료될 수 있는 실행 중인 하위 의존 서비스 목록과 경고 확인창을 띄워 오작동을 방지합니다.
+- **의존성 기반 `시작순 ↓` · `중지순 ↓` 정렬 도입**: 실시간 Windows SCM 의존성 그래프를 분석해 서비스 목록을 **기반(Lv.0)→응용(시작순)** 또는 **응용→기반(Lv.0)(중지순)**으로 자동 정렬하며, 선행 서비스가 `Disabled` 상태일 때 사전 알림을 제공합니다.
 
 ---
 
@@ -43,15 +43,15 @@
 
 ### 5. 다운로드
 - **GitHub 공식 릴리즈 (최신 버전 바로가기)**: https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest
-- **Windows x64 설치 파일**: `AhBi_Service_Manager-Setup-v1.2.5.exe` (폴더 풀림 Unpacked Multi-File NSIS 인스톨러, `/S` 무인 설치 및 방화벽 자동 등록 지원)
-- **Windows x64 포터블 단일 파일**: `AhBi_Service_Manager-Portable-v1.2.5.exe` (설치 없이 즉시 실행 가능한 단일 포터블 버전)
-- **Tauri 초경량 포터블 파일**: `AhBi_Service_Manager-Tauri-Portable-v1.2.5.exe` (Rust + WebView2 기반 초경량 포터블 바이너리)
+- **Windows x64 설치 파일**: `AhBi_Service_Manager-Setup-v1.3.0.exe` (폴더 풀림 Unpacked Multi-File NSIS 인스톨러, `/S` 무인 설치 및 방화벽 자동 등록 지원)
+- **Windows x64 포터블 단일 파일**: `AhBi_Service_Manager-Portable-v1.3.0.exe` (설치 없이 즉시 실행 가능한 단일 포터블 버전)
+- **Tauri 초경량 포터블 파일**: `AhBi_Service_Manager-Tauri-Portable-v1.3.0.exe` (Rust + WebView2 기반 초경량 포터블 바이너리)
 
 ---
 
 ### 6. 버전정보
 - **소프트웨어명**: AhBi_Service_Manager
-- **현재 버전**: v1.2.5 (SemVer 2.0.0)
+- **현재 버전**: v1.3.0 (SemVer 2.0.0)
 - **배포일**: 2026년 12월 7일
 - **아키텍처**: Electron / Tauri + React + Native C++ SCM Sidecar
 
@@ -75,6 +75,7 @@
 ---
 
 ### 9. 전체 업데이트
+- **v1.3.0 (2026-12-07)**: 핵심 시스템 서비스 중지·재시작·비활성화 보호 경고(`핵심 보호` 배지·연쇄 종료 서비스 목록 안내) 및 실시간 SCM 의존성 기반 **`시작순 ↓`**·**`중지순 ↓`** 정렬 기능 추가.
 - **v1.2.5 (2026-12-07)**: Tauri 및 웹 환경에서 중복되던 상단 헤더 커스텀 창 제어 버튼(최소화·최대화·닫기)을 숨기고 Electron 환경에서만 표시되도록 UI 개선.
 - **v1.2.4 (2026-12-07)**: Windows `Portable` 단일 실행 파일의 UAC 승격 불일치·조용한 종료 해결(`requestExecutionLevel: admin`, `unpackDirName: false`, `asar: true`), Electron 41 소프트웨어 컴포지터 호환성 수정 및 다중 관리자 권한 판별·오류 로그 보강.
 - **v1.2.3 (2026-12-07)**: 스마트 기능별 서비스 프로필에 '모두 켜기가 최적화가 아님'을 알리는 선택 적용 안내 배너·카드별 권장 힌트 추가 및 **`기능 활성`**·**`기본 활성`**·**`해제·경량`** 상태·버튼 명칭 명확화.
@@ -102,14 +103,14 @@
 > 아래 `<!-- [BLOGGER HTML START] -->` 부터 `<!-- [BLOGGER HTML END] -->` 까지 전체를 복사하여 Google Blogger의 **[HTML 보기]**에 그대로 붙여넣어 사용하세요.
 
 <!-- [BLOGGER HTML START] -->
-<!-- 1. 제목 (블로그 글 제목 입력란에 복사): [Windows 10/11 & WinPE] AhBi_Service_Manager v1.2.5 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구 -->
+<!-- 1. 제목 (블로그 글 제목 입력란에 복사): [Windows 10/11 & WinPE] AhBi_Service_Manager v1.3.0 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구 -->
 
 <div style="font-family: 'Pretendard', 'Noto Sans KR', 'Segoe UI', sans-serif; max-width: 820px; margin: 0 auto; color: #1e293b; line-height: 1.75; word-break: keep-all;">
 
   <!-- 1. 제목 배너 -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff; padding: 28px 26px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);">
     <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #818cf8; text-transform: uppercase; margin-bottom: 8px;">WINDOWS SYSTEM SERVICE MANAGER</div>
-    <h2 style="margin: 0 0 10px 0; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.35;">AhBi_Service_Manager v1.2.5</h2>
+    <h2 style="margin: 0 0 10px 0; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.35;">AhBi_Service_Manager v1.3.0</h2>
     <p style="margin: 0; font-size: 14px; color: #cbd5e1;">Windows 10 / 11 (24H2 ~ 26H2 Build 26300) &amp; WinPE 실시간 서비스 제어 · 30개 개별 카테고리 · 6대 스마트 프리셋 적용/해제 유틸리티</p>
   </div>
 
@@ -130,10 +131,10 @@
 
   <!-- 3. 업데이트 -->
   <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;">
-    <h3 style="margin: 0 0 10px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #10b981; padding-left: 10px;">🚀 v1.2.5 최신 업데이트</h3>
+    <h3 style="margin: 0 0 10px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #10b981; padding-left: 10px;">🚀 v1.3.0 최신 업데이트</h3>
     <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #334155;">
-      <li style="margin-bottom: 5px;"><strong>Tauri · 웹 환경 상단 중복 창 버튼 정리</strong>: 기본 제목 표시줄을 사용하는 Tauri 포터블과 웹 환경에서는 헤더 우측 커스텀 창 제어 버튼(최소화·최대화·닫기)을 자동으로 숨겼습니다.</li>
-      <li>프레임리스 타이틀바를 사용하는 Electron(<code>Setup</code> · <code>Portable</code>) 버전에서는 기존과 동일하게 창 제어 버튼이 유지됩니다.</li>
+      <li style="margin-bottom: 5px;"><strong>핵심 시스템 서비스 보호 경고</strong>: OS 핵심·보안 서비스에 <code>핵심 보호</code> 배지를 표시하고, 중지·재시작·비활성화 시 연쇄 종료될 수 있는 활성 의존 서비스 목록을 경고창으로 확인하도록 개선했습니다.</li>
+      <li><strong>의존성 순 정렬(<code>시작순 ↓</code> · <code>중지순 ↓</code>)</strong>: 실시간 SCM 의존성 계층(<code>Lv.0</code>~)을 계산해 기반 서비스부터 시작하거나 응용 서비스부터 중지할 수 있도록 정렬 모드를 추가했습니다.</li>
     </ul>
   </div>
 
@@ -141,8 +142,8 @@
   <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; text-align: center;">
     <h3 style="margin: 0 0 14px 0; font-size: 17px; font-weight: 800; color: #0f172a; text-align: left; border-left: 4px solid #0284c7; padding-left: 10px;">🖼️ 앱 미리보기</h3>
     <div style="background: #0f172a; border-radius: 12px; padding: 24px; display: inline-block; width: 100%; box-sizing: border-box;">
-      <img src="https://raw.githubusercontent.com/AhBiYout-all/AhBi_Service_Manager/main/public/logo.png" alt="AhBi_Service_Manager v1.2.5 로고" style="width: 112px; height: 112px; object-fit: contain; border-radius: 16px; margin-bottom: 12px;" />
-      <div style="color: #f8fafc; font-size: 16px; font-weight: 700;">AhBi_Service_Manager v1.2.5</div>
+      <img src="https://raw.githubusercontent.com/AhBiYout-all/AhBi_Service_Manager/main/public/logo.png" alt="AhBi_Service_Manager v1.3.0 로고" style="width: 112px; height: 112px; object-fit: contain; border-radius: 16px; margin-bottom: 12px;" />
+      <div style="color: #f8fafc; font-size: 16px; font-weight: 700;">AhBi_Service_Manager v1.3.0</div>
       <div style="color: #94a3b8; font-size: 13px; margin-top: 4px;">Windows 10/11 &amp; WinPE System Service Control Console</div>
     </div>
     <p style="margin: 10px 0 0 0; font-size: 12.5px; color: #64748b;">※ 필요 시 이 영역 아래에 실제 실행 화면 스크린샷을 추가로 업로드해 주세요.</p>
@@ -152,10 +153,10 @@
   <div style="background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%); border: 1px solid #bfdbfe; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; text-align: center;">
     <h3 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 800; color: #1e3a8a; text-align: left; border-left: 4px solid #2563eb; padding-left: 10px;">⬇️ 공식 다운로드</h3>
     <p style="margin: 0 0 14px 0; font-size: 14.5px; color: #1e293b; text-align: left;">
-      환경에 맞춰 <strong>설치 버전</strong>(<code>Setup-v1.2.5.exe</code> · <code>/S</code> 무인 설치 및 자동 방화벽 등록), <strong>포터블 단일 버전</strong>(<code>Portable-v1.2.5.exe</code>), <strong>초경량 Tauri 포터블 버전</strong>(<code>Tauri-Portable-v1.2.5.exe</code>) 중 선택하여 내려받을 수 있습니다.
+      환경에 맞춰 <strong>설치 버전</strong>(<code>Setup-v1.3.0.exe</code> · <code>/S</code> 무인 설치 및 자동 방화벽 등록), <strong>포터블 단일 버전</strong>(<code>Portable-v1.3.0.exe</code>), <strong>초경량 Tauri 포터블 버전</strong>(<code>Tauri-Portable-v1.3.0.exe</code>) 중 선택하여 내려받을 수 있습니다.
     </p>
     <a href="https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 28px; border-radius: 10px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);">
-      GitHub Releases 최신 파일 다운로드 (v1.2.5)
+      GitHub Releases 최신 파일 다운로드 (v1.3.0)
     </a>
   </div>
 
@@ -170,7 +171,7 @@
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="text-align: left; padding: 9px 10px; background: #f8fafc; color: #475569;">버전 / 배포일</th>
-          <td style="padding: 9px 10px; color: #0f172a;">v1.2.5 (SemVer 2.0.0) · 2026년 12월 7일</td>
+          <td style="padding: 9px 10px; color: #0f172a;">v1.3.0 (SemVer 2.0.0) · 2026년 12월 7일</td>
         </tr>
         <tr>
           <th style="text-align: left; padding: 9px 10px; background: #f8fafc; color: #475569;">실행 아키텍처</th>
@@ -215,6 +216,7 @@
   <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;">
     <h3 style="margin: 0 0 12px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #8b5cf6; padding-left: 10px;">📜 전체 업데이트 이력 (기능 개선 기록)</h3>
     <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #334155;">
+      <li style="margin-bottom: 8px;"><strong>v1.3.0 (2026-12-07)</strong>: 핵심 시스템 서비스 중지·재시작·비활성화 보호 경고(연쇄 종료 서비스 목록 확인창) 및 실시간 SCM 의존성 계층 기반 <code>시작순 ↓</code> · <code>중지순 ↓</code> 정렬 도입.</li>
       <li style="margin-bottom: 8px;"><strong>v1.2.5 (2026-12-07)</strong>: Tauri 포터블·웹 환경에서 중복되던 상단 헤더 커스텀 창 제어 버튼(최소화·최대화·닫기)을 숨기고 Electron 환경 전용으로 분리.</li>
       <li style="margin-bottom: 8px;"><strong>v1.2.4 (2026-12-07)</strong>: Windows <code>Portable</code> 단일 실행 파일 UAC 권한 불일치·무응답 종료 해결(<code>requestExecutionLevel: admin</code>, <code>asar: true</code>), Electron 41 소프트웨어 컴포지터 및 다중 관리자 권한 판별·진단 로그 보강.</li>
       <li style="margin-bottom: 8px;"><strong>v1.2.3 (2026-12-07)</strong>: 스마트 기능별 서비스 프로필 선택 적용·경량화 안내 배너 및 카드별 권장 힌트 추가, <code>기능 활성</code>·<code>기본 활성</code>·<code>해제·경량</code> 상태 배지 명확화.</li>
