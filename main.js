@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { spawn, execSync } = require('child_process');
@@ -260,14 +260,6 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
-ipcMain.handle('show-open-dialog', async (event, options) => {
-  return await dialog.showOpenDialog(win, options);
-});
-
-ipcMain.handle('show-save-dialog', async (event, options) => {
-  return await dialog.showSaveDialog(win, options);
-});
-
 ipcMain.on('app-quit', () => {
   try {
     BrowserWindow.getAllWindows().forEach(w => {
@@ -328,23 +320,6 @@ ipcMain.on('app-toggle-maximize', () => {
 ipcMain.handle('get-path', async (event, name) => {
   if (name === 'portable-file') return process.env.PORTABLE_EXECUTABLE_FILE || null;
   return app.getPath(name);
-});
-
-ipcMain.handle('save-file', async (event, { filename, content, folder }) => {
-  try {
-    let baseDir = app.getPath('desktop');
-    if (folder === 'documents') {
-      baseDir = path.join(app.getPath('documents'), 'AhBiYout_Logs');
-    } else if (folder && path.isAbsolute(folder)) {
-      baseDir = folder;
-    }
-    if (!fs.existsSync(baseDir)) fs.mkdirSync(baseDir, { recursive: true });
-    const fullPath = path.join(baseDir, filename);
-    fs.writeFileSync(fullPath, '\ufeff' + content, 'utf8');
-    return { success: true, path: fullPath };
-  } catch (error) {
-    return { success: false, error: error.message };
-  }
 });
 
 ipcMain.handle('run-powershell', async (event, command) => {

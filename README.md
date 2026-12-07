@@ -1,11 +1,23 @@
-# 🔧 AhBi_Service_Manager v1.1.1 (System Service Manager)
+<div align="center">
+
+# 🔧 AhBi_Service_Manager v1.1.4 (System Service Manager)
+
+**🌐 Language**: [**🇰🇷 한국어**](#-한국어-korean) · [**🇺🇸 English**](#-english) · [**📄 English Only (`README.en.md`)**](./README.en.md)
+
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(24H2~26H2)-0078D6?logo=windows)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases)
+[![Release](https://img.shields.io/badge/Release-AhBi__Service__Manager%20v1.1.4-2ea44f?logo=github)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest)
+[![Stack](https://img.shields.io/badge/Stack-Electron%20%2F%20Tauri%20%2B%20React%20%2B%20C%2B%2B-3178C6)](#)
+
+</div>
+
+---
+
+## 🇰🇷 한국어 (Korean)
 
 **AhBi_Service_Manager**는 **Electron / Tauri + React + Native C++ Sidecar** 아키텍처를 기반으로 구축된 **Windows 시스템 서비스 관리 전용 유틸리티**입니다.  
 Windows 10 및 Windows 11(24H2 ~ 26H2 Build 26300) 환경에서 실시간 서비스 제어, 에디션별 표준 시작 유형 복구, 6종 스마트 서비스 프리셋(적용/해제) 기능을 제공합니다.
 
----
-
-## 🚀 주요 기능 (Key Features)
+### 🚀 주요 기능 (Key Features)
 
 - **Windows 11 24H2 ~ 26H2 (Build 26300) 완벽 대응**: `midisrv`, `Sysmon`, `MDCoreSvc`, `whesvc`, `McpManagementService`, `WaaSMedicSvc`, `WcmSvc`, `WebThreatDefSvc`, `UCPD`, `StateRepository` 등 최신 Windows 서비스까지 450여 개 이상 서비스를 수록했습니다.
 - **7개 그룹 · 30개 개별 카테고리 드롭다운 분류**: Windows 업데이트, 코파일럿/AI, Defender/방화벽, USB/블루투스, 오디오/MIDI, 네트워크/DNS/DHCP, Hyper-V/WSL 등 단일 목적 30개 카테고리를 검색형 드롭다운과 `ALL/RUN/STP/AUTO/MAN/DIS` 필터로 정밀 탐색합니다.
@@ -13,11 +25,9 @@ Windows 10 및 Windows 11(24H2 ~ 26H2 Build 26300) 환경에서 실시간 서비
 - **에디션별 표준 프로필 복구**: Windows Home / Pro / Enterprise / Education / Workstation / LTSC 표준 시작 유형과 현재 서비스 설정을 비교해 안전하게 복구합니다.
 - **GitHub Releases 실시간 자동 업데이트 & Unpacked Multi-File 인스톨러**: 앱 실행 시 최신 릴리즈를 자동 감지해 업데이트 알림 팝업을 띄우며, 폴더 풀림(Unpacked Multi-File) NSIS 인스톨러는 기존 설치 삭제/덮어쓰기 프롬프트, `/S` 무인 설치, 이중 방화벽 규칙 자동 등록을 지원합니다.
 - **Active OS & WinPE 듀얼 환경 지원**: 일반 Windows SCM 직접 제어뿐 아니라 WinPE 오프라인 `SYSTEM` 하이브 기반 서비스 복구를 지원합니다.
-- **초경량 Tauri & Electron 패키징**: `build.bat`, `build_all.bat`, `build_tauri_modules.bat` 등 통합 빌드 스크립트와 `scripts/sync_version.js` 기반 SemVer 2.0.0 SSoT 버전 관리를 제공합니다.
+- **초경량 Tauri & Electron 패키징 & 자동 CI 릴리즈**: `build.bat`, `build_all.bat`, `build_tauri_modules.bat` 통합 빌드 스크립트, `scripts/sync_version.js` 기반 SemVer 2.0.0 SSoT 버전 관리, 그리고 `main` 브랜치/태그 동기화 시 자동 GitHub Actions 빌드 및 Release 업로드를 제공합니다.
 
----
-
-## 🛠️ 주요 스크립트 안내
+### 🛠️ 주요 스크립트 안내
 
 | 스크립트 | 용도 |
 | :--- | :--- |
@@ -27,15 +37,50 @@ Windows 10 및 Windows 11(24H2 ~ 26H2 Build 26300) 환경에서 실시간 서비
 | `build_release.bat` | 패치노트 버전 동기화 ➔ C++ ➔ Web ➔ NSIS 셋업 인스톨러 원클릭 빌드 |
 | `build_all.bat` | C++ Sidecar ➔ Vite Web ➔ Tauri(선택) ➔ Unpacked Multi-File NSIS 인스톨러 일괄 빌드 |
 
----
-
-## 🌐 공식 채널 및 제작자 정보 (Official Channels)
+### 🌐 공식 채널 및 제작자 정보
 
 - **개발자 (Developer)**: AhBiYout
 - **저작권 (Copyright)**: AhBiYout
 - **GitHub 저장소 (Repository)**: [https://github.com/AhBiYout-all/AhBi_Service_Manager](https://github.com/AhBiYout-all/AhBi_Service_Manager)
 - **공식 구글 블로그 (Blog)**: [https://ahbiyoutvibe.blogspot.com/](https://ahbiyoutvibe.blogspot.com/)
 - **소속회사 (Company)**: (주)청운정보시스템 ([https://www.cisnet.co.kr](https://www.cisnet.co.kr))
+
+---
+
+## 🇺🇸 English
+
+> Dedicated English file: [`README.en.md`](./README.en.md)
+
+**AhBi_Service_Manager** is a dedicated **Windows System Service Management & Recovery Utility** built on an **Electron / Tauri + React + Native C++ Sidecar** architecture.  
+It provides real-time Windows SCM service control, edition-specific baseline startup type restoration, and 6 Smart Service Presets (with both Apply and Disable/Restore) for Windows 10 and Windows 11 (24H2–26H2 Build 26300).
+
+### 🚀 Key Features
+
+- **Full Windows 11 24H2–26H2 (Build 26300) Coverage**: Includes 450+ categorized Windows services including `midisrv`, `Sysmon`, `MDCoreSvc`, `whesvc`, `McpManagementService`, `WaaSMedicSvc`, `WcmSvc`, `WebThreatDefSvc`, `UCPD`, and `StateRepository`.
+- **7 Domain Groups · 30 Granular Categories Dropdown**: Searchable grouped dropdown covering single-purpose categories (Windows Update, Copilot/AI, Defender/Firewall, USB/Bluetooth, Audio/MIDI, Network/DNS/DHCP, Hyper-V/WSL, etc.) with `ALL / RUN / STP / AUTO / MAN / DIS` status & startup filters.
+- **6 Smart Service Presets (Apply / Disable)**: One-click Apply and clean Disable/Restore for Gaming Low-Latency, Privacy & Telemetry Block, Security Hardening, Mobile & Bluetooth Peripherals, Printer/Legacy Cleanup, and Copilot/AI Background Slimming.
+- **Edition Baseline Profile Recovery**: Compare current system startup types against Windows Home, Pro, Enterprise, Education, Workstation, or LTSC defaults and restore safely.
+- **Real-Time GitHub Releases Auto-Updater & Unpacked Multi-File Installer**: Automatically checks `AhBiYout-all/AhBi_Service_Manager` Releases on startup, displays an interactive update popup, and ships an Unpacked Multi-File NSIS installer supporting uninstall/overwrite prompts, `/S` silent installation, and automatic dual Windows Firewall registration.
+- **Active OS & WinPE Dual Engine**: Operates directly via Windows SCM on live OS environments as well as offline `SYSTEM` registry hives inside WinPE recovery environments.
+- **Automated Build & GitHub Actions Release Pipeline**: Standardized scripts (`build.bat`, `build_release.bat`, `build_all.bat`), SemVer 2.0.0 SSoT version synchronization (`scripts/sync_version.js`), and automatic GitHub Actions builds & Releases on sync (`main` branch or `v*` tag push).
+
+### 🛠️ Build & Sync Scripts
+
+| Script | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start local Vite development server (`http://localhost:3000`) |
+| `npm run sync:version` | Synchronize SemVer 2.0.0 metadata across project (`node scripts/sync_version.js`) |
+| `build.bat` | Interactive Windows unified build launcher |
+| `build_release.bat` | Version sync ➔ C++ Sidecar ➔ Web ➔ NSIS Setup installer one-click build |
+| `build_all.bat` | C++ Sidecar ➔ Vite Web ➔ Optional Tauri ➔ Unpacked Multi-File NSIS installer build |
+
+### 🌐 Official Channels & Author
+
+- **Developer**: AhBiYout
+- **Copyright**: AhBiYout
+- **GitHub Repository**: [https://github.com/AhBiYout-all/AhBi_Service_Manager](https://github.com/AhBiYout-all/AhBi_Service_Manager)
+- **Official Blog**: [https://ahbiyoutvibe.blogspot.com/](https://ahbiyoutvibe.blogspot.com/)
+- **Company**: CISNET / (주)청운정보시스템 ([https://www.cisnet.co.kr](https://www.cisnet.co.kr))
 
 ---
 © 1998-2026 AhBiYout. All Rights Reserved.

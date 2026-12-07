@@ -1,8 +1,8 @@
-; AhBi_Service_Manager - Custom NSIS Installation Script (v1.1.1)
+; AhBi_Service_Manager - Custom NSIS Installation Script (v1.1.4)
 ; Unpacked Multi-File Deployment, Existing Install Prompt, Silent (/S) Mode, and Silent Dual Firewall Rules
 
 !define AHBI_APP_NAME "AhBi_Service_Manager"
-!define AHBI_APP_VERSION "1.1.1"
+!define AHBI_APP_VERSION "1.1.4"
 
 !macro customHeader
   ShowInstDetails show

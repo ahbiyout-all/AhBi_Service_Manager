@@ -48,18 +48,8 @@ export const S_MANUAL = [
   'midisrv', 'mcpmanagementservice', 'webthreatdefsvc', 'bluetoothuserservice', 'sysmon', 'waasmedicsvc'
 ];
 
-export const S_DELAYED = [
-  'wuauserv', 'usosvc', 'bits', 'dosvc', 'mapsbroker', 'edgeupdate', 'gupdate', 'sppsvc', 'wsearch', 'sysmain',
-  'trustedinstaller', 'waasmedicsvc', 'securityhealthservice', 'wscsvc', 'diagtrack', 'dmwappushservice'
-];
-
-export const S_DISABLED = [
-  'remoteregistry', 'tzautoupdate', 'retaildemo', 'shpamsvc', 'ssh-agent', 'netlogon', 'mskeyboardfilter',
-  'assignedaccessmanagersvc', 'uhssvc', 'xboxgipsvc_disabled', 'fax', 'irmon', 'browser'
-];
-
-export const S_PRO_ENT_AUTO = ['termservice', 'umrdpservice', 'sessionenv', 'bdesvc', 'winrm', 'hvhost', 'vmcompute', 'vmms'];
-export const S_ENT_ONLY_AUTO = ['applocker', 'appidsvc', 'branchcache', 'peerdist', 'directaccess', 'appvclient', 'uevagentservice', 'workfolderssvc'];
+const S_PRO_ENT_AUTO = ['termservice', 'umrdpservice', 'sessionenv', 'bdesvc', 'winrm', 'hvhost', 'vmcompute', 'vmms'];
+const S_ENT_ONLY_AUTO = ['applocker', 'appidsvc', 'branchcache', 'peerdist', 'directaccess', 'appvclient', 'uevagentservice', 'workfolderssvc'];
 
 const buildProfileCmds = (auto: string[], manual: string[], disabled: string[]): string[] => [
   ...auto.map((name) => `Set-Service -Name "${name}" -StartupType Automatic -ErrorAction SilentlyContinue`),

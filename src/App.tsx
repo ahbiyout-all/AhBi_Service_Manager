@@ -9,7 +9,6 @@ import Footer from '@/components/Footer';
 import RebootToast from '@/components/RebootToast';
 import LazyFallback from '@/components/LazyFallback';
 import { MicroAppErrorBoundary } from '@/components/MicroAppErrorBoundary';
-import { PathManager } from '@/utils/pathManager';
 import { systemApi } from '@/services/systemApi';
 import GitHubUpdateModal from '@/components/modals/GitHubUpdateModal';
 import { gitHubUpdaterService } from '@/services/gitHubUpdaterService';
@@ -88,7 +87,6 @@ const App: React.FC = () => {
       try {
         const { bootstrapSystemEnv } = await import('@/services/systemBootstrapper');
         const envData = await bootstrapSystemEnv();
-        await PathManager.initialize();
 
         if (envData.winDrives) {
           setDetectedDrives(envData.winDrives);

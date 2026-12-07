@@ -59,7 +59,7 @@ export default defineConfig(({ mode }) => {
                 }
                 return 'vendor-commons';
               }
-              if (id.includes('src/services/systemApi') || id.includes('src/services/systemBootstrapper') || id.includes('src/services/logService')) {
+              if (id.includes('src/services/systemApi') || id.includes('src/services/systemBootstrapper')) {
                 return 'core-services';
               }
             },

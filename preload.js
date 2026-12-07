@@ -3,10 +3,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electron', {
   runPowerShell: (command) => ipcRenderer.invoke('run-powershell', command),
-  saveFile: (data) => ipcRenderer.invoke('save-file', data), // 직접 파일 저장 API
   getPath: (name) => ipcRenderer.invoke('get-path', name),
-  showOpenDialog: (options) => ipcRenderer.invoke('show-open-dialog', options),
-  showSaveDialog: (options) => ipcRenderer.invoke('show-save-dialog', options),
   executeSystemAction: (action, payload) => ipcRenderer.invoke('execute-system-action', { action, payload }),
   runCppSidecar: (action, payload) => ipcRenderer.invoke('run-cpp-sidecar', { action, payload }),
   checkIsAdmin: () => ipcRenderer.invoke('check-is-admin'),

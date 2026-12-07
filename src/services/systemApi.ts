@@ -1,6 +1,4 @@
 import { getPowerShellCommandForAction } from './powerShellCommands';
-import { WinpeDialog } from '@/lib/winpeDialog';
-import { logService } from './logService';
 import { useAppStore } from '@/store/useAppStore';
 import { mockDataStore } from './mockDataStore';
 
@@ -109,10 +107,6 @@ const getWebMockResponse = (action: string, script?: string): string => {
     return 'Mock: Windows Administrative Tools (services.msc / admintools) launched.';
   }
 
-  if (normAction === 'open-log-folder') {
-    return 'Mock: Log folder opened.';
-  }
-
   if (normAction === 'system-reboot') {
     return 'Mock: System reboot scheduled.';
   }
@@ -156,41 +150,32 @@ export const systemApi = {
   },
 
   _executePowerShell: async (script: string, actionName?: string): Promise<{ success: boolean; output?: string; error?: string }> => {
-    const startTime = Date.now();
     const logTitle = actionName || 'PowerShell Execution';
 
     if (isTauri()) {
       try {
         const result = await invoke<{ success: boolean; output?: string; error?: string }>('run_powershell', { script });
-        const duration = Date.now() - startTime;
-        if (result.success) {
-          logService.cmd(`${logTitle} (Success, ${duration}ms)`, script, actionName);
-        } else {
-          logService.error(`${logTitle} Failed (${duration}ms)`, result.error || 'Unknown error');
+        if (!result.success) {
+          console.warn(`[SystemAPI] ${logTitle} failed:`, result.error || 'Unknown error');
         }
         return result;
       } catch (error: any) {
-        logService.error(`${logTitle} Syntax/Invoke Error`, error.toString());
+        console.error(`[SystemAPI] ${logTitle} invoke error:`, error);
         return { success: false, error: error.toString() };
       }
     } else if (window.electron) {
       const result = await window.electron.runPowerShell(script);
-      const duration = Date.now() - startTime;
-      if (result.success) {
-        logService.cmd(`${logTitle} (Success, ${duration}ms)`, script, actionName);
-      } else {
-        logService.error(`${logTitle} Failed (${duration}ms)`, result.error);
+      if (!result.success) {
+        console.warn(`[SystemAPI] ${logTitle} failed:`, result.error);
       }
       return result;
     }
 
-    logService.info(`[Mock] ${logTitle}`, script);
     const mockOutput = getWebMockResponse(actionName || '', script);
     return { success: true, output: mockOutput };
   },
 
   runNativeCpp: async (action: string, payload?: any): Promise<{ success: boolean; output?: string; error?: string }> => {
-    const startTime = Date.now();
     let processedPayload = payload;
     if (payload && typeof payload === 'object') {
       processedPayload = { ...payload };
@@ -199,7 +184,6 @@ export const systemApi = {
       }
     }
     const payloadStr = processedPayload ? JSON.stringify(processedPayload) : '';
-    const logTitle = `C++ Native Sidecar [${action}]`;
 
     const parseSidecarOutput = (result: any) => {
       if (result && typeof result.output === 'string') {
@@ -246,37 +230,22 @@ export const systemApi = {
           action,
           payloadJson: payloadStr
         });
-        const duration = Date.now() - startTime;
-        const processed = parseSidecarOutput(result);
-        if (processed.success) {
-          logService.cmd(`${logTitle} (Success, ${duration}ms)`, 'C++ native command dispatched successfully.');
-        } else {
-          logService.warn(`${logTitle} Failover (${duration}ms)`, processed.error || 'Unknown C++ Sidecar Error');
-        }
-        return processed;
+        return parseSidecarOutput(result);
       } catch (error: any) {
-        logService.error(`${logTitle} Invoke Error`, error.toString());
+        console.error(`[SystemAPI] C++ Sidecar [${action}] error:`, error);
         return { success: false, error: error.toString() };
       }
     } else if (window.electron && window.electron.runCppSidecar) {
       try {
         const result = await window.electron.runCppSidecar(action, payload);
-        const duration = Date.now() - startTime;
-        const processed = parseSidecarOutput(result);
-        if (processed.success) {
-          logService.cmd(`${logTitle} (Success, ${duration}ms)`, 'C++ native command dispatched successfully.');
-        } else {
-          logService.warn(`${logTitle} Failover (${duration}ms)`, processed.error || 'Unknown error');
-        }
-        return processed;
+        return parseSidecarOutput(result);
       } catch (error: any) {
-        logService.error(`${logTitle} Electron Invoke Error`, error.toString());
+        console.error(`[SystemAPI] C++ Sidecar [${action}] Electron error:`, error);
         return { success: false, error: error.toString() };
       }
     }
 
     const mockOutput = getWebMockResponse(action, payloadStr);
-    logService.cmd(`${logTitle} (Success, 1ms)`, 'C++ native mockup runner dispatched.');
     return { success: true, output: mockOutput };
   },
 
@@ -330,7 +299,7 @@ export const systemApi = {
         };
       }
 
-      if (action === 'open-admin-tools' || action === 'open-log-folder' || action === 'system-reboot') {
+      if (action === 'open-admin-tools' || action === 'system-reboot') {
         return { success: true, output: getWebMockResponse(action) };
       }
     }
@@ -342,9 +311,8 @@ export const systemApi = {
         if (res && res.success) {
           return res;
         }
-        logService.warn(`[SystemAPI] Native C++ execution yielded non-success for [${action}]. Failing over to PowerShell.`);
       } catch (err: any) {
-        logService.error(`[SystemAPI] Native C++ execution exception on [${action}]: ${err.toString()}.`);
+        console.warn(`[SystemAPI] C++ execution exception on [${action}], failing over to PowerShell:`, err);
       }
     }
 
@@ -355,11 +323,7 @@ export const systemApi = {
         if (fallbackCmd && !enrichedPayload.cmd) {
           enrichedPayload.cmd = { ps: fallbackCmd, cmd: fallbackCmd };
         }
-        const result = await window.electron.executeSystemAction(action, enrichedPayload);
-        if (result && result.commandUsed) {
-          logService.cmd(`[Electron Action] ${action}`, result.commandUsed);
-        }
-        return result;
+        return await window.electron.executeSystemAction(action, enrichedPayload);
       } catch (err: any) {
         return { success: false, error: err.toString() };
       }
@@ -373,7 +337,6 @@ export const systemApi = {
       cmd = typeof payload.cmd === 'string' ? payload.cmd : payload.cmd.ps || payload.cmd.cmd;
     }
     if (!cmd) {
-      logService.warn(`[SystemAPI] No command generated for action: ${action}`, JSON.stringify(payload));
       return { success: false, error: `Internal Error: No command mapped for action ${action}` };
     }
     return await systemApi.runPowerShell(cmd, action);
@@ -392,40 +355,6 @@ export const systemApi = {
     return `C:\\Program Files\\AhBi_Service_Manager\\${name}`;
   },
 
-  showOpenDialog: async (options: any): Promise<{ canceled: boolean; filePaths: string[] }> => {
-    if (isTauri()) {
-      try {
-        const { open } = await import('@tauri-apps/plugin-dialog');
-        const selected = await open({
-          directory: options.properties?.includes('openDirectory'),
-          multiple: options.properties?.includes('multiSelections'),
-          filters: options.filters?.map((f: any) => ({ name: f.name, extensions: f.extensions }))
-        });
-        if (selected === null) {
-          return { canceled: true, filePaths: [] };
-        }
-        return { canceled: false, filePaths: Array.isArray(selected) ? selected : [selected] };
-      } catch (error) {
-        console.error(error);
-        return { canceled: true, filePaths: [] };
-      }
-    } else if (window.electron && window.electron.showOpenDialog) {
-      return await window.electron.showOpenDialog(options);
-    }
-
-    const res = await WinpeDialog.explorer({
-      title: options.title,
-      defaultPath: options.defaultPath,
-      properties: options.properties,
-      filters: options.filters,
-      isSave: false
-    });
-    return {
-      canceled: res.canceled,
-      filePaths: res.filePaths || []
-    };
-  },
-
   runCmd: async (cmd: string): Promise<{ success: boolean; output?: string; error?: string }> => {
     if (isTauri()) {
       try {
@@ -440,51 +369,6 @@ export const systemApi = {
       return await window.electron.runCmd(cmd);
     }
     return { success: true, output: `Web Console CMD Execute Simulated: ${cmd}` };
-  },
-
-  showSaveDialog: async (options: any): Promise<{ canceled: boolean; filePath?: string }> => {
-    if (isTauri()) {
-      try {
-        const { save } = await import('@tauri-apps/plugin-dialog');
-        const filePath = await save({
-          filters: options.filters?.map((f: any) => ({ name: f.name, extensions: f.extensions }))
-        });
-        if (filePath === null) {
-          return { canceled: true };
-        }
-        return { canceled: false, filePath };
-      } catch (error) {
-        console.error(error);
-        return { canceled: true };
-      }
-    } else if (window.electron && window.electron.showSaveDialog) {
-      return await window.electron.showSaveDialog(options);
-    }
-
-    const res = await WinpeDialog.explorer({
-      title: options.title,
-      defaultPath: options.defaultPath,
-      properties: options.properties,
-      filters: options.filters,
-      isSave: true
-    });
-    return {
-      canceled: res.canceled,
-      filePath: res.filePath
-    };
-  },
-
-  saveFile: async (data: { filename: string; content: string; folder?: string }): Promise<{ success: boolean; path?: string; error?: string }> => {
-    if (isTauri()) {
-      try {
-        return await invoke<{ success: boolean; path?: string; error?: string }>('save_file', data);
-      } catch (error: any) {
-        return { success: false, error: error.toString() };
-      }
-    } else if (window.electron && window.electron.saveFile) {
-      return await window.electron.saveFile(data);
-    }
-    return { success: false, error: 'Not implemented' };
   },
 
   quitApp: async () => {
@@ -579,23 +463,5 @@ export const systemApi = {
       }
     }
     return true;
-  },
-
-  nativeScmOpt: {
-    queryServices: async () => {
-      const res = await systemApi.runNativeCpp('scm-services-query');
-      if (res.success && res.output) {
-        try {
-          return JSON.parse(res.output);
-        } catch {}
-      }
-      return [];
-    },
-    optimizeTelemetry: async () => {
-      return await systemApi.runNativeCpp('scm-telemetry-optimize');
-    },
-    restoreServices: async () => {
-      return await systemApi.runNativeCpp('scm-telemetry-restore');
-    }
   }
 };

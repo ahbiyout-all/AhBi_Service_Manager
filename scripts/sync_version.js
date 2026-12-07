@@ -122,7 +122,15 @@ updateFile('scripts/export_github_core.js', (content) => {
 
 // 8. Core Documentation Header Versions
 updateFile('README.md', (content) => {
-  return content.replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`);
+  return content.replace(/AhBi_Service_Manager(?:%20| )v\d+\.\d+\.\d+/g, (match) =>
+    match.includes('%20') ? `AhBi_Service_Manager%20${vTag}` : `AhBi_Service_Manager ${vTag}`
+  ).replace(/AhBi__Service__Manager%20v\d+\.\d+\.\d+/g, `AhBi__Service__Manager%20${vTag}`);
+});
+
+updateFile('README.en.md', (content) => {
+  return content.replace(/AhBi_Service_Manager(?:%20| )v\d+\.\d+\.\d+/g, (match) =>
+    match.includes('%20') ? `AhBi_Service_Manager%20${vTag}` : `AhBi_Service_Manager ${vTag}`
+  ).replace(/AhBi__Service__Manager%20v\d+\.\d+\.\d+/g, `AhBi__Service__Manager%20${vTag}`);
 });
 
 updateFile('docs/INDEX.md', (content) => {
@@ -135,6 +143,24 @@ updateFile('docs/USER_GUIDE.md', (content) => {
   return content
     .replace(/DOC-AHBI-USER-GUIDE-v\d+\.\d+\.\d+/g, `DOC-AHBI-USER-GUIDE-${vTag}`)
     .replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`);
+});
+
+updateFile('docs/GOOGLE_BLOG_POST.md', (content) => {
+  return content
+    .replace(/DOC-AHBI-BLOG-v\d+\.\d+\.\d+/g, `DOC-AHBI-BLOG-${vTag}`)
+    .replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`)
+    .replace(/Setup-v\d+\.\d+\.\d+\.exe/g, `Setup-${vTag}.exe`)
+    .replace(/다운로드 \(v\d+\.\d+\.\d+\)/g, `다운로드 (${vTag})`)
+    .replace(/(\*\*현재 버전\*\*:\s*)v\d+\.\d+\.\d+/g, `$1${vTag}`)
+    .replace(/v\d+\.\d+\.\d+ \(SemVer 2\.0\.0\)/g, `${vTag} (SemVer 2.0.0)`);
+});
+
+updateFile('docs/GITHUB_GUIDE.md', (content) => {
+  return content
+    .replace(/DOC-AHBI-GITHUB-v\d+\.\d+\.\d+/g, `DOC-AHBI-GITHUB-${vTag}`)
+    .replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`)
+    .replace(/Setup-v\d+\.\d+\.\d+\.exe/g, `Setup-${vTag}.exe`)
+    .replace(/배지 버전\(v\d+\.\d+\.\d+\)/g, `배지 버전(${vTag})`);
 });
 
 console.log(`=======================================================`);

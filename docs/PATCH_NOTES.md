@@ -1,3 +1,55 @@
+# 🛠 AhBi_Service_Manager v1.1.4 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.1.4 (Google Blogger & GitHub Official Documentation Suite)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. Google Blogger용 & GitHub용 공식 문서 신설 (`docs/`)
+- **Google Blogger 공식 포스팅 문서 (`docs/GOOGLE_BLOG_POST.md`)**: **[작성 모드 (서식 있는 텍스트)]** 및 **[HTML 편집 모드]** 두 가지 형식으로 `제목 - 본문 - 업데이트 - 앱 그림 - 다운로드 - 버전정보 - 시스템 요구 사항 - 제작자 및 공식 채널 안내 - 전체 업데이트(기능 개선 누적 이력) - 추천 태그(한/영 15개, 200자 이내)` 10단계 표준 문서를 구축했습니다.
+- **GitHub 운영 가이드 (`docs/GITHUB_GUIDE.md`)**: 저장소 공식 채널, 한/영 README 이중 지원 구조, `.gitignore` 선별 규칙, 동기화 시 자동 Actions 빌드·릴리즈 흐름 및 SemVer 2.0.0 관리 기준을 문서화했습니다.
+
+### 2. 문서 인덱스 및 SSoT 버전 동기화 범위 확장
+- **`docs/INDEX.md` 및 `AGENTS.md` 최신화**: 신규 문서를 문서 인덱스와 프로젝트 버전 관리 규칙에 반영하고, `scripts/sync_version.js`가 `docs/GOOGLE_BLOG_POST.md`와 `docs/GITHUB_GUIDE.md`의 버전 표기까지 자동 동기화하도록 확장했습니다.
+
+---
+
+# 🛠 AhBi_Service_Manager v1.1.3 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.1.3 (Dead Code, Unused Dependencies & Redundant Docs Cleanup)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. 불필요한 문서 및 잠금 파일 제거
+- **미사용 원시 덤프·잠금 파일 삭제**: 코드베이스에 이미 내장되어 참조되지 않던 `docs/windows-11-services.txt`, npm 프로젝트에서 불필요한 `bun.lock`을 삭제하고 `docs/INDEX.md` 및 `.env.example`의 레거시 구문을 정리했습니다.
+
+### 2. 데드 코드 및 미사용 종속성 경량화
+- **미사용 유틸·로그·다이얼로그 제거**: 호출처가 없는 `src/utils/pathManager.ts`, `src/services/logService.ts`, `WinpeDialog` 내 가상 탐색기/프롬프트 코드(약 460줄), Electron(`main.js`/`preload.js`) 미사용 파일 다이얼로그 IPC 핸들러, `src/data.ts` 미사용 배열(`S_DELAYED`/`S_DISABLED`) 및 `systemApi.ts` 미사용 브리지(`showOpenDialog`/`showSaveDialog`/`saveFile`/`nativeScmOpt`)를 제거했습니다.
+- **미사용 패키지 제거**: `package.json`에서 실제 참조가 없는 `@google/genai`, `motion`, `qrcode.react`, `javascript-obfuscator`, `vite-plugin-javascript-obfuscator` 선언을 정리했습니다.
+
+---
+
+# 🛠 AhBi_Service_Manager v1.1.2 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.1.2 (GitHub Sync Auto-Release & Bilingual README)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. GitHub 동기화 시 Actions 빌드 및 Release 자동 생성
+- **워크플로우 트리거 확장 (`.github/workflows/release.yml`)**: 기존 태그 푸시(`v*`) 전용 트리거에 `main` 브랜치 동기화 푸시(`branches: [main]`)를 추가하고, 동일 커밋 SHA 기준 중복 실행 방지(`concurrency`)와 자동 태그 동기화 및 `latest` 릴리즈 발행을 연결했습니다.
+- **로컬 동기화 스크립트 정비**: `main` 브랜치 원격 리베이스 동기화, 커밋 diff 유무 안전 처리, 잔여 레거시 인덱스 참조 정리, `--auto` 비대화형 플래그 지원, 릴리즈 태그 자동 푸시를 통합했습니다.
+
+### 2. GitHub README 한국어 / 영어(한/영) 이중 지원
+- **`README.md` 한/영 병기 및 언어 전환 바 적용**: 저장소 메인 페이지 상단 언어 스위처를 통해 한국어 섹션, 영문 섹션, 단독 영문 문서(`README.en.md`)로 즉시 이동할 수 있습니다.
+- **버전 동기화(SSoT) 연동**: `scripts/sync_version.js`가 `README.md`와 `README.en.md`의 버전 및 배지를 동시에 동기화하도록 확장했습니다.
+
+---
+
 # 🛠 AhBi_Service_Manager v1.1.1 패치 노트 (Patch Notes)
 
 ## 📅 패치 개요

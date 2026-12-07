@@ -74,11 +74,6 @@ export const getPowerShellCommandForAction = (action: string, payload?: any): st
     case 'open-admin-tools':
       return 'control admintools';
 
-    case 'open-log-folder': {
-      const safeLogPath = escapePsString(safePayload.safeLogPath || 'C:\\AhBiYout_Logs');
-      return `explorer.exe "${safeLogPath}"`;
-    }
-
     case 'system-reboot':
       return 'shutdown /r /t 0';
 

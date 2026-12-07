@@ -2,12 +2,14 @@ name: Build and Publish Windows Installer Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
 
 concurrency:
-  group: release-${{ github.ref_name }}
+  group: release-${{ github.sha }}
   cancel-in-progress: true
 
 permissions:
@@ -88,6 +90,8 @@ jobs:
 
       - name: Extract Release Notes from PATCH_NOTES.md
         shell: bash
+        env:
+          VERSION_TAG: ${{ steps.sync_ver.outputs.VERSION_TAG }}
         run: |
           node -e "
             const fs = require('fs');
@@ -97,18 +101,31 @@ jobs:
               const latest = sections[1] ? '# ' + sections[1] : txt.slice(0, 2000);
               fs.writeFileSync('RELEASE_CHANGELOG.md', latest.trim());
             } catch (e) {
-              fs.writeFileSync('RELEASE_CHANGELOG.md', 'AhBi_Service_Manager Release ' + process.env.GITHUB_REF_NAME);
+              fs.writeFileSync('RELEASE_CHANGELOG.md', 'AhBi_Service_Manager Release ' + (process.env.VERSION_TAG || process.env.GITHUB_REF_NAME));
             }
           "
+
+      - name: Ensure Release Tag Points to Synced Commit
+        if: github.ref_type != 'tag'
+        shell: bash
+        env:
+          VERSION_TAG: ${{ steps.sync_ver.outputs.VERSION_TAG }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -f -a "$VERSION_TAG" -m "AhBi_Service_Manager Release $VERSION_TAG"
+          git push -f origin "refs/tags/$VERSION_TAG"
 
       - name: Publish GitHub Release (Installer File Only)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.sync_ver.outputs.VERSION_TAG }}
+          target_commitish: ${{ github.sha }}
           name: AhBi_Service_Manager ${{ steps.sync_ver.outputs.VERSION_TAG }}
           body_path: RELEASE_CHANGELOG.md
           draft: false
           prerelease: false
+          make_latest: true
           files: |
             release/installer/AhBi_Service_Manager-Setup-*.exe
         env:
