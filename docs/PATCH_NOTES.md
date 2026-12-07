@@ -1,3 +1,20 @@
+# 🛠 AhBi_Service_Manager v1.1.5 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.1.5 (GitHub Actions PowerShell Shell Fix & Lockfile Sync)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. GitHub Actions Windows 러너 PowerShell 문법 오류 수정
+- **`.github/workflows/release.yml` 셸 명세 교정**: `Package Windows NSIS Setup Installer` 단계가 기본 `pwsh` 셸에서 cmd 전용 문법(`if not exist bin mkdir bin`)으로 인해 `ParserError`로 실패하던 문제를 PowerShell 네이티브 디렉터리 생성(`New-Item -ItemType Directory -Force -Path "bin"`)으로 수정했습니다.
+
+### 2. 종속성 잠금 파일(`package-lock.json`) 및 버전 스크립트 정합성 복구
+- **`npm ci` 호환성 동기화**: 미사용 패키지 제거 이후 `package.json`과 `package-lock.json` 간 불일치를 해소하여 CI/CD 환경에서 `npm ci`가 오류 없이 통과하도록 동기화했습니다.
+- **삭제된 보조 스크립트 참조 정리**: `scripts/sync_version.js`, `package.json`, `repair_dependency_sync.bat`, `docs/GITHUB_GUIDE.md`에서 제거된 내보내기/푸시 스크립트 참조를 정리했습니다.
+
+---
+
 # 🛠 AhBi_Service_Manager v1.1.4 패치 노트 (Patch Notes)
 
 ## 📅 패치 개요

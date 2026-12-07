@@ -115,12 +115,7 @@ batFiles.forEach(file => {
   });
 });
 
-// 7. scripts/export_github_core.js
-updateFile('scripts/export_github_core.js', (content) => {
-  return content.replace(/(let\s+version\s*=\s*)'[^']+'/, `$1'${version}'`);
-});
-
-// 8. Core Documentation Header Versions
+// 7. Core Documentation Header Versions
 updateFile('README.md', (content) => {
   return content.replace(/AhBi_Service_Manager(?:%20| )v\d+\.\d+\.\d+/g, (match) =>
     match.includes('%20') ? `AhBi_Service_Manager%20${vTag}` : `AhBi_Service_Manager ${vTag}`

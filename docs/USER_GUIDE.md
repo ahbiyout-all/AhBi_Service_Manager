@@ -1,6 +1,6 @@
-# 📘 AhBi_Service_Manager v1.1.4 시스템 서비스 관리 사용자 가이드
-**문서 식별자**: `DOC-AHBI-USER-GUIDE-v1.1.4`  
-**기준 버전**: AhBi_Service_Manager v1.1.4  
+# 📘 AhBi_Service_Manager v1.1.5 시스템 서비스 관리 사용자 가이드
+**문서 식별자**: `DOC-AHBI-USER-GUIDE-v1.1.5`  
+**기준 버전**: AhBi_Service_Manager v1.1.5  
 **최종 갱신일**: 2026년 12월 7일  
 **저작권**: Copyright © 1998-2026 CISNET & AhBiYout. All Rights Reserved.  
 

@@ -1,6 +1,6 @@
 # 📝 AhBi_Service_Manager 구글 블로그(Blogger) 공식 포스팅 문서
-**문서 식별자**: `DOC-AHBI-BLOG-v1.1.4`  
-**기준 버전**: AhBi_Service_Manager v1.1.4 (SemVer 2.0.0 SSoT)  
+**문서 식별자**: `DOC-AHBI-BLOG-v1.1.5`  
+**기준 버전**: AhBi_Service_Manager v1.1.5 (SemVer 2.0.0 SSoT)  
 **최종 갱신일**: 2026년 12월 7일  
 **공식 블로그**: https://ahbiyoutvibe.blogspot.com/  
 
@@ -12,7 +12,7 @@
 ## [작성 모드 (서식 있는 텍스트)]
 
 ### 1. 제목
-[Windows 10/11 & WinPE] AhBi_Service_Manager v1.1.4 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구
+[Windows 10/11 & WinPE] AhBi_Service_Manager v1.1.5 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구
 
 ---
 
@@ -29,9 +29,9 @@
 ---
 
 ### 3. 업데이트
-**AhBi_Service_Manager v1.1.4 최신 업데이트 요약**
-- **공식 문서 체계 고도화**: Google Blogger용(작성 모드 / HTML 편집 모드) 10단계 표준 문서 및 GitHub 동기화·릴리즈 가이드 문서를 `docs` 체계에 통합해 버전 변경 시 자동으로 동기화되도록 정비했습니다.
-- **기능 개선 중심 통합 패치 이력 반영**: `v1.0.0` 초기 릴리즈부터 최신 `v1.1.4`까지 누적된 기능 개선 사항을 한눈에 확인할 수 있도록 전체 업데이트 내역을 정돈했습니다.
+**AhBi_Service_Manager v1.1.5 최신 업데이트 요약**
+- **GitHub Actions 자동 빌드 안정화**: Windows CI 패키징 단계의 PowerShell 구문 오류 수정 및 종속성 잠금 파일 정합성 복구로 자동 릴리즈 설치 파일 생성 안정성을 높였습니다.
+- **공식 문서 및 버전 동기화 정비**: 기능 개선 중심 전체 업데이트 히스토리와 최신 배포 메타데이터(`v1.1.5`)를 일괄 반영했습니다.
 
 ---
 
@@ -43,14 +43,14 @@
 
 ### 5. 다운로드
 - **GitHub 공식 릴리즈 (최신 버전 바로가기)**: https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest
-- **Windows x64 설치 파일**: `AhBi_Service_Manager-Setup-v1.1.4.exe` (폴더 풀림 Unpacked Multi-File NSIS 인스톨러)
-- **무인 설치(Silent Install) 지원**: 관리자 명령 프롬프트에서 `AhBi_Service_Manager-Setup-v1.1.4.exe /S` 실행 시 무인 설치 및 Windows 방화벽 규칙이 자동 등록됩니다.
+- **Windows x64 설치 파일**: `AhBi_Service_Manager-Setup-v1.1.5.exe` (폴더 풀림 Unpacked Multi-File NSIS 인스톨러)
+- **무인 설치(Silent Install) 지원**: 관리자 명령 프롬프트에서 `AhBi_Service_Manager-Setup-v1.1.5.exe /S` 실행 시 무인 설치 및 Windows 방화벽 규칙이 자동 등록됩니다.
 
 ---
 
 ### 6. 버전정보
 - **소프트웨어명**: AhBi_Service_Manager
-- **현재 버전**: v1.1.4 (SemVer 2.0.0)
+- **현재 버전**: v1.1.5 (SemVer 2.0.0)
 - **배포일**: 2026년 12월 7일
 - **아키텍처**: Electron / Tauri + React + Native C++ SCM Sidecar
 
@@ -73,6 +73,7 @@
 ---
 
 ### 9. 전체 업데이트
+- **v1.1.5 (2026-12-07)**: GitHub Actions Windows 설치 파일 자동 패키징 셸 구문 교정 및 종속성 잠금 파일 정합성 동기화.
 - **v1.1.4 (2026-12-07)**: Google Blogger 공식 배포 문서(작성 모드/HTML 편집 모드) 및 GitHub 자동화 가이드 문서 추가, 전체 버전 동기화(SSoT) 범위 확장.
 - **v1.1.3 (2026-12-07)**: 미사용 코드, 불필요한 문서 및 종속성을 정리해 앱 실행 경량화 및 반응 속도 개선.
 - **v1.1.2 (2026-12-07)**: GitHub 저장소 동기화 시 자동 GitHub Actions 빌드 및 릴리즈 생성 지원, GitHub README 한국어/영어 이중 언어 지원 추가.
@@ -93,14 +94,14 @@
 > 아래 `<!-- [BLOGGER HTML START] -->` 부터 `<!-- [BLOGGER HTML END] -->` 까지 전체를 복사하여 Google Blogger의 **[HTML 보기]**에 그대로 붙여넣어 사용하세요.
 
 <!-- [BLOGGER HTML START] -->
-<!-- 1. 제목 (블로그 글 제목 입력란에 복사): [Windows 10/11 & WinPE] AhBi_Service_Manager v1.1.4 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구 -->
+<!-- 1. 제목 (블로그 글 제목 입력란에 복사): [Windows 10/11 & WinPE] AhBi_Service_Manager v1.1.5 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구 -->
 
 <div style="font-family: 'Pretendard', 'Noto Sans KR', 'Segoe UI', sans-serif; max-width: 820px; margin: 0 auto; color: #1e293b; line-height: 1.75; word-break: keep-all;">
 
   <!-- 1. 제목 배너 -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff; padding: 28px 26px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);">
     <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #818cf8; text-transform: uppercase; margin-bottom: 8px;">WINDOWS SYSTEM SERVICE MANAGER</div>
-    <h2 style="margin: 0 0 10px 0; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.35;">AhBi_Service_Manager v1.1.4</h2>
+    <h2 style="margin: 0 0 10px 0; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.35;">AhBi_Service_Manager v1.1.5</h2>
     <p style="margin: 0; font-size: 14px; color: #cbd5e1;">Windows 10 / 11 (24H2 ~ 26H2 Build 26300) &amp; WinPE 실시간 서비스 제어 · 30개 개별 카테고리 · 6대 스마트 프리셋 적용/해제 유틸리티</p>
   </div>
 
@@ -121,10 +122,10 @@
 
   <!-- 3. 업데이트 -->
   <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;">
-    <h3 style="margin: 0 0 10px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #10b981; padding-left: 10px;">🚀 v1.1.4 최신 업데이트</h3>
+    <h3 style="margin: 0 0 10px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #10b981; padding-left: 10px;">🚀 v1.1.5 최신 업데이트</h3>
     <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #334155;">
-      <li style="margin-bottom: 5px;">Google Blogger 배포용 표준 문서(작성 모드 / HTML 편집 모드) 및 GitHub 운영 가이드 문서 신설</li>
-      <li>초기 버전(<code>v1.0.0</code>)부터 최신 버전(<code>v1.1.4</code>)까지 기능 개선 중심 누적 업데이트 히스토리 통합 관리</li>
+      <li style="margin-bottom: 5px;">GitHub Actions Windows 설치 파일 자동 패키징 셸 구문 수정 및 <code>npm ci</code> 잠금 파일 정합성 복구</li>
+      <li>초기 버전(<code>v1.0.0</code>)부터 최신 버전(<code>v1.1.5</code>)까지 기능 개선 중심 누적 업데이트 히스토리 통합 반영</li>
     </ul>
   </div>
 
@@ -132,8 +133,8 @@
   <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; text-align: center;">
     <h3 style="margin: 0 0 14px 0; font-size: 17px; font-weight: 800; color: #0f172a; text-align: left; border-left: 4px solid #0284c7; padding-left: 10px;">🖼️ 앱 미리보기</h3>
     <div style="background: #0f172a; border-radius: 12px; padding: 24px; display: inline-block; width: 100%; box-sizing: border-box;">
-      <img src="https://raw.githubusercontent.com/AhBiYout-all/AhBi_Service_Manager/main/public/logo.png" alt="AhBi_Service_Manager v1.1.4 로고" style="width: 112px; height: 112px; object-fit: contain; border-radius: 16px; margin-bottom: 12px;" />
-      <div style="color: #f8fafc; font-size: 16px; font-weight: 700;">AhBi_Service_Manager v1.1.4</div>
+      <img src="https://raw.githubusercontent.com/AhBiYout-all/AhBi_Service_Manager/main/public/logo.png" alt="AhBi_Service_Manager v1.1.5 로고" style="width: 112px; height: 112px; object-fit: contain; border-radius: 16px; margin-bottom: 12px;" />
+      <div style="color: #f8fafc; font-size: 16px; font-weight: 700;">AhBi_Service_Manager v1.1.5</div>
       <div style="color: #94a3b8; font-size: 13px; margin-top: 4px;">Windows 10/11 &amp; WinPE System Service Control Console</div>
     </div>
     <p style="margin: 10px 0 0 0; font-size: 12.5px; color: #64748b;">※ 필요 시 이 영역 아래에 실제 실행 화면 스크린샷을 추가로 업로드해 주세요.</p>
@@ -143,10 +144,10 @@
   <div style="background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%); border: 1px solid #bfdbfe; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; text-align: center;">
     <h3 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 800; color: #1e3a8a; text-align: left; border-left: 4px solid #2563eb; padding-left: 10px;">⬇️ 공식 다운로드</h3>
     <p style="margin: 0 0 14px 0; font-size: 14.5px; color: #1e293b; text-align: left;">
-      설치 파일(<code>AhBi_Service_Manager-Setup-v1.1.4.exe</code>)은 폴더 풀림(Unpacked Multi-File) 방식으로 설치되며 <code>/S</code> 무인 설치 및 자동 방화벽 등록을 지원합니다.
+      설치 파일(<code>AhBi_Service_Manager-Setup-v1.1.5.exe</code>)은 폴더 풀림(Unpacked Multi-File) 방식으로 설치되며 <code>/S</code> 무인 설치 및 자동 방화벽 등록을 지원합니다.
     </p>
     <a href="https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 28px; border-radius: 10px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);">
-      GitHub Releases 최신 설치 파일 다운로드 (v1.1.4)
+      GitHub Releases 최신 설치 파일 다운로드 (v1.1.5)
     </a>
   </div>
 
@@ -161,7 +162,7 @@
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="text-align: left; padding: 9px 10px; background: #f8fafc; color: #475569;">버전 / 배포일</th>
-          <td style="padding: 9px 10px; color: #0f172a;">v1.1.4 (SemVer 2.0.0) · 2026년 12월 7일</td>
+          <td style="padding: 9px 10px; color: #0f172a;">v1.1.5 (SemVer 2.0.0) · 2026년 12월 7일</td>
         </tr>
         <tr>
           <th style="text-align: left; padding: 9px 10px; background: #f8fafc; color: #475569;">실행 아키텍처</th>
@@ -205,6 +206,7 @@
   <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;">
     <h3 style="margin: 0 0 12px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #8b5cf6; padding-left: 10px;">📜 전체 업데이트 이력 (기능 개선 기록)</h3>
     <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #334155;">
+      <li style="margin-bottom: 8px;"><strong>v1.1.5 (2026-12-07)</strong>: GitHub Actions Windows 설치 파일 자동 패키징 셸 구문 교정 및 종속성 잠금 파일 정합성 동기화.</li>
       <li style="margin-bottom: 8px;"><strong>v1.1.4 (2026-12-07)</strong>: Google Blogger용(작성/HTML 편집 모드) 및 GitHub용 공식 문서 체계 구축, 전체 기능 개선 이력 및 SemVer 버전 연동 확장.</li>
       <li style="margin-bottom: 8px;"><strong>v1.1.3 (2026-12-07)</strong>: 불필요한 문서·모듈 및 미사용 종속성 정리를 통한 앱 실행 경량화.</li>
       <li style="margin-bottom: 8px;"><strong>v1.1.2 (2026-12-07)</strong>: GitHub 동기화 시 자동 Actions 빌드 및 릴리즈 생성 연동, GitHub README 한국어/영어 이중 언어 지원 추가.</li>

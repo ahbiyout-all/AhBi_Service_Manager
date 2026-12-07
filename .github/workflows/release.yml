@@ -69,8 +69,9 @@ jobs:
           if exist "ahbiyout_core.res" del /F /Q "ahbiyout_core.res"
 
       - name: Package Windows NSIS Setup Installer (Unpacked Multi-File)
+        shell: pwsh
         run: |
-          if not exist bin mkdir bin
+          New-Item -ItemType Directory -Force -Path "bin" | Out-Null
           npx electron-builder --win nsis --publish never
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

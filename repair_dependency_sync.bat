@@ -94,7 +94,7 @@ if %ERRORLEVEL% EQU 0 (
         echo [*] Step 4: Staging package.json and package-lock.json in Git...
         git add package.json package-lock.json .github/workflows/release.yml 2>nul
         echo [SUCCESS] Staged lockfile changes for Git.
-        echo [HINT] Run 'github_sync.bat' to commit and push updated dependencies to GitHub.
+        echo [HINT] Commit and push the synchronized package-lock.json to GitHub to trigger Actions.
         echo.
     )
 )
