@@ -463,5 +463,51 @@ export const systemApi = {
       }
     }
     return true;
+  },
+
+  openExternalUrl: async (url: string): Promise<boolean> => {
+    const trimmed = String(url || '').trim();
+    if (!/^https?:\/\/\S+$/i.test(trimmed)) return false;
+
+    if (isTauri()) {
+      try {
+        const res = await invoke<{ success: boolean }>('open_external_url', { url: trimmed });
+        if (res && res.success) return true;
+      } catch (err) {
+        console.warn('open_external_url invoke failed, falling back to powershell Start-Process:', err);
+      }
+      try {
+        const psRes = await systemApi.runPowerShell(
+          `Start-Process '${trimmed.replace(/'/g, "''")}'`,
+          'open-external-url'
+        );
+        if (psRes.success) return true;
+      } catch {
+        // ignore
+      }
+      return false;
+    }
+
+    if (window.electron?.openExternalUrl) {
+      try {
+        const res = await window.electron.openExternalUrl(trimmed);
+        if (res?.success) return true;
+      } catch {
+        // ignore
+      }
+    }
+
+    if (typeof document !== 'undefined') {
+      const link = document.createElement('a');
+      link.href = trimmed;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return true;
+    }
+
+    return false;
   }
 };

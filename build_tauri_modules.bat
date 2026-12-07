@@ -30,8 +30,8 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 set "PATCH_VERSION="
-for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); console.log(m ? m[0] : 'v1.2.0'); } catch(e) { console.log('v1.2.0'); }"') do set "PATCH_VERSION=%%V"
-if not defined PATCH_VERSION set "PATCH_VERSION=v1.2.0"
+for /f "tokens=*" %%V in ('node -e "try { const fs=require('fs'); const txt=fs.readFileSync('docs/PATCH_NOTES.md','utf8'); const m=txt.match(/v\d+\.\d+\.\d+/i); console.log(m ? m[0] : 'v1.2.1'); } catch(e) { console.log('v1.2.1'); }"') do set "PATCH_VERSION=%%V"
+if not defined PATCH_VERSION set "PATCH_VERSION=v1.2.1"
 
 set "CLEAN_VERSION=!PATCH_VERSION!"
 if /I "!CLEAN_VERSION:~0,1!"=="v" set "CLEAN_VERSION=!CLEAN_VERSION:~1!"
@@ -94,7 +94,7 @@ if not exist "release\tauri" mkdir "release\tauri"
 if not exist "release\bin" mkdir "release\bin"
 
 copy /Y "!SOURCE_EXE!" "release\standalone\AhBi_Service_Manager.exe" >nul
-copy /Y "!SOURCE_EXE!" "release\tauri\AhBi_Service_Manager-Tauri-!PATCH_VERSION!.exe" >nul
+copy /Y "!SOURCE_EXE!" "release\tauri\AhBi_Service_Manager-Tauri-Portable-!PATCH_VERSION!.exe" >nul
 if exist "release\AhBi_Service_Manager.exe" del /F /Q "release\AhBi_Service_Manager.exe" >nul 2>&1
 if exist "bin\ahbiyout_core.exe" copy /Y "bin\ahbiyout_core.exe" "release\bin\ahbiyout_core.exe" >nul
 
@@ -102,13 +102,13 @@ where upx >nul 2>&1
 if %ERRORLEVEL% EQU 0 (
     echo [*] Compressing standalone binaries with UPX...
     upx --best --ultra-brute "release\standalone\AhBi_Service_Manager.exe" 2>nul
-    upx --best --ultra-brute "release\tauri\AhBi_Service_Manager-Tauri-!PATCH_VERSION!.exe" 2>nul
+    upx --best --ultra-brute "release\tauri\AhBi_Service_Manager-Tauri-Portable-!PATCH_VERSION!.exe" 2>nul
 )
 
 echo.
 echo =======================================================================
-echo [SUCCESS] Tauri Standalone Build Ready!
-echo     ├── release\tauri\AhBi_Service_Manager-Tauri-!PATCH_VERSION!.exe
+echo [SUCCESS] Tauri Portable Build Ready!
+echo     ├── release\tauri\AhBi_Service_Manager-Tauri-Portable-!PATCH_VERSION!.exe
 echo     ├── release\standalone\AhBi_Service_Manager.exe
 echo     └── release\bin\ahbiyout_core.exe
 echo =======================================================================

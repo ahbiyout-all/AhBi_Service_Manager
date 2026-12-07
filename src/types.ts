@@ -41,6 +41,7 @@ declare global {
       minimizeApp: () => void;
       maximizeApp: () => void;
       runCmd?: (cmd: string) => Promise<{ success: boolean; output?: string; error?: string }>;
+      openExternalUrl?: (url: string) => Promise<{ success: boolean; error?: string }>;
       platform: string;
     };
   }

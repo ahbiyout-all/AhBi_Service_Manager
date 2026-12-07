@@ -149,7 +149,7 @@ updateFile('docs/GOOGLE_BLOG_POST.md', (content) => {
     .replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`)
     .replace(/Setup-v\d+\.\d+\.\d+\.exe/g, `Setup-${vTag}.exe`)
     .replace(/Portable-v\d+\.\d+\.\d+\.exe/g, `Portable-${vTag}.exe`)
-    .replace(/Tauri-v\d+\.\d+\.\d+\.exe/g, `Tauri-${vTag}.exe`)
+    .replace(/Tauri-Portable-v\d+\.\d+\.\d+\.exe/g, `Tauri-Portable-${vTag}.exe`)
     .replace(/다운로드 \(v\d+\.\d+\.\d+\)/g, `다운로드 (${vTag})`)
     .replace(/(\*\*현재 버전\*\*:\s*)v\d+\.\d+\.\d+/g, `$1${vTag}`)
     .replace(/v\d+\.\d+\.\d+ \(SemVer 2\.0\.0\)/g, `${vTag} (SemVer 2.0.0)`);
@@ -161,7 +161,7 @@ updateFile('docs/GITHUB_GUIDE.md', (content) => {
     .replace(/AhBi_Service_Manager v\d+\.\d+\.\d+/g, `AhBi_Service_Manager ${vTag}`)
     .replace(/Setup-v\d+\.\d+\.\d+\.exe/g, `Setup-${vTag}.exe`)
     .replace(/Portable-v\d+\.\d+\.\d+\.exe/g, `Portable-${vTag}.exe`)
-    .replace(/Tauri-v\d+\.\d+\.\d+\.exe/g, `Tauri-${vTag}.exe`)
+    .replace(/Tauri-Portable-v\d+\.\d+\.\d+\.exe/g, `Tauri-Portable-${vTag}.exe`)
     .replace(/배지 버전\(v\d+\.\d+\.\d+\)/g, `배지 버전(${vTag})`);
 });
 

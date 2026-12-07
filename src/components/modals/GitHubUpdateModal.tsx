@@ -8,6 +8,7 @@ import {
   formatBytes,
   gitHubUpdaterService
 } from '@/services/gitHubUpdaterService';
+import { systemApi } from '@/services/systemApi';
 
 interface GitHubUpdateModalProps {
   isOpen: boolean;
@@ -325,6 +326,10 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
                 <span className="text-slate-400 shrink-0">Repo:</span>
                 <a
                   href={repoUrl}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    void systemApi.openExternalUrl(repoUrl);
+                  }}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-indigo-400 hover:text-indigo-300 underline truncate"
@@ -336,6 +341,10 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
                 <span className="text-slate-400 shrink-0">Release:</span>
                 <a
                   href={releaseUrl}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    void systemApi.openExternalUrl(releaseUrl);
+                  }}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-indigo-400 hover:text-indigo-300 underline truncate"
@@ -437,6 +446,10 @@ const GitHubUpdateModal: React.FC<GitHubUpdateModalProps> = ({
           <div className="flex items-center gap-2">
             <a
               href={releaseUrl}
+              onClick={(e) => {
+                e.preventDefault();
+                void systemApi.openExternalUrl(releaseUrl);
+              }}
               target="_blank"
               rel="noopener noreferrer"
               className={`px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all ${

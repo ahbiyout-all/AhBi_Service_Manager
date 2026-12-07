@@ -4,10 +4,11 @@
  */
 export const APP_META = {
   appName: 'AhBi_Service_Manager',
-  version: '1.2.0',
-  versionTag: 'v1.2.0',
+  version: '1.2.1',
+  versionTag: 'v1.2.1',
   developer: 'AhBiYout',
-  copyright: 'Copyright © 1998-2026 AhBiYout. All rights reserved.',
+  copyright: 'AhBiYout',
+  copyrightNotice: 'Copyright © 1998-2026 AhBiYout. All rights reserved.',
   companyName: '(주)청운정보시스템',
   companyShort: 'CISNET',
   companyUrl: 'https://www.cisnet.co.kr',

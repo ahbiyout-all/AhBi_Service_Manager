@@ -27,7 +27,7 @@ const LazyFallback: React.FC<LazyFallbackProps> = ({
         {message}
       </span>
       <span className="text-[10px] font-mono text-slate-500 mt-1 uppercase tracking-widest">
-        RAM OPTIMIZED CHUNK LOADER
+        SYSTEM SERVICE CONSOLE LOADER
       </span>
     </div>
   );

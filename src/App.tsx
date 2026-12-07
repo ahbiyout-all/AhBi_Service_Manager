@@ -30,7 +30,6 @@ const App: React.FC = () => {
     setUiScale,
     isAdmin,
     setIsAdmin,
-    setIsRamAccelerated,
     updateInfo,
     setUpdateInfo,
     isUpdateModalOpen,
@@ -100,24 +99,35 @@ const App: React.FC = () => {
           setTargetDrive(driveLetter);
         }
 
-        let isRunningFromRam = false;
-        try {
-          const portablePath = await systemApi.getPath('portable-file');
-          const defaultExePath = await systemApi.getPath('exe');
-          const exePath = portablePath && portablePath.length > 3 ? portablePath : defaultExePath;
-          if (exePath && (exePath.includes('AhBi_Service_Manager_RAM') || exePath.includes('AhBiYout_RAM') || exePath.includes('Temp'))) {
-            isRunningFromRam = true;
-          }
-        } catch {}
-        setIsRamAccelerated(isRunningFromRam);
-
         setIsAdmin(envData.isAdmin);
       } catch (err) {
         console.error('Failed to initialize environment:', err);
       }
     };
     initEnv();
-  }, [setDetectedDrives, setTargetDrive, setIsAdmin, setIsRamAccelerated]);
+  }, [setDetectedDrives, setTargetDrive, setIsAdmin]);
+
+  // Ensure external links inside Tauri WebView2 and Electron open cleanly in OS default browser
+  useEffect(() => {
+    const isDesktopApp =
+      typeof window !== 'undefined' &&
+      (!!(window as any).__TAURI_INTERNALS__ || !!(window as any).electron);
+    if (!isDesktopApp) return;
+
+    const handleAnchorClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') || '';
+      if (/^https?:\/\//i.test(href)) {
+        event.preventDefault();
+        void systemApi.openExternalUrl(href);
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
 
   const handleCheckForUpdates = async (autoPopupOnNew = false) => {
     setIsCheckingUpdate(true);

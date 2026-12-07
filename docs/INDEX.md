@@ -1,6 +1,6 @@
 # 📂 AhBi_Service_Manager - 문서 인덱스 (Documentation Index)
-**문서 식별자**: `DOC-AHBI-INDEX-v1.2.0`  
-**기준 버전**: AhBi_Service_Manager v1.2.0 (SemVer 2.0.0 SSoT)  
+**문서 식별자**: `DOC-AHBI-INDEX-v1.2.1`  
+**기준 버전**: AhBi_Service_Manager v1.2.1 (SemVer 2.0.0 SSoT)  
 **최종 갱신일**: 2026년 12월 7일  
 **저작권**: Copyright © 1998-2026 CISNET & AhBiYout. All Rights Reserved.  
 

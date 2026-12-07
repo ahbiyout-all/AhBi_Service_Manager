@@ -1,6 +1,6 @@
-# 📘 AhBi_Service_Manager v1.2.0 시스템 서비스 관리 사용자 가이드
-**문서 식별자**: `DOC-AHBI-USER-GUIDE-v1.2.0`  
-**기준 버전**: AhBi_Service_Manager v1.2.0  
+# 📘 AhBi_Service_Manager v1.2.1 시스템 서비스 관리 사용자 가이드
+**문서 식별자**: `DOC-AHBI-USER-GUIDE-v1.2.1`  
+**기준 버전**: AhBi_Service_Manager v1.2.1  
 **최종 갱신일**: 2026년 12월 7일  
 **저작권**: Copyright © 1998-2026 CISNET & AhBiYout. All Rights Reserved.  
 
@@ -15,7 +15,6 @@
 - **🖥️ 일반 윈도우**: 현재 부팅된 활성 Windows의 SCM(Service Control Manager)에 직접 연결해 서비스를 시작·중지·다시 시작하고 시작 유형을 변경합니다.
 - **🛠️ 윈도우 PE**: 오프라인 복구 환경(WinPE)에서 대상 드라이브의 `SYSTEM` 레지스트리 하이브를 마운트해 문제 서비스의 시작 유형을 오프라인으로 수정합니다.
 - **관리자 권한(UAC)**: 서비스 제어에는 관리자 권한이 필요하며, 일반 권한 실행 시 상단 설정 창 또는 하단 상태 배지를 통해 즉시 관리자 권한으로 재실행할 수 있습니다.
-- **RAM 가속 복사**: 하단 푸터의 RAM 복사 실행 버튼을 통해 임시 메모리 경로로 복사 실행한 뒤 원본 USB를 안전하게 분리할 수 있습니다.
 
 ---
 
@@ -41,12 +40,18 @@
 
 ---
 
-## 🚀 4. 실시간 자동 업데이트 & 배포 형태 안내 (Setup / Portable / Tauri)
+## 🚀 4. 실시간 자동 업데이트 & 배포 형태 안내 (Setup / Portable / Tauri-Portable)
 - **GitHub Releases 실시간 자동 업데이트**: 앱 실행 시 GitHub 공식 저장소의 최신 릴리즈를 확인하며, 새 버전이 존재할 경우 버전 정보·릴리즈 노트 요약·GitHub 다운로드 경로가 포함된 업데이트 알림 팝업이 자동으로 표시됩니다.
 - **폴더 풀림(Unpacked Multi-File) 인스톨러 (`Setup-vX.Y.Z.exe`)**: 불필요한 문서나 포터블 파일 없이 실행에 필요한 핵심 파일만 개별 배치 설치되며, 기존 설치가 감지되면 **삭제 후 재설치 / 덮어쓰기 / 취소**를 선택할 수 있고 `/S` 무인 설치 및 Windows 방화벽 이중 규칙 자동 등록을 지원합니다.
-- **포터블 단일 실행 파일 (`Portable-vX.Y.Z.exe`)**: 별도 설치 과정 없이 USB나 로컬 폴더에서 바로 실행할 수 있는 단일 파일 배포판으로, RAM 가속 실행 시 자기 자신만 메모리 임시 경로로 복사해 실행합니다.
-- **초경량 Tauri 단독 실행 파일 (`Tauri-vX.Y.Z.exe`)**: Rust + WebView2 기반 초경량 네이티브 바이너리로 C++ SCM 사이드카를 내부에 내장해 WinPE 및 경량 복구 환경에서 빠르게 구동할 수 있습니다.
+- **포터블 단일 실행 파일 (`Portable-vX.Y.Z.exe`)**: 별도 설치 과정 없이 USB나 로컬 폴더에서 바로 실행할 수 있는 단일 파일 배포판입니다.
+- **초경량 Tauri 포터블 실행 파일 (`Tauri-Portable-vX.Y.Z.exe`)**: Rust + WebView2 기반 초경량 네이티브 바이너리로 C++ SCM 사이드카를 내부에 내장해 WinPE 및 경량 복구 환경에서 빠르게 구동할 수 있습니다.
 
 ---
 
-© 1998-2026 CISNET & AhBiYout. All Rights Reserved.
+## 🌐 5. 제작자 및 공식 채널 안내
+- **개발자**: AhBiYout
+- **저작권**: AhBiYout
+- **GitHub 저장소**: https://github.com/AhBiYout-all
+- **공식 구글 블로그**: https://ahbiyoutvibe.blogspot.com/
+- **소속**: https://www.cisnet.co.kr
+- **소속회사**: (주)청운정보시스템

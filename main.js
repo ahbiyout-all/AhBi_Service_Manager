@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { spawn, execSync } = require('child_process');
@@ -134,18 +134,24 @@ function createWindow() {
     }
   });
 
-  win.webContents.setWindowOpenHandler(() => ({
-    action: 'allow',
-    overrideBrowserWindowOptions: {
-      autoHideMenuBar: true,
-      webPreferences: {
-        preload: path.join(__dirname, 'preload.js'),
-        nodeIntegration: false,
-        contextIsolation: true,
-        devTools: isDev
-      }
+  win.webContents.setWindowOpenHandler((details) => {
+    if (details && typeof details.url === 'string' && /^https?:\/\//i.test(details.url)) {
+      shell.openExternal(details.url).catch(() => {});
+      return { action: 'deny' };
     }
-  }));
+    return {
+      action: 'allow',
+      overrideBrowserWindowOptions: {
+        autoHideMenuBar: true,
+        webPreferences: {
+          preload: path.join(__dirname, 'preload.js'),
+          nodeIntegration: false,
+          contextIsolation: true,
+          devTools: isDev
+        }
+      }
+    };
+  });
 
   if (screenWidth <= 1024) {
     win.maximize();
@@ -318,8 +324,19 @@ ipcMain.on('app-toggle-maximize', () => {
 });
 
 ipcMain.handle('get-path', async (event, name) => {
-  if (name === 'portable-file') return process.env.PORTABLE_EXECUTABLE_FILE || null;
   return app.getPath(name);
+});
+
+ipcMain.handle('open-external-url', async (event, url) => {
+  if (typeof url !== 'string' || !/^https?:\/\/\S+$/i.test(url.trim())) {
+    return { success: false, error: 'Invalid external URL' };
+  }
+  try {
+    await shell.openExternal(url.trim());
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
 });
 
 ipcMain.handle('run-powershell', async (event, command) => {

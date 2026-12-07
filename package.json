@@ -1,6 +1,6 @@
 {
   "name": "ahbi-service-manager",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "main": "main.js",
   "description": "AhBi_Service_Manager - Windows System Service Management & Recovery Suite",
   "engines": {

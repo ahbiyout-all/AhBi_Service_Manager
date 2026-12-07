@@ -1,6 +1,6 @@
 # 📝 AhBi_Service_Manager 구글 블로그(Blogger) 공식 포스팅 문서
-**문서 식별자**: `DOC-AHBI-BLOG-v1.2.0`  
-**기준 버전**: AhBi_Service_Manager v1.2.0 (SemVer 2.0.0 SSoT)  
+**문서 식별자**: `DOC-AHBI-BLOG-v1.2.1`  
+**기준 버전**: AhBi_Service_Manager v1.2.1 (SemVer 2.0.0 SSoT)  
 **최종 갱신일**: 2026년 12월 7일  
 **공식 블로그**: https://ahbiyoutvibe.blogspot.com/  
 
@@ -12,7 +12,7 @@
 ## [작성 모드 (서식 있는 텍스트)]
 
 ### 1. 제목
-[Windows 10/11 & WinPE] AhBi_Service_Manager v1.2.0 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구
+[Windows 10/11 & WinPE] AhBi_Service_Manager v1.2.1 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구
 
 ---
 
@@ -23,15 +23,15 @@
 - **7개 그룹 · 30개 개별 카테고리 검색형 드롭다운**: Windows 업데이트, 코파일럿/AI, Defender/방화벽, USB/블루투스, 오디오/MIDI, 네트워크/DNS/DHCP, Hyper-V/WSL 등 단일 목적 30개 카테고리와 `ALL / RUN / STP / AUTO / MAN / DIS` 필터로 원하는 서비스를 즉시 찾을 수 있습니다.
 - **6대 스마트 서비스 프리셋 적용 / 해제**: 게이밍 저지연, 개인정보/텔레메트리 차단, 보안 방어 강화, 모바일/블루투스, 프린터·레거시 절전 정리, 코파일럿/AI 경량화 프리셋의 일괄 적용과 원상 복구(해제)를 모두 지원합니다.
 - **에디션별 표준 프로필 복구**: Windows Home / Pro / Enterprise / Education / Workstation / LTSC 표준 기준과 현재 서비스 상태를 비교해 안전하게 복구합니다.
-- **일반 Windows & WinPE 듀얼 환경 지원**: 부팅된 Windows SCM 직접 제어뿐만 아니라 WinPE 오프라인 복구 환경에서 `SYSTEM` 하이브 기반 서비스 복구 및 RAM 가속 복사 실행을 지원합니다.
+- **일반 Windows & WinPE 듀얼 환경 지원**: 부팅된 Windows SCM 직접 제어뿐만 아니라 WinPE 오프라인 복구 환경에서 `SYSTEM` 하이브 기반 서비스 복구를 지원합니다.
 - **실시간 자동 업데이트 & Unpacked Multi-File 인스톨러**: 앱 실행 시 GitHub Releases 최신 버전을 자동 감지해 업데이트 알림 팝업을 제공하며, 설치 시 기존 설치 삭제/덮어쓰기 선택, `/S` 무인 설치, Windows 방화벽 인·아웃바운드 규칙 자동 등록을 수행합니다.
 
 ---
 
 ### 3. 업데이트
-**AhBi_Service_Manager v1.2.0 최신 업데이트 요약**
-- **포터블(Portable) & 초경량 Tauri 단독 실행 파일 빌드 신설**: 기존 Unpacked Multi-File NSIS 설치 파일(`Setup`)과 별개로 단일 파일 포터블(`Portable-v1.2.0.exe`) 및 Tauri 단독 바이너리(`Tauri-v1.2.0.exe`) 배포 및 GitHub Actions 자동 패키징을 추가했습니다.
-- **포터블 RAM 가속 & 관리자 매니페스트 정교화**: 포터블/Tauri 실행 시 RAM 가속 복사가 단일 실행 파일만 메모리로 복사하도록 최적화하고, Tauri 릴리즈 바이너리에 UAC 관리자 권한 매니페스트를 내장했습니다.
+**AhBi_Service_Manager v1.2.1 최신 업데이트 요약**
+- **Tauri 외부 링크 브라우저 실행 지원 & 공식 채널 구분**: Tauri 앱 내부에서 외부 링크 클릭 시 기본 브라우저로 연결되도록 수정하고, 개발자·저작권·GitHub·블로그·소속·소속회사 안내를 명확히 분리 표기했습니다.
+- **RAM 가속 제거 & Tauri-Portable 파일명 정규화**: 불필요한 RAM 가속 복사 UI를 제거해 구조를 경량화하고, Tauri 포터블 산출물 파일명을 `AhBi_Service_Manager-Tauri-Portable-v1.2.1.exe`로 통일했습니다.
 
 ---
 
@@ -43,15 +43,15 @@
 
 ### 5. 다운로드
 - **GitHub 공식 릴리즈 (최신 버전 바로가기)**: https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest
-- **Windows x64 설치 파일**: `AhBi_Service_Manager-Setup-v1.2.0.exe` (폴더 풀림 Unpacked Multi-File NSIS 인스톨러, `/S` 무인 설치 및 방화벽 자동 등록 지원)
-- **Windows x64 포터블 단일 파일**: `AhBi_Service_Manager-Portable-v1.2.0.exe` (설치 없이 즉시 실행 가능한 단일 포터블 버전)
-- **Tauri 초경량 단독 파일**: `AhBi_Service_Manager-Tauri-v1.2.0.exe` (Rust + WebView2 기반 초경량 바이너리)
+- **Windows x64 설치 파일**: `AhBi_Service_Manager-Setup-v1.2.1.exe` (폴더 풀림 Unpacked Multi-File NSIS 인스톨러, `/S` 무인 설치 및 방화벽 자동 등록 지원)
+- **Windows x64 포터블 단일 파일**: `AhBi_Service_Manager-Portable-v1.2.1.exe` (설치 없이 즉시 실행 가능한 단일 포터블 버전)
+- **Tauri 초경량 포터블 파일**: `AhBi_Service_Manager-Tauri-Portable-v1.2.1.exe` (Rust + WebView2 기반 초경량 포터블 바이너리)
 
 ---
 
 ### 6. 버전정보
 - **소프트웨어명**: AhBi_Service_Manager
-- **현재 버전**: v1.2.0 (SemVer 2.0.0)
+- **현재 버전**: v1.2.1 (SemVer 2.0.0)
 - **배포일**: 2026년 12월 7일
 - **아키텍처**: Electron / Tauri + React + Native C++ SCM Sidecar
 
@@ -66,15 +66,17 @@
 
 ### 8. 제작자 및 공식 채널 안내
 - **개발자**: AhBiYout
-- **저작권**: Copyright © 1998-2026 AhBiYout. All Rights Reserved.
-- **GitHub 저장소**: https://github.com/AhBiYout-all/AhBi_Service_Manager
+- **저작권**: AhBiYout
+- **GitHub 저장소**: https://github.com/AhBiYout-all
 - **공식 구글 블로그**: https://ahbiyoutvibe.blogspot.com/
-- **소속**: (주)청운정보시스템 (https://www.cisnet.co.kr)
+- **소속**: https://www.cisnet.co.kr
+- **소속회사**: (주)청운정보시스템
 
 ---
 
 ### 9. 전체 업데이트
-- **v1.2.0 (2026-12-07)**: Windows 단일 파일 포터블(`Portable`) 및 초경량 `Tauri` 단독 실행 파일 빌드·CI 3종 자동 배포 지원, 포터블/Tauri RAM 가속 단일 파일 복사 최적화, Tauri UAC 관리자 매니페스트 및 자동 업데이터 설치 파일 우선 선별 정교화.
+- **v1.2.1 (2026-12-07)**: Tauri 앱 외부 링크 기본 브라우저 실행 지원, RAM 가속 UI 제거로 구조 경량화, `Tauri-Portable` 파일명 정규화 및 제작자·공식 채널 6개 항목 구분 표기 정비.
+- **v1.2.0 (2026-12-07)**: Windows 단일 파일 포터블(`Portable`) 및 초경량 `Tauri` 포터블 실행 파일 빌드·CI 3종 자동 배포 지원, Tauri UAC 관리자 매니페스트 및 자동 업데이터 설치 파일 우선 선별 정교화.
 - **v1.1.5 (2026-12-07)**: GitHub Actions Windows 설치 파일 자동 패키징 셸 구문 교정 및 종속성 잠금 파일 정합성 동기화.
 - **v1.1.4 (2026-12-07)**: Google Blogger 공식 배포 문서(작성 모드/HTML 편집 모드) 및 GitHub 자동화 가이드 문서 추가, 전체 버전 동기화(SSoT) 범위 확장.
 - **v1.1.3 (2026-12-07)**: 미사용 코드, 불필요한 문서 및 종속성을 정리해 앱 실행 경량화 및 반응 속도 개선.
@@ -96,14 +98,14 @@
 > 아래 `<!-- [BLOGGER HTML START] -->` 부터 `<!-- [BLOGGER HTML END] -->` 까지 전체를 복사하여 Google Blogger의 **[HTML 보기]**에 그대로 붙여넣어 사용하세요.
 
 <!-- [BLOGGER HTML START] -->
-<!-- 1. 제목 (블로그 글 제목 입력란에 복사): [Windows 10/11 & WinPE] AhBi_Service_Manager v1.2.0 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구 -->
+<!-- 1. 제목 (블로그 글 제목 입력란에 복사): [Windows 10/11 & WinPE] AhBi_Service_Manager v1.2.1 - 시스템 서비스 실시간 제어 · 30개 카테고리 · 스마트 프리셋 최적화 도구 -->
 
 <div style="font-family: 'Pretendard', 'Noto Sans KR', 'Segoe UI', sans-serif; max-width: 820px; margin: 0 auto; color: #1e293b; line-height: 1.75; word-break: keep-all;">
 
   <!-- 1. 제목 배너 -->
   <div style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff; padding: 28px 26px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);">
     <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #818cf8; text-transform: uppercase; margin-bottom: 8px;">WINDOWS SYSTEM SERVICE MANAGER</div>
-    <h2 style="margin: 0 0 10px 0; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.35;">AhBi_Service_Manager v1.2.0</h2>
+    <h2 style="margin: 0 0 10px 0; font-size: 24px; font-weight: 800; color: #ffffff; line-height: 1.35;">AhBi_Service_Manager v1.2.1</h2>
     <p style="margin: 0; font-size: 14px; color: #cbd5e1;">Windows 10 / 11 (24H2 ~ 26H2 Build 26300) &amp; WinPE 실시간 서비스 제어 · 30개 개별 카테고리 · 6대 스마트 프리셋 적용/해제 유틸리티</p>
   </div>
 
@@ -124,10 +126,10 @@
 
   <!-- 3. 업데이트 -->
   <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;">
-    <h3 style="margin: 0 0 10px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #10b981; padding-left: 10px;">🚀 v1.2.0 최신 업데이트</h3>
+    <h3 style="margin: 0 0 10px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #10b981; padding-left: 10px;">🚀 v1.2.1 최신 업데이트</h3>
     <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #334155;">
-      <li style="margin-bottom: 5px;"><strong>포터블(Portable) &amp; Tauri 단독 실행 파일 빌드 추가</strong>: 기존 NSIS 설치 파일과 분리된 단일 포터블 및 초경량 Tauri 바이너리 동시 배포 지원</li>
-      <li>포터블/Tauri RAM 가속 단일 파일 복사 최적화 및 Tauri 관리자 권한 매니페스트 내장 반영</li>
+      <li style="margin-bottom: 5px;"><strong>Tauri 외부 링크 브라우저 연결 &amp; 공식 채널 구분</strong>: Tauri 환경 외부 링크 동작 수정 및 개발자·저작권·GitHub·블로그·소속·소속회사 구분 표기 적용</li>
+      <li>RAM 가속 기능 제거로 실행 구조 경량화 및 <code>AhBi_Service_Manager-Tauri-Portable-v1.2.1.exe</code> 파일명 규격 적용</li>
     </ul>
   </div>
 
@@ -135,8 +137,8 @@
   <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; text-align: center;">
     <h3 style="margin: 0 0 14px 0; font-size: 17px; font-weight: 800; color: #0f172a; text-align: left; border-left: 4px solid #0284c7; padding-left: 10px;">🖼️ 앱 미리보기</h3>
     <div style="background: #0f172a; border-radius: 12px; padding: 24px; display: inline-block; width: 100%; box-sizing: border-box;">
-      <img src="https://raw.githubusercontent.com/AhBiYout-all/AhBi_Service_Manager/main/public/logo.png" alt="AhBi_Service_Manager v1.2.0 로고" style="width: 112px; height: 112px; object-fit: contain; border-radius: 16px; margin-bottom: 12px;" />
-      <div style="color: #f8fafc; font-size: 16px; font-weight: 700;">AhBi_Service_Manager v1.2.0</div>
+      <img src="https://raw.githubusercontent.com/AhBiYout-all/AhBi_Service_Manager/main/public/logo.png" alt="AhBi_Service_Manager v1.2.1 로고" style="width: 112px; height: 112px; object-fit: contain; border-radius: 16px; margin-bottom: 12px;" />
+      <div style="color: #f8fafc; font-size: 16px; font-weight: 700;">AhBi_Service_Manager v1.2.1</div>
       <div style="color: #94a3b8; font-size: 13px; margin-top: 4px;">Windows 10/11 &amp; WinPE System Service Control Console</div>
     </div>
     <p style="margin: 10px 0 0 0; font-size: 12.5px; color: #64748b;">※ 필요 시 이 영역 아래에 실제 실행 화면 스크린샷을 추가로 업로드해 주세요.</p>
@@ -146,10 +148,10 @@
   <div style="background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%); border: 1px solid #bfdbfe; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; text-align: center;">
     <h3 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 800; color: #1e3a8a; text-align: left; border-left: 4px solid #2563eb; padding-left: 10px;">⬇️ 공식 다운로드</h3>
     <p style="margin: 0 0 14px 0; font-size: 14.5px; color: #1e293b; text-align: left;">
-      환경에 맞춰 <strong>설치 버전</strong>(<code>Setup-v1.2.0.exe</code> · <code>/S</code> 무인 설치 및 자동 방화벽 등록), <strong>포터블 단일 버전</strong>(<code>Portable-v1.2.0.exe</code>), <strong>초경량 Tauri 단독 버전</strong>(<code>Tauri-v1.2.0.exe</code>) 중 선택하여 내려받을 수 있습니다.
+      환경에 맞춰 <strong>설치 버전</strong>(<code>Setup-v1.2.1.exe</code> · <code>/S</code> 무인 설치 및 자동 방화벽 등록), <strong>포터블 단일 버전</strong>(<code>Portable-v1.2.1.exe</code>), <strong>초경량 Tauri 포터블 버전</strong>(<code>Tauri-Portable-v1.2.1.exe</code>) 중 선택하여 내려받을 수 있습니다.
     </p>
     <a href="https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 28px; border-radius: 10px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);">
-      GitHub Releases 최신 파일 다운로드 (v1.2.0)
+      GitHub Releases 최신 파일 다운로드 (v1.2.1)
     </a>
   </div>
 
@@ -164,7 +166,7 @@
         </tr>
         <tr style="border-bottom: 1px solid #e2e8f0;">
           <th style="text-align: left; padding: 9px 10px; background: #f8fafc; color: #475569;">버전 / 배포일</th>
-          <td style="padding: 9px 10px; color: #0f172a;">v1.2.0 (SemVer 2.0.0) · 2026년 12월 7일</td>
+          <td style="padding: 9px 10px; color: #0f172a;">v1.2.1 (SemVer 2.0.0) · 2026년 12월 7일</td>
         </tr>
         <tr>
           <th style="text-align: left; padding: 9px 10px; background: #f8fafc; color: #475569;">실행 아키텍처</th>
@@ -197,10 +199,11 @@
     <h3 style="margin: 0 0 12px 0; font-size: 17px; font-weight: 800; color: #ffffff; border-left: 4px solid #38bdf8; padding-left: 10px;">🌐 제작자 및 공식 채널 안내</h3>
     <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #cbd5e1;">
       <li style="margin-bottom: 5px;"><strong>개발자</strong>: AhBiYout</li>
-      <li style="margin-bottom: 5px;"><strong>저작권</strong>: Copyright © 1998-2026 AhBiYout. All Rights Reserved.</li>
-      <li style="margin-bottom: 5px;"><strong>GitHub 저장소</strong>: <a href="https://github.com/AhBiYout-all/AhBi_Service_Manager" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">https://github.com/AhBiYout-all/AhBi_Service_Manager</a></li>
+      <li style="margin-bottom: 5px;"><strong>저작권</strong>: AhBiYout</li>
+      <li style="margin-bottom: 5px;"><strong>GitHub 저장소</strong>: <a href="https://github.com/AhBiYout-all" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">https://github.com/AhBiYout-all</a></li>
       <li style="margin-bottom: 5px;"><strong>공식 구글 블로그</strong>: <a href="https://ahbiyoutvibe.blogspot.com/" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">https://ahbiyoutvibe.blogspot.com/</a></li>
-      <li><strong>소속</strong>: (주)청운정보시스템 (<a href="https://www.cisnet.co.kr" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">https://www.cisnet.co.kr</a>)</li>
+      <li style="margin-bottom: 5px;"><strong>소속</strong>: <a href="https://www.cisnet.co.kr" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">https://www.cisnet.co.kr</a></li>
+      <li><strong>소속회사</strong>: (주)청운정보시스템</li>
     </ul>
   </div>
 
@@ -208,7 +211,8 @@
   <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; margin-bottom: 20px;">
     <h3 style="margin: 0 0 12px 0; font-size: 17px; font-weight: 800; color: #0f172a; border-left: 4px solid #8b5cf6; padding-left: 10px;">📜 전체 업데이트 이력 (기능 개선 기록)</h3>
     <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #334155;">
-      <li style="margin-bottom: 8px;"><strong>v1.2.0 (2026-12-07)</strong>: Windows 포터블(<code>Portable</code>) 단일 파일 및 초경량 <code>Tauri</code> 단독 실행 파일 빌드·CI 3종 자동 배포 지원, 포터블/Tauri RAM 가속 단일 파일 복사 최적화, Tauri 관리자 권한 매니페스트 및 자동 업데이터 설치 파일 우선 선별 정교화.</li>
+      <li style="margin-bottom: 8px;"><strong>v1.2.1 (2026-12-07)</strong>: Tauri 앱 외부 링크 기본 브라우저 연결 수정, RAM 가속 UI 제거로 경량화, <code>Tauri-Portable</code> 파일명 규격 통일 및 제작자·공식 채널 6개 항목 구분 표기 정비.</li>
+      <li style="margin-bottom: 8px;"><strong>v1.2.0 (2026-12-07)</strong>: Windows 포터블(<code>Portable</code>) 단일 파일 및 초경량 <code>Tauri</code> 포터블 실행 파일 빌드·CI 3종 자동 배포 지원, Tauri 관리자 권한 매니페스트 및 자동 업데이터 설치 파일 우선 선별 정교화.</li>
       <li style="margin-bottom: 8px;"><strong>v1.1.5 (2026-12-07)</strong>: GitHub Actions Windows 설치 파일 자동 패키징 셸 구문 교정 및 종속성 잠금 파일 정합성 동기화.</li>
       <li style="margin-bottom: 8px;"><strong>v1.1.4 (2026-12-07)</strong>: Google Blogger용(작성/HTML 편집 모드) 및 GitHub용 공식 문서 체계 구축, 전체 기능 개선 이력 및 SemVer 버전 연동 확장.</li>
       <li style="margin-bottom: 8px;"><strong>v1.1.3 (2026-12-07)</strong>: 불필요한 문서·모듈 및 미사용 종속성 정리를 통한 앱 실행 경량화.</li>

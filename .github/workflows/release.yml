@@ -124,9 +124,9 @@ jobs:
           if (-not $tauriExe) {
             throw "Tauri standalone executable was not generated in src-tauri/target/release/."
           }
-          $destPath = "release/tauri/AhBi_Service_Manager-Tauri-$verTag.exe"
+          $destPath = "release/tauri/AhBi_Service_Manager-Tauri-Portable-$verTag.exe"
           Copy-Item -Path $tauriExe.FullName -Destination $destPath -Force
-          Write-Host "Staged Tauri standalone release asset: $destPath"
+          Write-Host "Staged Tauri Portable release asset: $destPath"
 
       - name: Extract Release Notes from PATCH_NOTES.md
         shell: bash
@@ -156,7 +156,7 @@ jobs:
           git tag -f -a "$VERSION_TAG" -m "AhBi_Service_Manager Release $VERSION_TAG"
           git push -f origin "refs/tags/$VERSION_TAG"
 
-      - name: Publish GitHub Release (Setup, Portable, Tauri)
+      - name: Publish GitHub Release (Setup, Portable, Tauri-Portable)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.sync_ver.outputs.VERSION_TAG }}
@@ -169,6 +169,6 @@ jobs:
           files: |
             release/installer/AhBi_Service_Manager-Setup-*.exe
             release/portable/AhBi_Service_Manager-Portable-*.exe
-            release/tauri/AhBi_Service_Manager-Tauri-*.exe
+            release/tauri/AhBi_Service_Manager-Tauri-Portable-*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

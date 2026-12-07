@@ -12,5 +12,6 @@ contextBridge.exposeInMainWorld('electron', {
   minimizeApp: () => ipcRenderer.send('app-minimize'),
   maximizeApp: () => ipcRenderer.send('app-toggle-maximize'),
   runCmd: (cmd) => ipcRenderer.invoke('run-cmd', cmd),
+  openExternalUrl: (url) => ipcRenderer.invoke('open-external-url', url),
   platform: process.platform
 });

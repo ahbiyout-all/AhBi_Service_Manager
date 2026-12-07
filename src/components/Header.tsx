@@ -396,6 +396,74 @@ const Header: React.FC<HeaderProps> = ({
                       </button>
                     )}
                   </div>
+
+                  {/* Developer & Official Channels Info */}
+                  <div className={`p-4 rounded-2xl border space-y-2 ${
+                    theme.isLight ? 'bg-slate-50 border-slate-200' : 'bg-white/5 border-white/5'
+                  }`}>
+                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                      {lang === 'KO' ? '제작자 및 공식 채널 안내' : 'Developer & Official Channels'}
+                    </span>
+                    <div className="space-y-1.5 text-[11px] font-mono">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">{lang === 'KO' ? '개발자' : 'Developer'}</span>
+                        <span className="font-bold">{APP_META.developer}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">{lang === 'KO' ? '저작권' : 'Copyright'}</span>
+                        <span className="font-bold">{APP_META.copyright}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">{lang === 'KO' ? 'GitHub 저장소' : 'GitHub'}</span>
+                        <a
+                          href={APP_META.githubProfileUrl}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            void systemApi.openExternalUrl(APP_META.githubProfileUrl);
+                          }}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-indigo-400 hover:text-indigo-300 underline truncate"
+                        >
+                          {APP_META.githubProfileUrl}
+                        </a>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">{lang === 'KO' ? '공식 구글 블로그' : 'Official Blog'}</span>
+                        <a
+                          href={APP_META.blogUrl}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            void systemApi.openExternalUrl(APP_META.blogUrl);
+                          }}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-orange-400 hover:text-orange-300 underline truncate"
+                        >
+                          {APP_META.blogUrl}
+                        </a>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">{lang === 'KO' ? '소속' : 'Affiliation URL'}</span>
+                        <a
+                          href={APP_META.companyUrl}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            void systemApi.openExternalUrl(APP_META.companyUrl);
+                          }}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sky-400 hover:text-sky-300 underline truncate"
+                        >
+                          {APP_META.companyUrl}
+                        </a>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-400">{lang === 'KO' ? '소속회사' : 'Company'}</span>
+                        <span className="font-bold">{APP_META.companyName}</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Modal Footer */}
@@ -403,7 +471,7 @@ const Header: React.FC<HeaderProps> = ({
                   theme.isLight ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-slate-950/70 border-white/5 text-slate-400'
                 }`}>
                   <span className="font-semibold">
-                    {APP_META.appName} {APP_META.versionTag} • {APP_META.companyName} ({APP_META.companyShort})
+                    {APP_META.appName} {APP_META.versionTag} • © {APP_META.copyright}
                   </span>
                   <button
                     onClick={() => setIsSettingsOpen(false)}

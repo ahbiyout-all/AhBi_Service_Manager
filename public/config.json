@@ -1,6 +1,6 @@
 {
   "appName": "AhBi_Service_Manager",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "architecture": "standalone_service_manager",
   "defaultApp": "services",
   "window": {

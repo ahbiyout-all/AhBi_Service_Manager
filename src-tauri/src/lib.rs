@@ -160,8 +160,59 @@ async fn get_path(name: String) -> Result<String, String> {
             }
             Ok("C:\\AhBiYout_Data".to_string())
         },
-        "exe" | "portable-file" => Ok(std::env::current_exe().unwrap_or_default().to_string_lossy().into_owned()),
+        "exe" => Ok(std::env::current_exe().unwrap_or_default().to_string_lossy().into_owned()),
         _ => Ok("".to_string()),
+    }
+}
+
+#[command]
+async fn open_external_url(url: String) -> CommandResult {
+    let trimmed = url.trim();
+    if !(trimmed.starts_with("https://") || trimmed.starts_with("http://"))
+        || trimmed.chars().any(|c| c.is_control() || c.is_whitespace())
+    {
+        return CommandResult {
+            success: false,
+            output: None,
+            error: Some("Invalid external URL.".to_string()),
+        };
+    }
+
+    #[cfg(windows)]
+    {
+        if Command::new("explorer.exe").arg(trimmed).spawn().is_ok() {
+            return CommandResult {
+                success: true,
+                output: Some(trimmed.to_string()),
+                error: None,
+            };
+        }
+
+        match Command::new("rundll32.exe")
+            .creation_flags(CREATE_NO_WINDOW)
+            .args(&["url.dll,FileProtocolHandler", trimmed])
+            .spawn()
+        {
+            Ok(_) => CommandResult {
+                success: true,
+                output: Some(trimmed.to_string()),
+                error: None,
+            },
+            Err(e) => CommandResult {
+                success: false,
+                output: None,
+                error: Some(e.to_string()),
+            },
+        }
+    }
+
+    #[cfg(not(windows))]
+    {
+        CommandResult {
+            success: false,
+            output: None,
+            error: Some("Unsupported platform for external browser launch.".to_string()),
+        }
     }
 }
 
@@ -212,7 +263,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_log::Builder::new().build())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![run_powershell, run_cpp_sidecar, get_path, check_is_admin, restart_as_admin, quit_app])
+        .invoke_handler(tauri::generate_handler![run_powershell, run_cpp_sidecar, get_path, open_external_url, check_is_admin, restart_as_admin, quit_app])
         .setup(|app| {
             let tab = "services";
             let is_standalone = true;

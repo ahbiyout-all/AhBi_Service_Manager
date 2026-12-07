@@ -7,7 +7,7 @@ cd /d "%~dp0"
 setlocal enabledelayedexpansion
 
 set "APP_NAME=AhBi_Service_Manager"
-set "APP_VERSION=1.2.0"
+set "APP_VERSION=1.2.1"
 set "DEFAULT_INSTALL_PATH=C:\Program Files\AhBi_Service_Manager"
 set "TARGET_PATH=%DEFAULT_INSTALL_PATH%"
 set "SILENT_MODE=0"

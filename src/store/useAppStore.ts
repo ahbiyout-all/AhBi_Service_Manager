@@ -28,8 +28,6 @@ interface AppState {
   setExecutionEngine: (engine: 'powershell' | 'cpp') => void;
   isAdmin: boolean | null;
   setIsAdmin: (isAdmin: boolean | null) => void;
-  isRamAccelerated: boolean;
-  setIsRamAccelerated: (val: boolean) => void;
   updateInfo: UpdateCheckResult | null;
   setUpdateInfo: (info: UpdateCheckResult | null) => void;
   isUpdateModalOpen: boolean;
@@ -109,9 +107,6 @@ export const useAppStore = create<AppState>((set) => ({
 
   isAdmin: null,
   setIsAdmin: (isAdmin) => set({ isAdmin }),
-
-  isRamAccelerated: false,
-  setIsRamAccelerated: (isRamAccelerated) => set({ isRamAccelerated }),
 
   updateInfo: null,
   setUpdateInfo: (updateInfo) => set({ updateInfo }),
