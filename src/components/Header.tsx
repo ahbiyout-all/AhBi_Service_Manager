@@ -36,6 +36,10 @@ const Header: React.FC<HeaderProps> = ({
   onQuit
 }) => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const isElectronApp =
+    typeof window !== 'undefined' &&
+    Boolean(window.electron) &&
+    !(window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
   const {
     detectedDrives,
     isAdmin,
@@ -485,26 +489,31 @@ const Header: React.FC<HeaderProps> = ({
             document.body
           )}
 
-        <div className="flex items-center gap-1 ml-3 border-l border-white/10 pl-3">
-          <button
-            onClick={() => systemApi.minimizeApp()}
-            className="p-2 hover:bg-white/10 rounded-xl text-slate-500 hover:text-white transition-all"
-          >
-            <SYSTEM_ICONS.Minimize className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => systemApi.maximizeApp()}
-            className="p-2 hover:bg-white/10 rounded-xl text-slate-500 hover:text-white transition-all"
-          >
-            <SYSTEM_ICONS.Maximize className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => (onQuit ? onQuit() : systemApi.quitApp())}
-            className="p-2 hover:bg-rose-500/20 rounded-xl text-slate-500 hover:text-rose-500 transition-all group"
-          >
-            <SYSTEM_ICONS.Close className="w-4 h-4 group-hover:scale-110" />
-          </button>
-        </div>
+        {isElectronApp && (
+          <div className="flex items-center gap-1 ml-3 border-l border-white/10 pl-3">
+            <button
+              onClick={() => systemApi.minimizeApp()}
+              className="p-2 hover:bg-white/10 rounded-xl text-slate-500 hover:text-white transition-all cursor-pointer"
+              title={lang === 'KO' ? '최소화' : 'Minimize'}
+            >
+              <SYSTEM_ICONS.Minimize className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => systemApi.maximizeApp()}
+              className="p-2 hover:bg-white/10 rounded-xl text-slate-500 hover:text-white transition-all cursor-pointer"
+              title={lang === 'KO' ? '최대화 / 복원' : 'Maximize / Restore'}
+            >
+              <SYSTEM_ICONS.Maximize className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => (onQuit ? onQuit() : systemApi.quitApp())}
+              className="p-2 hover:bg-rose-500/20 rounded-xl text-slate-500 hover:text-rose-500 transition-all group cursor-pointer"
+              title={lang === 'KO' ? '닫기' : 'Close'}
+            >
+              <SYSTEM_ICONS.Close className="w-4 h-4 group-hover:scale-110" />
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );

@@ -1,6 +1,6 @@
 {
   "name": "ahbi-service-manager",
-  "version": "1.2.1",
+  "version": "1.2.5",
   "main": "main.js",
   "description": "AhBi_Service_Manager - Windows System Service Management & Recovery Suite",
   "engines": {
@@ -57,7 +57,7 @@
     "productName": "AhBi_Service_Manager",
     "copyright": "Copyright © 1998-2026 AhBiYout. All rights reserved.",
     "compression": "maximum",
-    "asar": false,
+    "asar": true,
     "files": [
       "dist/**/*",
       "main.js",
@@ -104,7 +104,9 @@
       "legalTrademarks": "AhBi_Service_Manager™ AhBiYout. All rights reserved."
     },
     "portable": {
-      "artifactName": "AhBi_Service_Manager-Portable-v${version}.${ext}"
+      "artifactName": "AhBi_Service_Manager-Portable-v${version}.${ext}",
+      "requestExecutionLevel": "admin",
+      "unpackDirName": false
     },
     "nsis": {
       "oneClick": false,

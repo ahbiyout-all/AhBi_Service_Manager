@@ -1,11 +1,11 @@
 <div align="center">
 
-# 🔧 AhBi_Service_Manager v1.2.1 (System Service Manager)
+# 🔧 AhBi_Service_Manager v1.2.5 (System Service Manager)
 
 **🌐 Language**: [**🇰🇷 한국어**](#-한국어-korean) · [**🇺🇸 English**](#-english) · [**📄 English Only (`README.en.md`)**](./README.en.md)
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(24H2~26H2)-0078D6?logo=windows)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases)
-[![Release](https://img.shields.io/badge/Release-AhBi__Service__Manager%20v1.2.1-2ea44f?logo=github)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest)
+[![Release](https://img.shields.io/badge/Release-AhBi__Service__Manager%20v1.2.5-2ea44f?logo=github)](https://github.com/AhBiYout-all/AhBi_Service_Manager/releases/latest)
 [![Stack](https://img.shields.io/badge/Stack-Electron%20%2F%20Tauri%20%2B%20React%20%2B%20C%2B%2B-3178C6)](#)
 
 </div>

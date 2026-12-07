@@ -5,6 +5,7 @@ import { EDITION_PROFILES, I18N, getServiceRecoveryCmds, SYSTEM_ICONS } from '@/
 import { systemApi } from '@/services/systemApi';
 import { DEFAULT_SERVICES } from '@/services/mockDataStore';
 import { resolveServiceDisplayName } from '@/utils/serviceNameResolver';
+import { safeStorage } from '@/utils/safeStorage';
 import {
   SERVICE_CATEGORY_GROUPS,
   SERVICE_CATEGORY_LIST,
@@ -285,18 +286,43 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
   const [inspectingPreset, setInspectingPreset] = useState<any | null>(null);
   const [inspectMode, setInspectMode] = useState<'apply' | 'disable'>('apply');
   const [busyPresetId, setBusyPresetId] = useState<string | null>(null);
+  const PRESET_STATE_STORAGE_KEY = 'ahbi_win11_preset_states';
+  const [explicitPresetModes, setExplicitPresetModes] = useState<Record<string, 'applied' | 'disabled'>>(() => {
+    try {
+      const raw = safeStorage.getItem(PRESET_STATE_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  });
 
-  const win11Presets = [
+  const updateExplicitPresetMode = (presetId: string | 'ALL_RESET', mode?: 'applied' | 'disabled') => {
+    setExplicitPresetModes((prev) => {
+      const next = presetId === 'ALL_RESET' ? {} : { ...prev };
+      if (presetId !== 'ALL_RESET') {
+        if (mode) next[presetId] = mode;
+        else delete next[presetId];
+      }
+      safeStorage.setItem(PRESET_STATE_STORAGE_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
+
+  // Mutually exclusive Win 11 23H2 ~ 26H2 Smart Service Presets (zero service overlap across presets)
+  const win11Presets = useMemo(() => [
     {
       id: 'win26h2_platform',
-      title: lang === 'KO' ? '⚡ Win 11 26H2 플랫폼 & 보안·MIDI 2.0' : 'Win 11 26H2 Platform, Security & MIDI 2.0',
-      desc: lang === 'KO' ? 'Build 26300 기반 관리자 보호 JIT(Appinfo), Defender Core, QMR 빠른 복구, Wi-Fi 7, MIDI 2.0 및 내장 Sysmon 구성' : 'Build 26300 Admin Protection JIT, Defender Core, QMR Recovery, Wi-Fi 7, MIDI 2.0 & Built-in Sysmon',
+      title: lang === 'KO' ? '⚡ Win 11 26H2 플랫폼 · 복구 · MIDI 2.0' : 'Win 11 26H2 Platform, Recovery & MIDI 2.0',
+      desc: lang === 'KO' ? 'Build 26300 기반 관리자 보호 JIT(Appinfo), Wi-Fi 7 연결(WcmSvc), QMR 빠른 복구, MIDI 2.0 및 내장 Sysmon 전용 구성' : 'Build 26300 Admin Protection JIT, Wi-Fi 7 (WcmSvc), QMR Recovery, MIDI 2.0 & Built-in Sysmon (Isolated)',
+      roleHint: lang === 'KO' ? '선택 기능 · 플랫폼/MIDI 필요 시 [적용]' : 'Optional · Enable if Platform/MIDI Needed',
+      roleTone: 'optional',
       icon: SYSTEM_ICONS.Shield,
       color: 'from-cyan-500/20 to-teal-500/10 border-cyan-500/30 text-cyan-400',
       badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
       btnColor: 'bg-cyan-600 hover:bg-cyan-500',
       actions: [
-        { service: 'MDCoreSvc', startup: 'Automatic', isStart: true, desc: lang === 'KO' ? 'Microsoft Defender 코어 보호 및 무결성 엔진' : 'Microsoft Defender Antivirus Core Protection' },
         { service: 'WcmSvc', startup: 'Automatic', isStart: true, desc: lang === 'KO' ? 'Windows 연결 관리자 (Wi-Fi 7 및 빠른 네트워크 전환)' : 'Windows Connection Manager (Wi-Fi 7 & Roaming)' },
         { service: 'whesvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? 'Windows 상태 및 최적화 환경 로컬 진단 서비스' : 'Windows Health & Optimized Experiences Service' },
         { service: 'Appinfo', startup: 'Manual', isStart: false, desc: lang === 'KO' ? '관리자 보호(JIT) 및 UAC 권한 상승 브로커' : 'Application Information (Admin Protection JIT / UAC)' },
@@ -305,18 +331,16 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
         { service: 'Sysmon', startup: 'Manual', isStart: false, desc: lang === 'KO' ? '26H2 내장 Sysmon 보안 이벤트 로깅 (선택 기능 대기)' : '26H2 Built-in Sysmon Event Monitor (On-demand)' }
       ],
       cmds: [
-        'Set-Service -Name "MDCoreSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
         'Set-Service -Name "WcmSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
         'Set-Service -Name "whesvc" -StartupType Automatic -ErrorAction SilentlyContinue',
         'Set-Service -Name "Appinfo" -StartupType Manual -ErrorAction SilentlyContinue',
         'Set-Service -Name "WaaSMedicSvc" -StartupType Manual -ErrorAction SilentlyContinue',
         'Set-Service -Name "midisrv" -StartupType Manual -ErrorAction SilentlyContinue',
         'Set-Service -Name "Sysmon" -StartupType Manual -ErrorAction SilentlyContinue',
-        'Start-Service -Name "MDCoreSvc" -ErrorAction SilentlyContinue',
         'Start-Service -Name "WcmSvc" -ErrorAction SilentlyContinue'
       ],
       disableActions: [
-        { service: 'whesvc', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? '상태 진단 서비스 중지 및 사용 안 함 (핵심 보안·네트워크는 유지)' : 'Disable Health & Diagnostics (Keeps Defender/Wi-Fi safe)' },
+        { service: 'whesvc', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? '상태 진단 서비스 중지 및 사용 안 함 (핵심 네트워크 유지)' : 'Disable Health & Diagnostics (Keeps Wi-Fi safe)' },
         { service: 'midisrv', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Windows MIDI 2.0 서비스 중지 및 사용 안 함' : 'Stop & Disable Windows MIDI 2.0 Service' },
         { service: 'Sysmon', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? '내장 Sysmon 이벤트 모니터 중지 및 사용 안 함' : 'Stop & Disable Built-in Sysmon Monitor' },
         { service: 'WaaSMedicSvc', startup: 'Manual', isStop: true, desc: lang === 'KO' ? '업데이트 복구(Medic) 대기 상태로 전환 및 중지' : 'Stop & Set Update Medic to Manual Standby' }
@@ -330,55 +354,46 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
     },
     {
       id: 'win26h1_silicon',
-      title: lang === 'KO' ? '⚡ Win 11 26H1 차세대 실리콘 & NPU 가속' : 'Win 11 26H1 Next-Gen Silicon & NPU Boost',
-      desc: lang === 'KO' ? 'Build 28000 Snapdragon X2, Nvidia N1, PhiSilo, ResourcePolicyServer, DirectStorage Ultra 최적화' : 'Optimizes Build 28000 Snapdragon X2, Nvidia N1, PhiSilo, NPU Governor & DirectStorage Ultra',
+      title: lang === 'KO' ? '⚡ Win 11 26H1 실리콘 · NPU · Dev Drive' : 'Win 11 26H1 Silicon, NPU & Dev Drive',
+      desc: lang === 'KO' ? 'Build 28000 NPU 거버너(ResourcePolicyServer), PhiSilo 온디바이스 SLM, ReFS Dev Drive 및 Windows Sudo 전용 구성' : 'Build 28000 NPU Governor, PhiSilo On-device SLM, ReFS Dev Drive & Windows Sudo (Isolated)',
+      roleHint: lang === 'KO' ? '선택 기능 · NPU/Dev Drive 환경만 [적용]' : 'Optional · Enable for NPU/Dev Drive Only',
+      roleTone: 'optional',
       icon: SYSTEM_ICONS.Cpu,
       color: 'from-fuchsia-500/20 to-purple-500/10 border-fuchsia-500/30 text-fuchsia-400',
       badgeColor: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/30',
       btnColor: 'bg-fuchsia-600 hover:bg-fuchsia-500',
       actions: [
         { service: 'ResourcePolicyServer', startup: 'Automatic', isStart: true, desc: lang === 'KO' ? 'NPU 및 온디바이스 AI 연산 리소스 거버너' : 'NPU & On-device AI Computing Resource Governor' },
-        { service: 'GameInput', startup: 'Automatic', isStart: true, desc: lang === 'KO' ? 'DirectStorage Ultra 및 초저지연 I/O 입력 엔진' : 'DirectStorage Ultra & Low-Latency I/O Input Engine' },
-        { service: 'StorSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? 'NVMe 스토리지 센스 및 초고속 I/O 최적화' : 'NVMe Storage Sense & Ultra-fast I/O Optimizer' },
-        { service: 'DispBrokerDesktopSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? '가변 주사율(VRR) 및 Auto-HDR 디스플레이 브로커' : 'Variable Refresh Rate (VRR) & Auto-HDR Broker' },
-        { service: 'AIHost', startup: 'Manual', isStart: false, desc: lang === 'KO' ? 'Windows AI 호스트 런타임 (온디맨드 대기)' : 'Windows AI Host Runtime (On-demand Standby)' },
         { service: 'PhiSilo', startup: 'Manual', isStart: false, desc: lang === 'KO' ? '온디바이스 SLM(소형 언어 모델) 격리 Silo' : 'On-Device SLM (Small Language Model) Silo' },
-        { service: 'DevDriveSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? 'ReFS Dev Drive 개발자 고속 파일시스템 필터' : 'ReFS Dev Drive High-Speed Filesystem Filter' }
+        { service: 'DevDriveSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? 'ReFS Dev Drive 개발자 고속 파일시스템 필터' : 'ReFS Dev Drive High-Speed Filesystem Filter' },
+        { service: 'SudoSvc', startup: 'Manual', isStart: false, desc: lang === 'KO' ? 'Windows 네이티브 Sudo 권한 승격 서비스' : 'Windows Native Sudo Elevation Service' }
       ],
       cmds: [
         'Set-Service -Name "ResourcePolicyServer" -StartupType Automatic -ErrorAction SilentlyContinue',
-        'Set-Service -Name "GameInput" -StartupType Automatic -ErrorAction SilentlyContinue',
-        'Set-Service -Name "StorSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
-        'Set-Service -Name "DispBrokerDesktopSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
-        'Set-Service -Name "AIHost" -StartupType Manual -ErrorAction SilentlyContinue',
         'Set-Service -Name "PhiSilo" -StartupType Manual -ErrorAction SilentlyContinue',
         'Set-Service -Name "DevDriveSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
-        'Start-Service -Name "ResourcePolicyServer" -ErrorAction SilentlyContinue',
-        'Start-Service -Name "GameInput" -ErrorAction SilentlyContinue'
+        'Set-Service -Name "SudoSvc" -StartupType Manual -ErrorAction SilentlyContinue',
+        'Start-Service -Name "ResourcePolicyServer" -ErrorAction SilentlyContinue'
       ],
       disableActions: [
-        { service: 'ResourcePolicyServer', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'NPU AI 리소스 거버너 중지 및 사용 안 함' : 'Stop & Disable NPU Resource Policy Governor' },
-        { service: 'GameInput', startup: 'Manual', isStop: true, desc: lang === 'KO' ? 'GameInput 서비스 중지 및 수동 전환' : 'Stop & Set GameInput to Manual' },
-        { service: 'StorSvc', startup: 'Manual', isStop: false, desc: lang === 'KO' ? '스토리지 서비스 수동 시작 유형으로 복원' : 'Revert Storage Service to Manual' },
-        { service: 'DispBrokerDesktopSvc', startup: 'Manual', isStop: false, desc: lang === 'KO' ? '디스플레이 브로커 수동 시작 유형으로 복원' : 'Revert Display Broker to Manual' },
-        { service: 'AIHost', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Windows AI 호스트 중지 및 사용 안 함' : 'Stop & Disable Windows AI Host Runtime' },
+        { service: 'ResourcePolicyServer', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'NPU 리소스 거버너 중지 및 사용 안 함' : 'Stop & Disable NPU Resource Policy Governor' },
         { service: 'PhiSilo', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'PhiSilo 온디바이스 SLM 중지 및 사용 안 함' : 'Stop & Disable PhiSilo SLM Container' },
-        { service: 'DevDriveSvc', startup: 'Manual', isStop: true, desc: lang === 'KO' ? 'Dev Drive 필터 서비스 중지 및 수동 전환' : 'Stop & Set Dev Drive Filter to Manual' }
+        { service: 'DevDriveSvc', startup: 'Manual', isStop: true, desc: lang === 'KO' ? 'Dev Drive 필터 서비스 중지 및 수동 전환' : 'Stop & Set Dev Drive Filter to Manual' },
+        { service: 'SudoSvc', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Windows Sudo 승격 서비스 중지 및 비활성화' : 'Stop & Disable Windows Sudo Service' }
       ],
       disableCmds: [
         'Set-Service -Name "ResourcePolicyServer" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "ResourcePolicyServer" -Force -ErrorAction SilentlyContinue',
-        'Set-Service -Name "GameInput" -StartupType Manual -ErrorAction SilentlyContinue; Stop-Service -Name "GameInput" -Force -ErrorAction SilentlyContinue',
-        'Set-Service -Name "StorSvc" -StartupType Manual -ErrorAction SilentlyContinue',
-        'Set-Service -Name "DispBrokerDesktopSvc" -StartupType Manual -ErrorAction SilentlyContinue',
-        'Set-Service -Name "AIHost" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "AIHost" -Force -ErrorAction SilentlyContinue',
         'Set-Service -Name "PhiSilo" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "PhiSilo" -Force -ErrorAction SilentlyContinue',
-        'Set-Service -Name "DevDriveSvc" -StartupType Manual -ErrorAction SilentlyContinue; Stop-Service -Name "DevDriveSvc" -Force -ErrorAction SilentlyContinue'
+        'Set-Service -Name "DevDriveSvc" -StartupType Manual -ErrorAction SilentlyContinue; Stop-Service -Name "DevDriveSvc" -Force -ErrorAction SilentlyContinue',
+        'Set-Service -Name "SudoSvc" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "SudoSvc" -Force -ErrorAction SilentlyContinue'
       ]
     },
     {
       id: 'gaming_boost',
-      title: lang === 'KO' ? 'Win 11 게이밍 & DirectStorage 가속' : 'Win 11 Gaming & DirectStorage Boost',
-      desc: lang === 'KO' ? 'GameInput, DirectStorage 가속 활성화 및 지연 유발 백그라운드 프로세스 최적화' : 'Optimizes GameInput, DirectStorage and tunes background latency',
+      title: lang === 'KO' ? 'Win 11 게이밍 · DirectStorage · Xbox' : 'Win 11 Gaming, DirectStorage & Xbox',
+      desc: lang === 'KO' ? 'GameInput 초저지연 입력, DirectStorage(StorSvc), VRR/Auto-HDR 디스플레이 브로커 및 Xbox Live 전용 가속' : 'Low-Latency GameInput, DirectStorage (StorSvc), VRR/Auto-HDR Display Broker & Xbox Live (Isolated)',
+      roleHint: lang === 'KO' ? '게이밍 전용 · 사무용 PC는 [해제] 권장' : 'Gaming Only · Disable for Office PC',
+      roleTone: 'optional',
       icon: SYSTEM_ICONS.Zap,
       color: 'from-amber-500/20 to-orange-500/10 border-amber-500/30 text-amber-400',
       badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
@@ -386,30 +401,44 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       actions: [
         { service: 'GameInput', startup: 'Automatic', isStart: true, desc: lang === 'KO' ? '게임패드/컨트롤러 초저지연 입력 및 DirectStorage' : 'Low-Latency Gamepad Input & DirectStorage Engine' },
         { service: 'StorSvc', startup: 'Automatic', isStart: true, desc: lang === 'KO' ? 'NVMe 게임 로딩 가속 및 스토리지 I/O 큐 최적화' : 'NVMe Game Loading Boost & Storage I/O Queue' },
-        { service: 'DispBrokerDesktopSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? '가변 주사율(VRR) & Auto-HDR 디스플레이 브로커' : 'Variable Refresh Rate (VRR) & Auto-HDR Compositor' }
+        { service: 'DispBrokerDesktopSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? '가변 주사율(VRR) & Auto-HDR 디스플레이 브로커' : 'Variable Refresh Rate (VRR) & Auto-HDR Compositor' },
+        { service: 'XblAuthManager', startup: 'Manual', isStart: false, desc: lang === 'KO' ? 'Xbox Live 게임 인증 관리자 (실행 시 온디맨드)' : 'Xbox Live Auth Manager (On-demand)' },
+        { service: 'XblGameSave', startup: 'Manual', isStart: false, desc: lang === 'KO' ? 'Xbox 클라우드 세이브 동기화 서비스' : 'Xbox Live Cloud Game Save Sync' },
+        { service: 'XboxNetApiSvc', startup: 'Manual', isStart: false, desc: lang === 'KO' ? 'Xbox Live 멀티플레이어 네트워크 세션' : 'Xbox Live Multiplayer Networking Service' }
       ],
       cmds: [
         'Set-Service -Name "GameInput" -StartupType Automatic -ErrorAction SilentlyContinue',
         'Set-Service -Name "StorSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
         'Set-Service -Name "DispBrokerDesktopSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
+        'Set-Service -Name "XblAuthManager" -StartupType Manual -ErrorAction SilentlyContinue',
+        'Set-Service -Name "XblGameSave" -StartupType Manual -ErrorAction SilentlyContinue',
+        'Set-Service -Name "XboxNetApiSvc" -StartupType Manual -ErrorAction SilentlyContinue',
         'Start-Service -Name "GameInput" -ErrorAction SilentlyContinue',
         'Start-Service -Name "StorSvc" -ErrorAction SilentlyContinue'
       ],
       disableActions: [
         { service: 'GameInput', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'GameInput 서비스 중지 및 사용 안 함' : 'Stop & Disable GameInput Service' },
         { service: 'StorSvc', startup: 'Manual', isStop: false, desc: lang === 'KO' ? '스토리지 서비스 수동 모드로 복원' : 'Revert Storage Service to Manual' },
-        { service: 'DispBrokerDesktopSvc', startup: 'Manual', isStop: false, desc: lang === 'KO' ? '디스플레이 브로커 수동 모드로 복원' : 'Revert Display Broker to Manual' }
+        { service: 'DispBrokerDesktopSvc', startup: 'Manual', isStop: false, desc: lang === 'KO' ? '디스플레이 브로커 수동 모드로 복원' : 'Revert Display Broker to Manual' },
+        { service: 'XblAuthManager', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Xbox 인증 서비스 중지 및 비활성화' : 'Stop & Disable Xbox Auth Manager' },
+        { service: 'XblGameSave', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Xbox 세이브 동기화 중지 및 비활성화' : 'Stop & Disable Xbox Game Save' },
+        { service: 'XboxNetApiSvc', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Xbox Live 네트워킹 중지 및 비활성화' : 'Stop & Disable Xbox Live Networking' }
       ],
       disableCmds: [
         'Set-Service -Name "GameInput" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "GameInput" -Force -ErrorAction SilentlyContinue',
         'Set-Service -Name "StorSvc" -StartupType Manual -ErrorAction SilentlyContinue',
-        'Set-Service -Name "DispBrokerDesktopSvc" -StartupType Manual -ErrorAction SilentlyContinue'
+        'Set-Service -Name "DispBrokerDesktopSvc" -StartupType Manual -ErrorAction SilentlyContinue',
+        'Set-Service -Name "XblAuthManager" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "XblAuthManager" -Force -ErrorAction SilentlyContinue',
+        'Set-Service -Name "XblGameSave" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "XblGameSave" -Force -ErrorAction SilentlyContinue',
+        'Set-Service -Name "XboxNetApiSvc" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "XboxNetApiSvc" -Force -ErrorAction SilentlyContinue'
       ]
     },
     {
       id: 'ai_copilot',
-      title: lang === 'KO' ? 'Win 11 AI & 코파일럿 엔진 최적화' : 'Win 11 AI & Copilot Engine Optimizer',
-      desc: lang === 'KO' ? 'Copilot, Recall, ResourcePolicyServer NPU 거버너 서비스 정상화 및 부하 관리' : 'Normalizes Copilot, Recall, ResourcePolicyServer NPU Governor services',
+      title: lang === 'KO' ? 'Win 11 Copilot · Recall · AI 런타임' : 'Win 11 Copilot, Recall & AI Runtime',
+      desc: lang === 'KO' ? 'CopilotSvc, Recall 시맨틱 스냅샷 및 Windows AI Host 런타임 전용 부하 제어 (원클릭 활성·완전 차단)' : 'Dedicated CopilotSvc, Recall Snapshot & Windows AI Host Runtime Control (Isolated)',
+      roleHint: lang === 'KO' ? '경량화 권장 · AI 미사용 시 [해제]' : 'Debloat Tip · Disable if AI Unused',
+      roleTone: 'debloat',
       icon: SYSTEM_ICONS.Cpu,
       color: 'from-indigo-500/20 to-cyan-500/10 border-indigo-500/30 text-indigo-400',
       badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
@@ -417,25 +446,21 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       actions: [
         { service: 'CopilotSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? 'Windows Copilot AI 보조 엔진' : 'Windows Copilot AI Assistant Engine' },
         { service: 'RecallSvc', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? 'Recall 시맨틱 AI 활동 검색 & 스냅샷 서비스' : 'Recall Semantic AI Activity Search & Snapshot' },
-        { service: 'ResourcePolicyServer', startup: 'Automatic', isStart: false, desc: lang === 'KO' ? 'NPU 자원 스케줄링 및 AI 전력 거버너' : 'NPU Resource Scheduling & AI Power Governor' },
-        { service: 'AIHost', startup: 'Manual', isStart: false, desc: lang === 'KO' ? 'Windows AI 호스트 백그라운드 프로세스' : 'Windows AI Host Background Runtime' }
+        { service: 'AIHost', startup: 'Manual', isStart: false, desc: lang === 'KO' ? 'Windows AI 호스트 백그라운드 런타임 (온디맨드)' : 'Windows AI Host Background Runtime (On-demand)' }
       ],
       cmds: [
         'Set-Service -Name "CopilotSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
         'Set-Service -Name "RecallSvc" -StartupType Automatic -ErrorAction SilentlyContinue',
-        'Set-Service -Name "ResourcePolicyServer" -StartupType Automatic -ErrorAction SilentlyContinue',
         'Set-Service -Name "AIHost" -StartupType Manual -ErrorAction SilentlyContinue'
       ],
       disableActions: [
         { service: 'CopilotSvc', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Windows Copilot 서비스 중지 및 비활성화' : 'Stop & Disable Windows Copilot Service' },
         { service: 'RecallSvc', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Recall 스냅샷/시맨틱 검색 중지 및 비활성화' : 'Stop & Disable Windows Recall Service' },
-        { service: 'ResourcePolicyServer', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'AI 리소스 NPU 거버너 중지 및 비활성화' : 'Stop & Disable AI Resource Policy Server' },
         { service: 'AIHost', startup: 'Disabled', isStop: true, desc: lang === 'KO' ? 'Windows AI 호스트 런타임 중지 및 비활성화' : 'Stop & Disable Windows AI Host Runtime' }
       ],
       disableCmds: [
         'Set-Service -Name "CopilotSvc" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "CopilotSvc" -Force -ErrorAction SilentlyContinue',
         'Set-Service -Name "RecallSvc" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "RecallSvc" -Force -ErrorAction SilentlyContinue',
-        'Set-Service -Name "ResourcePolicyServer" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "ResourcePolicyServer" -Force -ErrorAction SilentlyContinue',
         'Set-Service -Name "AIHost" -StartupType Disabled -ErrorAction SilentlyContinue; Stop-Service -Name "AIHost" -Force -ErrorAction SilentlyContinue'
       ]
     },
@@ -443,6 +468,8 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       id: 'phone_link',
       title: lang === 'KO' ? 'Win 11 모바일 연동 & 클립보드 복구' : 'Phone Link & Cloud Clipboard Restore',
       desc: lang === 'KO' ? 'Phone Link, 클라우드 클립보드(Win+V), 주변 공유(CDPUserSvc), 설정 백업 정상 복구' : 'Restores Phone Link, Cloud Clipboard (Win+V), Nearby Sharing & Settings Backup',
+      roleHint: lang === 'KO' ? '경량화 권장 · 연동 미사용 시 [해제]' : 'Debloat Tip · Disable if Sync Unused',
+      roleTone: 'debloat',
       icon: SYSTEM_ICONS.Globe,
       color: 'from-blue-500/20 to-sky-500/10 border-blue-500/30 text-blue-400',
       badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
@@ -484,6 +511,8 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       id: 'security_shield',
       title: lang === 'KO' ? 'Win 11 보안 코어 & Defender 26H2' : 'Win 11 Security Shield & Defender 26H2',
       desc: lang === 'KO' ? 'Defender, MDCoreSvc, SmartScreen, 웹 위협 방어, Passkey Vault 핵심 보안 일괄 활성화' : 'Enables Defender, MDCoreSvc, SmartScreen, Web Threat Defense & Passkey Vault',
+      roleHint: lang === 'KO' ? '보안 필수 · 실시간 방어 [적용] 권장' : 'Security Core · Keep Enabled',
+      roleTone: 'essential',
       icon: SYSTEM_ICONS.Shield,
       color: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/30 text-emerald-400',
       badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
@@ -527,9 +556,44 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
         'Set-Service -Name "VaultSvc" -StartupType Manual -ErrorAction SilentlyContinue'
       ]
     }
-  ];
+  ], [lang]);
 
-  const getPresetStatus = (preset: (typeof win11Presets)[number]) => {
+  // Verify cross-preset uniqueness at runtime so zero services ever collide between preset cards
+  const presetOverlapSummary = useMemo(() => {
+    const ownerMap = new Map<string, string[]>();
+    for (const preset of win11Presets) {
+      for (const act of preset.actions) {
+        const key = act.service.toLowerCase();
+        const list = ownerMap.get(key) || [];
+        list.push(preset.id);
+        ownerMap.set(key, list);
+      }
+    }
+    const overlappingKeys: string[] = [];
+    ownerMap.forEach((owners, key) => {
+      if (owners.length > 1) overlappingKeys.push(key);
+    });
+    return {
+      totalUniqueServices: ownerMap.size,
+      overlapCount: overlappingKeys.length,
+      overlappingKeys
+    };
+  }, [win11Presets]);
+
+  type PresetEvalState = 'optimized' | 'aligned' | 'disabled' | 'partial' | 'unavailable' | 'idle';
+
+  interface PresetEvaluation {
+    state: PresetEvalState;
+    presentApplyCount: number;
+    appliedCount: number;
+    totalActionCount: number;
+    missingBuildCount: number;
+    presentDisableCount: number;
+    disabledCount: number;
+    explicitMode?: 'applied' | 'disabled';
+  }
+
+  const getPresetStatus = (preset: (typeof win11Presets)[number]): PresetEvaluation => {
     let presentApplyCount = 0;
     let appliedCount = 0;
     let presentDisableCount = 0;
@@ -563,21 +627,45 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       }
     }
 
-    if (presentApplyCount > 0 && appliedCount === presentApplyCount) return 'applied';
-    if (presentDisableCount > 0 && disabledCount === presentDisableCount) return 'disabled';
-    if (appliedCount > 0) return 'partial';
-    return 'idle';
+    const totalActionCount = preset.actions.length;
+    const missingBuildCount = Math.max(0, totalActionCount - presentApplyCount);
+    const explicitMode = explicitPresetModes[preset.id];
+
+    let state: PresetEvalState = 'idle';
+    if (presentApplyCount === 0) {
+      state = 'unavailable';
+    } else if (appliedCount === presentApplyCount) {
+      // Distinguish explicit preset optimization from coincidental OS baseline alignment
+      state = explicitMode === 'applied' ? 'optimized' : 'aligned';
+    } else if (presentDisableCount > 0 && disabledCount === presentDisableCount) {
+      state = 'disabled';
+    } else if (appliedCount > 0) {
+      state = 'partial';
+    } else {
+      state = 'idle';
+    }
+
+    return {
+      state,
+      presentApplyCount,
+      appliedCount,
+      totalActionCount,
+      missingBuildCount,
+      presentDisableCount,
+      disabledCount,
+      explicitMode
+    };
   };
 
   const handlePresetAction = async (preset: (typeof win11Presets)[number], mode: 'apply' | 'disable') => {
     const confirmMsg =
       mode === 'apply'
         ? lang === 'KO'
-          ? `[${preset.title}] 프리셋을 적용하시겠습니까? (${preset.actions.length}개 서비스 최적화)`
-          : `Apply [${preset.title}] preset? (${preset.actions.length} services)`
+          ? `[${preset.title}] 기능을 활성화(적용)하시겠습니까?\n(전용 ${preset.actions.length}개 서비스 켜기 · 사용하지 않는 기능군이라면 [해제]하는 것이 시스템 경량화에 유리합니다)`
+          : `Enable feature preset [${preset.title}]?\n(${preset.actions.length} dedicated services · Note: disabling unused feature presets saves resources)`
         : lang === 'KO'
-          ? `[${preset.title}] 프리셋을 해제(비활성화/기본 복원)하시겠습니까? (${preset.disableActions.length}개 서비스 중지·복원)`
-          : `Disable / revert [${preset.title}] preset? (${preset.disableActions.length} services)`;
+          ? `[${preset.title}] 기능을 중지·경량화(해제)하시겠습니까? (${preset.disableActions.length}개 서비스 중지/비활성)`
+          : `Disable / debloat [${preset.title}] preset? (${preset.disableActions.length} services)`;
 
     if (!(await WinpeDialog.confirm(confirmMsg))) return;
 
@@ -587,6 +675,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
       const actionLabel = `${mode === 'apply' ? 'Apply' : 'Disable'} Preset: ${preset.title}`;
       const res = await runSystemAction('smart-service-recovery', { cmds }, actionLabel, false, true);
       if (res.success) {
+        updateExplicitPresetMode(preset.id, mode === 'apply' ? 'applied' : 'disabled');
         await fetchServices();
       } else {
         await WinpeDialog.alert(
@@ -660,6 +749,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
               if (await WinpeDialog.confirm(t.confirmFull)) {
                 const res = await runSystemAction('smart-service-recovery', { cmds: smartCmds }, "Smart Service Recovery", false, true);
                 if (res.success) {
+                  updateExplicitPresetMode('ALL_RESET');
                   await fetchServices();
                 } else {
                   await WinpeDialog.alert(
@@ -701,6 +791,7 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                       if (await WinpeDialog.confirm(t.confirmFull)) {
                         const res = await runSystemAction('apply-edition-profile', { cmds: p.cmds }, `Apply ${p.label} Profile`, false, true);
                         if (res.success) {
+                          updateExplicitPresetMode('ALL_RESET');
                           await fetchServices();
                         } else {
                           await WinpeDialog.alert(
@@ -727,38 +818,131 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
 
       {/* Windows 11 23H2 ~ 26H2 Smart Presets */}
       <div className="bg-slate-900/40 border border-white/5 rounded-3xl p-8 shadow-2xl">
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-4">
           <div>
             <h3 className="text-[11px] font-black text-emerald-400 uppercase italic tracking-widest leading-none mb-1">
-              {lang === 'KO' ? 'Windows 11 23H2 ~ 26H2 스마트 서비스 프리셋' : 'Windows 11 23H2 – 26H2 Smart Service Presets'}
+              {lang === 'KO' ? 'Windows 11 23H2 ~ 26H2 스마트 기능별 서비스 프로필' : 'Windows 11 23H2 – 26H2 Feature Service Profiles'}
             </h3>
             <p className="text-[10px] text-slate-500 uppercase font-bold tracking-widest">
-              {lang === 'KO' ? '26H2 (Build 26300) · 26H1 실리콘/NPU · MIDI 2.0/Sysmon · DirectStorage · 모바일 연동 및 보안 코어 원클릭 최적화' : 'One-click Optimization for 26H2 (Build 26300), 26H1 Silicon/NPU, MIDI 2.0/Sysmon, DirectStorage & Security'}
+              {lang === 'KO'
+                ? `프리셋별 전용 서비스 독립 분리 (중복 ${presetOverlapSummary.overlapCount}건 · 총 ${presetOverlapSummary.totalUniqueServices}개 고유 서비스) · 기능별 ON/OFF 제어`
+                : `Isolated per-preset ownership (${presetOverlapSummary.overlapCount} overlaps · ${presetOverlapSummary.totalUniqueServices} unique services)`}
             </p>
           </div>
-          <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] font-mono font-bold rounded-lg uppercase tracking-wider shrink-0">
-            WIN 11 26H2 READY
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <span className="px-2.5 py-1 bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-[9px] font-mono font-bold rounded-lg uppercase tracking-wider">
+              {lang === 'KO' ? `중복 ${presetOverlapSummary.overlapCount}건 · 독립` : `${presetOverlapSummary.overlapCount} OVERLAPS`}
+            </span>
+            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] font-mono font-bold rounded-lg uppercase tracking-wider">
+              WIN 11 26H2 READY
+            </span>
+          </div>
+        </div>
+
+        {/* Clear Misconception Prevention Banner */}
+        <div className="mb-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+          <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-300 shrink-0 mt-0.5">
+            <SYSTEM_ICONS.Shield className="w-4 h-4" />
+          </div>
+          <div className="text-[10.5px] leading-relaxed text-amber-100/90">
+            <strong className="text-amber-300 font-black">
+              {lang === 'KO'
+                ? '주의: 6개 프리셋을 전부 [적용]하는 것이 윈도우 최적화가 아닙니다.'
+                : 'Note: Enabling all 6 presets is NOT performance optimization.'}
+            </strong>{' '}
+            {lang === 'KO'
+              ? '아래 카드는 각 기능군을 켜고([적용]) 끄는([해제]) 선택 스위치입니다. 보안 코어 등 필요한 기능만 [적용]으로 유지하고, 사용하지 않는 기능(Copilot/Recall AI, 모바일 연동, Xbox 등)은 오히려 [해제]해야 메모리·백그라운드 부하가 줄어듭니다.'
+              : 'Each card is an independent ON/OFF profile. Keep only essential Security/Platform features enabled and click [Disable] on unused feature groups (such as Copilot/Recall AI, Phone Link, or Xbox) to minimize background overhead.'}
+          </div>
+        </div>
+
+        {/* Status Meaning Legend */}
+        <div className="flex flex-wrap items-center gap-2 mb-5 px-3.5 py-2.5 rounded-2xl bg-slate-950/50 border border-white/5 text-[9px] font-mono">
+          <span className="text-slate-400 font-bold uppercase mr-1">
+            {lang === 'KO' ? '상태 판별 기준:' : 'Status Legend:'}
+          </span>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+            {lang === 'KO' ? '기능 활성' : 'ENABLED'}
+          </span>
+          <span className="text-slate-500">
+            {lang === 'KO' ? '= 프리셋으로 해당 기능군 활성화' : '= Feature enabled via preset'}
+          </span>
+          <span className="text-slate-700">|</span>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">
+            {lang === 'KO' ? '기본 활성' : 'DEFAULT ON'}
+          </span>
+          <span className="text-slate-500">
+            {lang === 'KO' ? '= OS 기본값이 이미 활성 상태' : '= Already enabled by OS defaults'}
+          </span>
+          <span className="text-slate-700">|</span>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">
+            {lang === 'KO' ? '일부 활성' : 'PARTIAL'}
+          </span>
+          <span className="text-slate-700">|</span>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold">
+            {lang === 'KO' ? '해제·경량' : 'DISABLED'}
+          </span>
+          <span className="text-slate-500">
+            {lang === 'KO' ? '= 미사용 기능 중지·리소스 절약' : '= Stopped/disabled to save resources'}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {win11Presets.map((preset, pIdx) => {
             const Icon = preset.icon;
-            const presetStatus = getPresetStatus(preset);
+            const evalInfo = getPresetStatus(preset);
+            const presetStatus = evalInfo.state;
             const isApplyingThis = busyPresetId === `${preset.id}:apply`;
             const isDisablingThis = busyPresetId === `${preset.id}:disable`;
+
+            const badgeLabel = (() => {
+              if (presetStatus === 'optimized') {
+                return lang === 'KO'
+                  ? `기능 활성 ${evalInfo.appliedCount}/${evalInfo.presentApplyCount}`
+                  : `ENABLED ${evalInfo.appliedCount}/${evalInfo.presentApplyCount}`;
+              }
+              if (presetStatus === 'aligned') {
+                return lang === 'KO'
+                  ? `기본 활성 ${evalInfo.appliedCount}/${evalInfo.presentApplyCount}`
+                  : `DEFAULT ON ${evalInfo.appliedCount}/${evalInfo.presentApplyCount}`;
+              }
+              if (presetStatus === 'disabled') {
+                return lang === 'KO' ? '해제·경량' : 'DISABLED';
+              }
+              if (presetStatus === 'partial') {
+                return lang === 'KO'
+                  ? `일부 활성 ${evalInfo.appliedCount}/${evalInfo.presentApplyCount}`
+                  : `PARTIAL ${evalInfo.appliedCount}/${evalInfo.presentApplyCount}`;
+              }
+              if (presetStatus === 'unavailable') {
+                return lang === 'KO' ? `미지원 0/${evalInfo.totalActionCount}` : `N/A 0/${evalInfo.totalActionCount}`;
+              }
+              return lang === 'KO' ? '대기' : 'READY';
+            })();
+
+            const badgeClass =
+              presetStatus === 'optimized'
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                : presetStatus === 'aligned'
+                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
+                  : presetStatus === 'disabled'
+                    ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                    : presetStatus === 'partial'
+                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                      : 'bg-slate-800/80 text-slate-400 border-white/10';
             
             // Format tooltip text for native browser tooltip
             const tooltipContent = [
-              `[${preset.title}]`,
+              `[${preset.title}] (${badgeLabel})`,
+              `※ ${preset.roleHint}`,
               preset.desc,
               '',
-              lang === 'KO' ? '■ 적용 시 서비스 목록:' : '■ Apply Target Services:',
+              lang === 'KO' ? '■ 적용(기능 켜기) 시 전용 서비스 목록:' : '■ Apply (Enable Feature) Services:',
               ...preset.actions.map((act, idx) => 
                 ` ${idx + 1}. ${act.service} ➔ [${act.startup}${act.isStart ? ' + 즉시 시작' : ''}] : ${act.desc}`
               ),
               '',
-              lang === 'KO' ? '■ 해제 시 서비스 목록:' : '■ Disable/Revert Target Services:',
+              lang === 'KO' ? '■ 해제(중지·경량화) 시 서비스 목록:' : '■ Disable (Save Resources) Services:',
               ...preset.disableActions.map((act, idx) =>
                 ` ${idx + 1}. ${act.service} ➔ [${act.startup}${act.isStop ? ' + 중지' : ''}] : ${act.desc}`
               )
@@ -771,37 +955,51 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 ? 'lg:right-0 lg:left-auto lg:translate-x-0 lg:origin-bottom-right' 
                 : 'lg:left-1/2 lg:-translate-x-1/2 lg:origin-bottom';
 
+            const roleChipClass =
+              preset.roleTone === 'essential'
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                : preset.roleTone === 'debloat'
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                  : 'bg-slate-800/70 text-slate-300 border-white/10';
+
             return (
               <div 
                 key={preset.id}
                 title={tooltipContent}
-                className={`group relative p-4 bg-gradient-to-br ${preset.color} border rounded-2xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] shadow-xl min-h-[124px]`}
+                className={`group relative p-4 bg-gradient-to-br ${preset.color} border rounded-2xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] shadow-xl min-h-[154px]`}
               >
                 {/* Title + Live Status Badge */}
-                <div className="flex items-start justify-between gap-2 mb-3">
+                <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex items-start gap-2.5 min-w-0">
                     <div className="p-2 bg-white/10 rounded-xl shrink-0 mt-0.5">
                       <Icon className="w-4 h-4 text-white" />
                     </div>
                     <h4 className="text-[11px] font-black text-white leading-snug">{preset.title}</h4>
                   </div>
-                  <span className={`px-1.5 py-0.5 rounded-md text-[8px] font-mono font-black uppercase border shrink-0 ${
-                    presetStatus === 'applied'
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                      : presetStatus === 'disabled'
-                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                        : presetStatus === 'partial'
-                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                          : 'bg-slate-800/80 text-slate-400 border-white/10'
-                  }`}>
-                    {presetStatus === 'applied'
-                      ? (lang === 'KO' ? '적용됨' : 'ACTIVE')
-                      : presetStatus === 'disabled'
-                        ? (lang === 'KO' ? '해제됨' : 'OFF')
-                        : presetStatus === 'partial'
-                          ? (lang === 'KO' ? '부분 적용' : 'PARTIAL')
-                          : (lang === 'KO' ? '대기' : 'READY')}
+                  <span className={`px-1.5 py-0.5 rounded-md text-[8px] font-mono font-black uppercase border shrink-0 ${badgeClass}`}>
+                    {badgeLabel}
                   </span>
+                </div>
+
+                {/* Usage Guidance Pill */}
+                <div className="mb-2">
+                  <span className={`inline-block px-2 py-0.5 rounded-md text-[8.5px] font-bold border ${roleChipClass}`}>
+                    {preset.roleHint}
+                  </span>
+                </div>
+
+                {/* Live Dedicated Service Telemetry Line */}
+                <div className="flex items-center justify-between text-[9px] font-mono text-slate-300/80 mb-2 px-0.5">
+                  <span>
+                    {lang === 'KO'
+                      ? `전용 ${evalInfo.totalActionCount}개 중 ${evalInfo.appliedCount}개 활성 기준`
+                      : `${evalInfo.appliedCount}/${evalInfo.presentApplyCount} isolated active`}
+                  </span>
+                  {evalInfo.missingBuildCount > 0 && (
+                    <span className="text-amber-300/90">
+                      {lang === 'KO' ? `상위 빌드 ${evalInfo.missingBuildCount}개 제외` : `${evalInfo.missingBuildCount} newer-build`}
+                    </span>
+                  )}
                 </div>
 
                 {/* Floating Rich Tooltip on Hover */}
@@ -829,41 +1027,57 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     </p>
                   </div>
 
-                  {/* Executed Services List */}
+                  {/* Executed Services List with Live Match State */}
                   <div className="flex items-center justify-between mb-1.5 px-0.5">
                     <span className="text-[8px] font-mono font-bold text-slate-400 uppercase tracking-wider">
-                      {lang === 'KO' ? '적용 / 해제 대상 서비스' : 'Apply / Disable Target Services'}
+                      {lang === 'KO' ? '전용 대상 서비스 (실시간)' : 'Dedicated Services (Live)'}
                     </span>
                     <span className="text-[8px] font-mono text-indigo-300">
-                      {lang === 'KO' ? '시작 모드 & 동작' : 'Startup & Action'}
+                      {lang === 'KO' ? '현재 ➔ 목표' : 'Now ➔ Target'}
                     </span>
                   </div>
 
                   <div className="space-y-1.5 max-h-48 overflow-y-auto custom-scrollbar pr-1">
-                    {preset.actions.map((act) => (
-                      <div key={act.service} className="p-1.5 bg-slate-900/90 border border-white/5 rounded-lg text-left">
-                        <div className="flex items-center justify-between gap-1 mb-0.5">
-                          <span className="text-[9px] font-mono font-black text-indigo-300">{act.service}</span>
-                          <div className="flex items-center gap-1">
-                            <span className={`text-[7px] font-mono px-1 py-0.2 rounded font-bold uppercase ${
-                              act.startup.includes('Auto') ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'
-                            }`}>
-                              {act.startup}
-                            </span>
-                            {act.isStart && (
-                              <span className="text-[7px] font-mono px-1 py-0.2 rounded font-bold bg-cyan-500/20 text-cyan-300 uppercase">
-                                START
+                    {preset.actions.map((act) => {
+                      const liveSvc = services.find((s) => s.Name.toLowerCase() === act.service.toLowerCase());
+                      const liveSt = liveSvc ? String(liveSvc.StartType || '') : '';
+                      const liveRun = liveSvc ? (liveSvc.Status === 4 || String(liveSvc.Status || '').toLowerCase() === 'running') : false;
+                      const isMatched = Boolean(
+                        liveSvc &&
+                        ((act.startup === 'Automatic' && liveSt.toLowerCase().includes('auto')) ||
+                          (act.startup === 'Manual' && (liveSt.toLowerCase().includes('manual') || liveSt.toLowerCase().includes('demand')))) &&
+                        (!act.isStart || liveRun)
+                      );
+                      return (
+                        <div key={act.service} className="p-1.5 bg-slate-900/90 border border-white/5 rounded-lg text-left">
+                          <div className="flex items-center justify-between gap-1 mb-0.5">
+                            <span className="text-[9px] font-mono font-black text-indigo-300">{act.service}</span>
+                            <div className="flex items-center gap-1">
+                              <span className={`text-[7px] font-mono px-1 py-0.2 rounded font-bold uppercase ${
+                                !liveSvc
+                                  ? 'bg-slate-700/60 text-slate-400'
+                                  : isMatched
+                                    ? 'bg-emerald-500/20 text-emerald-300'
+                                    : 'bg-amber-500/20 text-amber-300'
+                              }`}>
+                                {!liveSvc ? 'N/A' : `${liveSt}${liveRun ? '·Run' : ''}`}
                               </span>
-                            )}
+                              <span className="text-[7px] text-slate-500">➔</span>
+                              <span className={`text-[7px] font-mono px-1 py-0.2 rounded font-bold uppercase ${
+                                act.startup.includes('Auto') ? 'bg-cyan-500/20 text-cyan-300' : 'bg-indigo-500/20 text-indigo-300'
+                              }`}>
+                                {act.startup}{act.isStart ? '+Run' : ''}
+                              </span>
+                            </div>
                           </div>
+                          <p className="text-[8px] text-slate-400 leading-tight">{act.desc}</p>
                         </div>
-                        <p className="text-[8px] text-slate-400 leading-tight">{act.desc}</p>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
 
                   <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[8px] text-slate-500 font-mono">
-                    <span>💡 {lang === 'KO' ? '원클릭 적용 / 해제 지원' : 'One-click Apply / Disable'}</span>
+                    <span>💡 {lang === 'KO' ? '중복 없는 독립 프리셋' : 'Non-overlapping Preset'}</span>
                     <span 
                       className="text-indigo-400 hover:text-indigo-300 underline cursor-pointer" 
                       onClick={(e) => {
@@ -894,25 +1108,26 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                     type="button"
                     disabled={isExecuting}
                     onClick={() => handlePresetAction(preset, 'apply')}
+                    title={lang === 'KO' ? '이 프리셋의 기능 서비스를 활성화(켜기)합니다.' : 'Enable services in this feature preset.'}
                     className={`flex-1 py-2.5 ${preset.btnColor} text-white text-[10px] font-black uppercase rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1`}
                   >
                     {isApplyingThis ? (
                       <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     ) : (
-                      <span>{t.apply}</span>
+                      <span>{presetStatus === 'optimized' ? (lang === 'KO' ? '재적용' : 'Re-enable') : (lang === 'KO' ? '기능 켜기' : 'Enable')}</span>
                     )}
                   </button>
                   <button
                     type="button"
                     disabled={isExecuting}
                     onClick={() => handlePresetAction(preset, 'disable')}
-                    title={lang === 'KO' ? '이 프리셋의 선택 서비스를 중지하거나 기본/비활성 상태로 해제합니다.' : 'Stop and revert/disable services in this preset.'}
+                    title={lang === 'KO' ? '미사용 시 백그라운드 리소스 절약을 위해 이 프리셋 서비스를 중지·비활성화합니다.' : 'Stop and disable unused services in this preset to save resources.'}
                     className="px-3.5 py-2.5 bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/30 text-[10px] font-black uppercase rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center shrink-0"
                   >
                     {isDisablingThis ? (
                       <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     ) : (
-                      <span>{lang === 'KO' ? '해제' : 'Disable'}</span>
+                      <span>{lang === 'KO' ? '해제(경량)' : 'Disable'}</span>
                     )}
                   </button>
                 </div>
@@ -934,6 +1149,9 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                 <div>
                   <h3 className="text-sm font-black text-white uppercase tracking-wider">{inspectingPreset.title}</h3>
                   <p className="text-[10px] text-slate-400 mt-0.5">{inspectingPreset.desc}</p>
+                  {inspectingPreset.roleHint && (
+                    <p className="text-[10px] text-amber-300/90 font-bold mt-1">※ {inspectingPreset.roleHint}</p>
+                  )}
                 </div>
               </div>
               <button
@@ -983,42 +1201,53 @@ const ServicesTab: React.FC<ServicesTabProps> = ({ lang, runSystemAction, editio
                       }`}>
                         <SYSTEM_ICONS.Check className="w-3.5 h-3.5" />
                         {inspectMode === 'apply'
-                          ? (lang === 'KO' ? '적용 시 실행 대상 서비스 목록' : 'Services Applied by Preset')
-                          : (lang === 'KO' ? '해제 시 중지·비활성 대상 서비스 목록' : 'Services Disabled/Reverted by Preset')} ({activeActions.length})
+                          ? (lang === 'KO' ? '적용 시 실행 대상 서비스 목록 (현재 상태 비교)' : 'Services Applied by Preset (Live Comparison)')
+                          : (lang === 'KO' ? '해제 시 중지·비활성 대상 서비스 목록 (현재 상태 비교)' : 'Services Disabled/Reverted by Preset (Live Comparison)')} ({activeActions.length})
                       </h4>
                       <div className="grid grid-cols-1 gap-2">
-                        {activeActions.map((act: any, idx: number) => (
-                          <div key={act.service} className="p-3 bg-slate-800/60 border border-white/5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div className="flex items-start gap-2.5">
-                              <span className="text-[9px] font-mono text-slate-500 mt-0.5">{idx + 1}.</span>
-                              <div>
-                                <div className="flex items-center gap-2">
-                                  <span className="text-[11px] font-mono font-black text-indigo-300">{act.service}</span>
-                                  <span className={`text-[8px] font-mono px-1.5 py-0.5 rounded font-bold uppercase ${
-                                    act.startup.includes('Auto')
-                                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                                      : act.startup.includes('Disabled')
-                                        ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                                        : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                                  }`}>
-                                    {act.startup}
-                                  </span>
-                                  {act.isStart && (
-                                    <span className="text-[8px] font-mono px-1.5 py-0.5 rounded font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 uppercase">
-                                      START
+                        {activeActions.map((act: any, idx: number) => {
+                          const liveSvc = services.find((s) => s.Name.toLowerCase() === act.service.toLowerCase());
+                          const liveSt = liveSvc ? String(liveSvc.StartType || '') : '';
+                          const liveRun = liveSvc ? (liveSvc.Status === 4 || String(liveSvc.Status || '').toLowerCase() === 'running') : false;
+                          return (
+                            <div key={act.service} className="p-3 bg-slate-800/60 border border-white/5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="flex items-start gap-2.5">
+                                <span className="text-[9px] font-mono text-slate-500 mt-0.5">{idx + 1}.</span>
+                                <div>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="text-[11px] font-mono font-black text-indigo-300">{act.service}</span>
+                                    <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-slate-950/70 text-slate-300 border border-white/10">
+                                      {liveSvc
+                                        ? `${lang === 'KO' ? '현재' : 'Now'}: ${liveSt} (${liveRun ? 'Running' : 'Stopped'})`
+                                        : (lang === 'KO' ? '현재 OS 미설치' : 'Not on OS')}
                                     </span>
-                                  )}
-                                  {act.isStop && (
-                                    <span className="text-[8px] font-mono px-1.5 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase">
-                                      STOP
+                                    <span className="text-[9px] text-slate-500">➔</span>
+                                    <span className={`text-[8px] font-mono px-1.5 py-0.5 rounded font-bold uppercase ${
+                                      act.startup.includes('Auto')
+                                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                        : act.startup.includes('Disabled')
+                                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                                          : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                    }`}>
+                                      {act.startup}
                                     </span>
-                                  )}
+                                    {act.isStart && (
+                                      <span className="text-[8px] font-mono px-1.5 py-0.5 rounded font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 uppercase">
+                                        START
+                                      </span>
+                                    )}
+                                    {act.isStop && (
+                                      <span className="text-[8px] font-mono px-1.5 py-0.5 rounded font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase">
+                                        STOP
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-[10px] text-slate-400 mt-0.5">{act.desc}</p>
                                 </div>
-                                <p className="text-[10px] text-slate-400 mt-0.5">{act.desc}</p>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
 

@@ -1,22 +1,14 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { spawn, execSync } = require('child_process');
+const { spawn, spawnSync, execSync } = require('child_process');
 
-// WinPE 호환성을 위한 필수 플래그 설정 (Sandbox 비활성화, GPU 가속 및 오디오, WebGL 끄기)
+// WinPE 및 소프트웨어 렌더링 호환성을 위한 플래그 설정 (SwiftShader 소프트웨어 컴포지터는 유지)
 app.commandLine.appendSwitch('no-sandbox');
-app.commandLine.appendSwitch('disable-gpu');
-app.commandLine.appendSwitch('disable-gpu-compositing');
-app.commandLine.appendSwitch('disable-gpu-rasterization');
-app.commandLine.appendSwitch('disable-software-rasterizer');
 app.commandLine.appendSwitch('disable-dev-shm-usage');
 app.commandLine.appendSwitch('disable-audio');
 app.commandLine.appendSwitch('disable-audio-output');
-app.commandLine.appendSwitch('disable-d3d11');
 app.commandLine.appendSwitch('disable-webgl');
-app.commandLine.appendSwitch('disable-accelerated-2d-canvas');
-app.commandLine.appendSwitch('disable-accelerated-video-decode');
-app.commandLine.appendSwitch('no-zygote');
 
 app.disableHardwareAcceleration();
 
@@ -28,20 +20,27 @@ try {
   console.error('Failed to get appPath:', e);
 }
 
+function writeErrorLog(message) {
+  const line = `${new Date().toISOString()} - ${message}\n`;
+  const candidates = [appPath, getTempPath()];
+  for (const dir of candidates) {
+    try {
+      if (dir && fs.existsSync(dir)) {
+        fs.appendFileSync(path.join(dir, 'ahbiyout_error.log'), line, 'utf8');
+        return;
+      }
+    } catch (e) {}
+  }
+}
+
 process.on('uncaughtException', (error) => {
   console.error('Uncaught Exception:', error);
-  try {
-    const logPath = path.join(appPath, 'ahbiyout_error.log');
-    fs.appendFileSync(logPath, `${new Date().toISOString()} - Uncaught Exception: ${error.stack}\n`);
-  } catch (e) {}
+  writeErrorLog(`Uncaught Exception: ${error && error.stack ? error.stack : error}`);
 });
 
 process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled Rejection at:', promise, 'reason:', reason);
-  try {
-    const logPath = path.join(appPath, 'ahbiyout_error.log');
-    fs.appendFileSync(logPath, `${new Date().toISOString()} - Unhandled Rejection: ${reason}\n`);
-  } catch (e) {}
+  writeErrorLog(`Unhandled Rejection: ${reason && reason.stack ? reason.stack : reason}`);
 });
 
 function getTempPath() {
@@ -101,9 +100,15 @@ function loadLocalEntry(targetWin) {
   const distIndex = path.join(__dirname, 'dist/index.html');
   const rootIndex = path.join(__dirname, 'index.html');
   if (fs.existsSync(distIndex)) {
-    targetWin.loadFile(distIndex);
+    targetWin.loadFile(distIndex).catch((err) => {
+      writeErrorLog(`Failed to load dist/index.html: ${err && err.message ? err.message : err}`);
+    });
   } else if (fs.existsSync(rootIndex)) {
-    targetWin.loadFile(rootIndex);
+    targetWin.loadFile(rootIndex).catch((err) => {
+      writeErrorLog(`Failed to load index.html: ${err && err.message ? err.message : err}`);
+    });
+  } else {
+    writeErrorLog(`No entry HTML found in ${__dirname}`);
   }
 }
 
@@ -188,8 +193,30 @@ function createWindow() {
       }
     });
   } else {
+    win.webContents.on('did-fail-load', (event, errorCode, errorDescription, validatedURL) => {
+      writeErrorLog(`Renderer did-fail-load (${errorCode}): ${errorDescription} [${validatedURL}]`);
+    });
     loadLocalEntry(win);
   }
+}
+
+function isRunningAsAdministrator() {
+  if (process.platform !== 'win32') return true;
+  try {
+    execSync('reg query "HKU\\S-1-5-19"', { stdio: 'ignore', windowsHide: true });
+    return true;
+  } catch (e) {}
+  try {
+    const out = execSync('whoami /groups', { encoding: 'utf8', windowsHide: true });
+    if (out.includes('S-1-16-12288') || out.includes('S-1-16-16384')) {
+      return true;
+    }
+  } catch (e) {}
+  try {
+    execSync('net session', { stdio: 'ignore', windowsHide: true });
+    return true;
+  } catch (e) {}
+  return false;
 }
 
 // Windows 환경에서 일반 권한으로 실행된 경우 UAC 관리자 권한으로 자동 재실행(Auto Elevation)
@@ -197,43 +224,40 @@ function ensureAdministratorPrivileges() {
   if (process.platform !== 'win32') return true;
   if (process.argv.includes('--no-elevate') || process.argv.includes('--elevated')) return true;
 
-  let isAdmin = false;
-  try {
-    execSync('net session', { stdio: 'ignore' });
-    isAdmin = true;
-  } catch (e) {
-    isAdmin = false;
+  if (isRunningAsAdministrator()) {
+    return true;
   }
 
-  if (!isAdmin) {
-    try {
-      const exePath = process.env.PORTABLE_EXECUTABLE_FILE || app.getPath('exe');
-      const escapedExe = exePath.replace(/'/g, "''");
-      const forwardArgs = process.argv.slice(1).filter(a => a !== '--elevated');
-      forwardArgs.push('--elevated');
+  try {
+    const exePath = process.env.PORTABLE_EXECUTABLE_FILE || app.getPath('exe');
+    const escapedExe = exePath.replace(/'/g, "''");
+    const forwardArgs = process.argv
+      .slice(1)
+      .filter((a) => a && a !== '--elevated' && !a.startsWith('--type=') && !a.startsWith('--mojo-platform-channel-handle='));
+    forwardArgs.push('--elevated');
 
-      const argList = forwardArgs.map(a => `'${a.replace(/'/g, "''")}'`).join(', ');
-      const psCommand = `Start-Process -FilePath '${escapedExe}' -ArgumentList @(${argList}) -Verb RunAs`;
+    const argList = forwardArgs.map((a) => `'${a.replace(/'/g, "''")}'`).join(', ');
+    const psCommand = `Start-Process -FilePath '${escapedExe}' -ArgumentList @(${argList}) -Verb RunAs`;
 
-      const child = spawn('powershell.exe', [
-        '-NoProfile',
-        '-ExecutionPolicy', 'Bypass',
-        '-WindowStyle', 'Hidden',
-        '-Command', psCommand
-      ], {
-        detached: true,
-        stdio: 'ignore'
-      });
-      child.unref();
+    const psRes = spawnSync(getPowerShellPath(), [
+      '-NoProfile',
+      '-ExecutionPolicy', 'Bypass',
+      '-WindowStyle', 'Hidden',
+      '-Command', psCommand
+    ], {
+      stdio: 'ignore',
+      windowsHide: true,
+      timeout: 15000
+    });
 
-      setTimeout(() => {
-        app.quit();
-        process.exit(0);
-      }, 400);
+    if (!psRes.error && psRes.status === 0) {
+      app.quit();
       return false;
-    } catch (err) {
-      console.warn('Failed to auto-elevate to Administrator mode, launching in standard mode:', err);
     }
+    writeErrorLog(`UAC elevation did not complete (status=${psRes.status}, error=${psRes.error ? psRes.error.message : 'none'}); launching in current privilege mode.`);
+  } catch (err) {
+    console.warn('Failed to auto-elevate to Administrator mode, launching in standard mode:', err);
+    writeErrorLog(`Auto-elevation exception: ${err && err.message ? err.message : err}`);
   }
   return true;
 }
@@ -248,18 +272,12 @@ app.whenReady().then(() => {
 
 app.on('render-process-gone', (event, webContents, details) => {
   console.error('Render process gone:', details.reason);
-  try {
-    const logPath = path.join(appPath, 'ahbiyout_error.log');
-    fs.appendFileSync(logPath, `${new Date().toISOString()} - Render process gone: ${details.reason} (exit code: ${details.exitCode})\n`);
-  } catch (e) {}
+  writeErrorLog(`Render process gone: ${details.reason} (exit code: ${details.exitCode})`);
 });
 
 app.on('child-process-gone', (event, details) => {
   console.error('Child process gone:', details.reason);
-  try {
-    const logPath = path.join(appPath, 'ahbiyout_error.log');
-    fs.appendFileSync(logPath, `${new Date().toISOString()} - Child process gone: ${details.reason} (name: ${details.name})\n`);
-  } catch (e) {}
+  writeErrorLog(`Child process gone: ${details.reason} (name: ${details.name})`);
 });
 
 app.on('window-all-closed', () => {
@@ -281,13 +299,7 @@ ipcMain.on('app-quit', () => {
 });
 
 ipcMain.handle('check-is-admin', async () => {
-  if (process.platform !== 'win32') return true;
-  try {
-    execSync('net session', { stdio: 'ignore' });
-    return true;
-  } catch (e) {
-    return false;
-  }
+  return isRunningAsAdministrator();
 });
 
 ipcMain.handle('restart-as-admin', async () => {
@@ -298,9 +310,10 @@ ipcMain.handle('restart-as-admin', async () => {
     : `Start-Process -FilePath '${escapedExe}' -Verb RunAs`;
 
   try {
-    const child = spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', psCommand], {
+    const child = spawn(getPowerShellPath(), ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-Command', psCommand], {
       detached: true,
-      stdio: 'ignore'
+      stdio: 'ignore',
+      windowsHide: true
     });
     child.unref();
 

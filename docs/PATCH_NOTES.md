@@ -1,3 +1,74 @@
+# 🛠 AhBi_Service_Manager v1.2.5 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.2.5 (Electron-Only Header Window Controls)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. Tauri 및 웹 환경 상단 헤더 중복 창 제어 버튼 숨김 (`src/components/Header.tsx`)
+- **실행 환경별 창 제어 버튼 분기 렌더링**: 기본 Windows 제목 표시줄(`Decorations`)을 사용하는 Tauri 포터블 버전과 웹 브라우저 환경에서는 헤더 우측의 커스텀 창 제어 버튼(최소화·최대화·닫기)을 숨겨 중복 UI를 제거했습니다.
+- **Electron 창 제어 유지**: 상단 기본 제목 표시줄을 숨긴 Electron(`Setup` · `Portable`) 실행 환경에서는 기존과 동일하게 헤더 창 제어 버튼이 표시되어 정상 작동합니다.
+
+---
+
+# 🛠 AhBi_Service_Manager v1.2.4 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.2.4 (Portable EXE Elevation & Electron 41 Startup Fix)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. Portable 단일 실행 파일 무응답·조용한 종료(`ERROR_ELEVATION_REQUIRED`) 해결
+- **포터블 외곽 스텁 UAC 관리자 승격 명시 (`package.json`)**: `build.portable`에 `"requestExecutionLevel": "admin"`을 지정해 외곽 포터블 스텁이 일반 권한으로 내부 관리자 권한 바이너리를 호출하다 Windows 오류 740으로 즉시 종료되던 문제를 해결했습니다.
+- **`app.asar` 패키징 및 독립 임시 폴더 해제**: `asar: true` 전환과 `"unpackDirName": false` 적용으로 매 실행마다 고유 임시 경로에 고속 압축 해제되어 이전 실행 잔여 파일 잠금 충돌을 방지합니다.
+
+### 2. Electron 41 소프트웨어 컴포지터 · 관리자 권한 판별 및 진단 로그 보강 (`main.js`)
+- **소프트웨어 렌더링 호환성 교정**: Electron 41 환경에서 소프트웨어 래스터라이저(`disable-software-rasterizer`) 및 GPU 컴포지터 차단 플래그가 함께 적용되어 창 생성 직전 렌더러/컴포지터가 조용히 종료되던 충돌을 제거하고 SwiftShader 소프트웨어 렌더링 폴백을 유지했습니다.
+- **다중 관리자 권한 판별 및 안전한 UAC 폴백**: `LanmanServer` 서비스 중지 또는 WinPE 환경에서 실패하던 `net session` 단독 판별을 `reg query "HKU\S-1-5-19"` 및 `whoami /groups` 우선 검사로 개선하고, UAC 재실행이 실패·취소된 경우에도 무작정 프로세스를 종료하지 않고 창을 정상 실행하도록 수정했습니다.
+- **오류 로그 폴백 저장**: 읽기 전용 경로에서도 임시 폴더(`Temp`)로 `ahbiyout_error.log` 및 `did-fail-load` 진단을 기록하도록 보강했습니다.
+
+---
+
+# 🛠 AhBi_Service_Manager v1.2.3 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.2.3 (Smart Feature Profile UX Clarity & Debloat Guidance)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. 스마트 기능별 서비스 프로필 오인 방지 UI/UX 개선
+- **선택 적용 안내 배너 신설**: 6대 프리셋을 모두 켜는 것이 성능 최적화가 아님을 명확히 알리고, 보안·필수 기능만 **`기능 켜기`**로 유지하며 미사용 기능(Copilot/Recall AI, 모바일 연동, Xbox 등)은 **`해제(경량)`**로 끄도록 안내 문구를 추가했습니다.
+- **상태 배지·카드 가이드 세분화**: 기존 `최적화됨`/`기준 일치` 표기를 **`기능 활성`**, **`기본 활성`**, **`일부 활성`**, **`해제·경량`**으로 정정하고, 각 카드에 용도별 권장 힌트 배지(`보안 필수`, `경량화 권장`, `게이밍 전용` 등)를 표시했습니다.
+
+---
+
+# 🛠 AhBi_Service_Manager v1.2.2 패치 노트 (Patch Notes)
+
+## 📅 패치 개요
+- **버전**: v1.2.2 (Smart Service Preset Isolation & Optimization Status Precision)
+- **배포일**: 2026년 12월 7일
+- **구분**: 패치(PATCH)
+
+## 🔍 핵심 변경 사항 (Key Changes)
+### 1. Windows 11 23H2 ~ 26H2 스마트 서비스 프리셋 중복 제거 (100% 독립 소유권)
+- **프리셋 간 서비스 중복 전면 해소**: 기존 `win26h2_platform`↔`security_shield`(`MDCoreSvc`), `win26h1_silicon`↔`gaming_boost`(`GameInput`, `StorSvc`, `DispBrokerDesktopSvc`), `win26h1_silicon`↔`ai_copilot`(`ResourcePolicyServer`, `AIHost`) 간 중복 매핑을 제거하고 6개 프리셋이 **33개 고유 서비스(중복 0건)**를 상호 배타적으로 담당하도록 재설계했습니다.
+  - **26H2 플랫폼·복구·MIDI 2.0**: `WcmSvc`, `whesvc`, `Appinfo`, `WaaSMedicSvc`, `midisrv`, `Sysmon`
+  - **26H1 실리콘·NPU·Dev Drive**: `ResourcePolicyServer`, `PhiSilo`, `DevDriveSvc`, `SudoSvc`
+  - **게이밍·DirectStorage·Xbox**: `GameInput`, `StorSvc`, `DispBrokerDesktopSvc`, `XblAuthManager`, `XblGameSave`, `XboxNetApiSvc`
+  - **Copilot·Recall·AI 런타임**: `CopilotSvc`, `RecallSvc`, `AIHost`
+  - **모바일 연동·클립보드 / 보안 코어·Defender**: 각각 전용 6개·8개 서비스 독립 유지
+
+### 2. '프리셋 최적화됨' vs 'OS 기본 기준 일치' 정밀 상태 판별
+- **오인식 방지 상태 체계 도입**: 단순히 Windows 기본 서비스 시작 유형이 일치한다는 이유로 여러 프리셋이 동시에 `적용됨`으로 표시되던 문제를 해결했습니다.
+  - **`최적화됨 (X/Y)`**: 사용자가 해당 프리셋 최적화를 직접 적용했고 지원 서비스가 모두 일치할 때 표시
+  - **`기준 일치 (X/Y)`**: 프리셋을 실행하지 않았으나 현재 OS 기본 설정이 프리셋 기준을 이미 충족할 때 구분 표기
+  - **`부분 일치 (X/Y)` / `해제됨` / `미지원` / `대기`**: 일치 비율 및 하위 빌드 미설치 서비스 수(`상위 빌드 N개 제외`)를 카드, 툴팁, 상세 모달에서 실시간 비교 표시
+
+---
+
 # 🛠 AhBi_Service_Manager v1.2.1 패치 노트 (Patch Notes)
 
 ## 📅 패치 개요

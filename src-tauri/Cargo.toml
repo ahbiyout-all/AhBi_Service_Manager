@@ -1,6 +1,6 @@
 [package]
 name = "AhBi_Service_Manager"
-version = "1.2.1"
+version = "1.2.5"
 description = "AhBi_Service_Manager - Windows System Service Management Tool"
 authors = ["AhBiYout"]
 license = ""
